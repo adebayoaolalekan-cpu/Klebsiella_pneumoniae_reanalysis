@@ -1,0 +1,73 @@
+# Klebsiella pneumoniae reanalysis
+
+Reproducibility and method dependence of beta-lactamase genomic-context inference
+in Nigerian *Klebsiella pneumoniae*.
+
+A paired, benchmarked reanalysis of public whole-genome datasets.
+
+## Status
+
+Pre-registration stage. No outcome analysis has been run.
+
+## Design in brief
+
+The primary analysis is a paired method comparison on the deposited Medugu et al. (2023)
+assemblies. Arm A applies a pre-specified family of publication-compatible gene-to-plasmid
+assignment rules (R1 strict same-contig, R2 within 1 kb, R3 within 10 kb). Arm B applies a
+harmonised plasmid-contig classifier, reported at tool defaults and at benchmark-selected
+settings. The primary endpoint is the proportion of isolates on which the two disagree,
+with an exact Clopper-Pearson interval; directional bias is tested secondarily by exact
+McNemar. Both arms are benchmarked against closed reference genomes degraded to the
+observed assembly characteristics of the deposit.
+
+## Pre-analysis findings
+
+Three were established before any outcome analysis, and are documented in the protocol:
+
+1. **Medugu et al. report no gene-to-plasmid assignment rule.** Their software and database
+   versions are reported, and PlasmidFinder thresholds are given as 95% identity and 60%
+   coverage, but no criterion links a resistance gene to a detected plasmid. The published
+   zero-mapping result cannot be exactly replicated from the methods as written.
+
+2. **PRJNA952997 contains no raw reads.** The data availability statement says raw reads were
+   uploaded. The BioProject holds 52 Nucleotide WGS master records, 53 BioSamples and 52
+   assemblies, with no SRA component; the SRA Run Selector returns nothing for the accession.
+   Of the 52 assemblies, 40 are scaffold-level and 12 contig-level.
+
+3. **Isolate 16920 is not K. pneumoniae.** The supplementary table calls it *Klebsiella
+   pneumoniae* ST-476. BioSample SAMN34101117 and assembly GCA_030235825.1 both register it as
+   *Pseudomonas aeruginosa*, and it is the only one of eight ST-476 isolates in the collection
+   not called *K. quasipneumoniae*. The strict *K. pneumoniae* count is 16, not 17.
+
+## Established denominators
+
+| Quantity | Value |
+|---|---|
+| Strict *K. pneumoniae* (after exclusion) | 16 |
+| blaCTX-M-15 positive | 15 |
+| Carbapenemase positive | 5 |
+| Surplus BioSamples excluded | 4 |
+
+## Contents
+
+- `protocol/` analysis plan
+- `data/medugu_manifest.csv` the 49 published isolates joined to BioSamples, with both species assignments, MLST and the AMR gene matrix
+- `data/kp_assemblies.csv` the 16 deposited *K. pneumoniae* assemblies with GCA and WGS master accessions
+- `scripts/` reconciliation and power calculations
+
+## Data sources
+
+| Collection | Accession |
+|---|---|
+| Afolayan et al. 2021 | ENA PRJEB29739 |
+| Medugu et al. 2023 | NCBI PRJNA952997 |
+| Kawa et al. 2023 | NCBI PRJNA701275, PRJNA962793 |
+| Adesoji et al. 2025 (external validation) | NCBI PRJNA1135675 |
+
+## Authors
+
+Olalekan, A.A.; Ogundeji, R.O.; Akinsanya, M.A.; Chukwu, C.E.; Alagbe, O.A.
+
+## Licence
+
+CC BY 4.0
