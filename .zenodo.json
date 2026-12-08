@@ -1,0 +1,26 @@
+{
+  "title": "Reproducibility and method dependence of beta-lactamase genomic-context inference in Nigerian Klebsiella pneumoniae",
+  "description": "A paired, benchmarked reanalysis of public whole-genome datasets. Preregistered analysis plan, data manifests and analysis scripts.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "Klebsiella pneumoniae",
+    "antimicrobial resistance",
+    "beta-lactamase",
+    "plasmid",
+    "reproducibility",
+    "genomic epidemiology",
+    "Nigeria",
+    "preregistration"
+  ],
+  "creators": [
+    { "name": "Olalekan, Abass Adebayo", "affiliation": "Lagos State University of Education, Lagos, Nigeria" },
+    { "name": "Ogundeji, R. O.", "affiliation": "Lagos State University of Education, Lagos, Nigeria" },
+    { "name": "Akinsanya, M. A." },
+    { "name": "Chukwu, C. E." },
+    { "name": "Alagbe, O. A." }
+  ]
+}

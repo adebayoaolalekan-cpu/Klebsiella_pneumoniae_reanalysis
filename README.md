@@ -1,5 +1,7 @@
 # Klebsiella pneumoniae reanalysis
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24982649.svg)](https://doi.org/10.5281/zenodo.24982649)
+
 Reproducibility and method dependence of beta-lactamase genomic-context inference
 in Nigerian *Klebsiella pneumoniae*.
 
@@ -7,7 +9,9 @@ A paired, benchmarked reanalysis of public whole-genome datasets.
 
 ## Status
 
-Pre-registration stage. No outcome analysis has been run.
+Preregistration stage. No outcome analysis has been run.
+
+v1.0.0 is archived at https://doi.org/10.5281/zenodo.24982649
 
 ## Design in brief
 
