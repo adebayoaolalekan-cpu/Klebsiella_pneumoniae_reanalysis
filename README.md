@@ -11,7 +11,17 @@ A paired, benchmarked reanalysis of public whole-genome datasets.
 
 Preregistration stage. No outcome analysis has been run.
 
-v1.0.0 is archived at https://doi.org/10.5281/zenodo.24982649
+| Version | Date | DOI | Change |
+|---|---|---|---|
+| v1.0.0 | 8 Dec 2026 | [10.5281/zenodo.24982649](https://doi.org/10.5281/zenodo.24982649) | Initial registration |
+| v1.1.0 | 9 Dec 2026 | pending | Amendment 1, benchmark stratification |
+
+Amendment 1 replaces assembly-level stratification of the benchmark with discrete
+target profiles taken at the observed quartiles of contig count and contig N50, and
+adds contig N50 as a continuous covariate. It was made before any outcome analysis,
+on assembly metadata alone. Protocol section 13 records it in full; the test behind
+it is in `data/ASSEMBLY_LEVEL_TEST.md`. The registered endpoints and decision gates
+are unchanged.
 
 ## Design in brief
 
