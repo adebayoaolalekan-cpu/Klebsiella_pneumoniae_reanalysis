@@ -20,8 +20,9 @@ Amendment 1 replaces assembly-level stratification of the benchmark with discret
 target profiles taken at the observed quartiles of contig count and contig N50, and
 adds contig N50 as a continuous covariate. It was made before any outcome analysis,
 on assembly metadata alone. Protocol section 13 records it in full; the test behind
-it is in `data/ASSEMBLY_LEVEL_TEST.md`. The registered endpoints and decision gates
-are unchanged.
+it is in `data/ASSEMBLY_LEVEL_TEST.md`, and `scripts/04_assembly_level_mwu.py`
+regenerates every figure in that record from `data/medugu_all52_assembly_stats.csv`.
+The registered endpoints and decision gates are unchanged.
 
 ## Design in brief
 
@@ -67,7 +68,12 @@ Three were established before any outcome analysis, and are documented in the pr
 - `protocol/` analysis plan
 - `data/medugu_manifest.csv` the 49 published isolates joined to BioSamples, with both species assignments, MLST and the AMR gene matrix
 - `data/kp_assemblies.csv` the 16 deposited *K. pneumoniae* assemblies with GCA and WGS master accessions
-- `scripts/` reconciliation and power calculations
+- `data/medugu_all52_assembly_stats.csv` assembly statistics for all 52 GCA records of PRJNA952997, retrieved from the NCBI Datasets API
+- `scripts/` reconciliation, power calculations and the assembly-level test
+
+Running `python3 scripts/04_assembly_level_mwu.py` reproduces the statistics behind
+Amendment 1 and fails loudly if any published value does not hold. No third-party
+packages are needed.
 
 ## Data sources
 

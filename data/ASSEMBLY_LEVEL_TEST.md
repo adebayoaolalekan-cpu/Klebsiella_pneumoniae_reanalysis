@@ -10,7 +10,15 @@
 | Genomes | All 52 assemblies of PRJNA952997, by accession.version |
 | Fields used | assembly_level, number_of_contigs, contig_n50, contig_l50, number_of_scaffolds, scaffold_n50, total_sequence_length, total_ungapped_length, gc_percent, sequencing_tech |
 
-Accession list and returned values are in `medugu_all52_assembly_stats.csv`.
+Accession list and returned values are in `medugu_all52_assembly_stats.csv`, one row
+per GCA accession. The query returns 103 records for the BioProject, 52 GCA and 51
+GCF; the GCF records are RefSeq copies of the same assemblies and are dropped, so the
+denominator is 52.
+
+Every statistic below is regenerated from that file by
+`scripts/04_assembly_level_mwu.py`, which carries the published values as assertions
+and exits non-zero if any of them fails to reproduce. It needs only the standard
+library.
 
 ## Sequencing technology
 
@@ -20,7 +28,9 @@ origin is therefore established from submitter metadata rather than inferred.
 ## Test
 
 Mann-Whitney U, two-sided, normal approximation with tie and continuity correction,
-comparing scaffold-level against contig-level assemblies.
+comparing scaffold-level against contig-level assemblies. The U in the table is
+min(U_scaffold, U_contig), which makes z negative in every row by construction. The
+sign therefore says nothing about direction; read direction from the two medians.
 
 | Set | Measure | Median scaffold | Median contig | U | z | p |
 |---|---|---|---|---|---|---|
@@ -47,8 +57,9 @@ not reach significance, which is unsurprising at n = 11 against 5.
 ## Gap content
 
 Scaffolding is near-trivial in this collection. Across the 40 scaffold-level
-assemblies the median gap content is 154 bp and the maximum 3,088 bp, in genomes of
-roughly 5 Mb. Scaffold records are therefore contigs joined at a handful of very
+assemblies gap content runs from 16 bp to 3,088 bp, with a median of 154 bp, in
+genomes of roughly 5 Mb. The 12 contig-level assemblies carry no gaps at all, as
+expected. Scaffold records are therefore contigs joined at a handful of very
 short gaps, not substantially different sequence objects.
 
 This has a practical consequence for rule R1. Because the deposited sequence records
