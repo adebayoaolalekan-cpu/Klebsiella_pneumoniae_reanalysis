@@ -1,6 +1,6 @@
 {
   "title": "Reproducibility and method dependence of beta-lactamase genomic-context inference in Nigerian Klebsiella pneumoniae",
-  "description": "A paired, benchmarked reanalysis of public whole-genome datasets. Preregistered analysis plan, data manifests and analysis scripts.",
+  "description": "<p>Preregistered analysis plan, data manifests and analysis scripts for a paired, benchmarked reanalysis of public whole-genome datasets. Deposited before any outcome analysis was run.</p><p><strong>Design.</strong> A paired method comparison on the deposited Medugu et al. (2023) assemblies. Arm A applies a pre-specified family of publication-compatible gene-to-plasmid assignment rules: R1 strict same-contig, R2 within 1 kb, R3 within 10 kb. Arm B applies a harmonised plasmid-contig classifier, reported at tool defaults and at benchmark-selected settings. The primary endpoint is the proportion of isolates on which the two arms disagree, with an exact Clopper-Pearson interval. Directional bias is tested secondarily by exact McNemar. Both arms are benchmarked against closed reference genomes degraded to discrete target profiles taken at the observed quartiles of contig count and contig N50.</p><p><strong>Pre-analysis findings documented here.</strong> First, Medugu et al. report no gene-to-plasmid assignment rule, so the published zero-mapping result cannot be exactly replicated from the methods as written. Second, PRJNA952997 contains no raw reads: it holds 52 Nucleotide WGS master records, 53 BioSamples and 52 assemblies with no SRA component, contrary to the data availability statement. Third, isolate 16920 is deposited as Pseudomonas aeruginosa (SAMN34101117, GCA_030235825.1) and not Klebsiella pneumoniae, so the strict K. pneumoniae count is 16 and not 17.</p><p><strong>Established denominators.</strong> 16 strict K. pneumoniae, 15 blaCTX-M-15 positive, 5 carbapenemase positive, 4 surplus BioSamples excluded.</p><p><strong>Amendments.</strong> Changes to the registered plan are recorded in section 13 of the protocol and in the release notes of the version that carries them, each made before any outcome analysis. Licensed CC BY 4.0.</p>",
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
@@ -17,10 +17,22 @@
     "preregistration"
   ],
   "creators": [
-    { "name": "Olalekan, Abass Adebayo", "affiliation": "Lagos State University of Education, Lagos, Nigeria" },
-    { "name": "Ogundeji, R. O.", "affiliation": "Lagos State University of Education, Lagos, Nigeria" },
-    { "name": "Akinsanya, M. A." },
-    { "name": "Chukwu, C. E." },
-    { "name": "Alagbe, O. A." }
+    {
+      "name": "Olalekan, Abass Adebayo",
+      "affiliation": "Lagos State University of Education, Lagos, Nigeria"
+    },
+    {
+      "name": "Ogundeji, R. O.",
+      "affiliation": "Lagos State University of Education, Lagos, Nigeria"
+    },
+    {
+      "name": "Akinsanya, M. A."
+    },
+    {
+      "name": "Chukwu, C. E."
+    },
+    {
+      "name": "Alagbe, O. A."
+    }
   ]
 }
