@@ -23,26 +23,40 @@ Retrieved from the NCBI Datasets API, 9 December 2026.
 
 ## Observation that bears on the protocol
 
-Section 6.2 specifies stratifying the benchmark by assembly level. These data
-do not support that as the meaningful axis for the *K. pneumoniae* subset. The
-contig-level stratum sits entirely inside the scaffold-level range on both
-fragmentation measures, and its median contig count is lower, meaning its
-assemblies are if anything less fragmented than the scaffold-level ones. The
-label records how the submitter deposited each genome, not how fragmented it is.
+Section 6.2 specifies stratifying the benchmark by assembly level. Formal testing
+across all 52 deposited assemblies does not support that choice. See
+`ASSEMBLY_LEVEL_TEST.md` for the test, the provenance of the retrieval and the
+full result.
 
-Stratifying instead on contig count or contig N50 bands would separate genomes
-that behave differently under contig-based plasmid classification. A sensible
-split is below and above the median contig N50 of roughly 250 kb, which divides
-the 16 into two groups of eight that genuinely differ in fragmentation.
+In short: assembly level carries no detectable information about contig N50, the
+continuity measure that matters here, either in the K. pneumoniae subset
+(Mann-Whitney p = 0.82) or across all 52 (p = 0.28). It is associated with contig
+count across all 52, but inversely, with scaffold-level assemblies carrying more
+contigs rather than fewer (median 261 against 176.5, p = 0.0075, Holm-adjusted
+0.030). Gap content in scaffold-level assemblies is negligible, with a median of
+154 bp and a maximum of 3,088 bp in genomes of roughly 5 Mb.
 
-Assembly level remains worth recording and reporting, but it should not be the
-stratification variable unless the full 52-genome set behaves differently from
-the *K. pneumoniae* subset.
+The recommendation is therefore not a median split on N50, which would create
+balanced groups by construction and discard information. Contig N50 enters the
+analysis as a continuous variable, contig count is reported alongside it, and
+assembly level is retained as a reported covariate because its inverted
+association is itself worth recording.
+
+For the benchmark, where a continuous variable cannot be simulated, reference
+genomes are degraded to a small set of discrete target profiles spanning the
+observed joint distribution of contig count and contig N50, taken at the observed
+quartiles.
 
 ## Context for interpretation
 
-At a median contig N50 near 250 kb on genomes of 5.5 to 5.8 Mb, a typical
-assembly holds roughly 200 contigs. Plasmid replicons and resistance genes
-will frequently sit on separate contigs at this level of fragmentation, which
-is precisely the regime in which the R1 strict same-contig rule becomes
-decisive, and the regime the benchmark has to characterise.
+All 52 assemblies report Illumina MiSeq as the sequencing technology, so these are
+moderately contiguous short-read draft assemblies. Contig count and N50 do not by
+themselves establish completeness, contamination or per-base accuracy, and none of
+those is claimed here.
+
+At a median contig N50 near 250 kb on genomes of 5.5 to 5.8 Mb, a typical assembly
+holds roughly 200 contigs. Fragmentation at this level may influence whether a
+resistance gene and a plasmid replicon are recovered on the same sequence record,
+but it does not determine it. Actual co-location depends on local contig structure,
+repeat content, coverage and the assembly graph, which is why the benchmark measures
+recovery directly rather than inferring it from a summary statistic.
