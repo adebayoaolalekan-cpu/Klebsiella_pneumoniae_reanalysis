@@ -1,6 +1,9 @@
 # Klebsiella pneumoniae reanalysis
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24982649.svg)](https://doi.org/10.5281/zenodo.24982649)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24982648.svg)](https://doi.org/10.5281/zenodo.24982648)
+
+Cite the concept DOI [10.5281/zenodo.24982648](https://doi.org/10.5281/zenodo.24982648)
+to point at whichever version is current, or a version DOI below to point at a fixed one.
 
 Reproducibility and method dependence of beta-lactamase genomic-context inference
 in Nigerian *Klebsiella pneumoniae*.
@@ -14,7 +17,11 @@ Preregistration stage. No outcome analysis has been run.
 | Version | Date | DOI | Change |
 |---|---|---|---|
 | v1.0.0 | 8 Dec 2026 | [10.5281/zenodo.24982649](https://doi.org/10.5281/zenodo.24982649) | Initial registration |
-| v1.1.0 | 9 Dec 2026 | pending | Amendment 1, benchmark stratification |
+| v1.1.0 | 9 Dec 2026 | [10.5281/zenodo.25002915](https://doi.org/10.5281/zenodo.25002915) | Amendment 1, benchmark stratification |
+
+The v1.1.0 DOI is minted when the release is published, so the copy of this table
+inside the v1.1.0 archive still reads "pending" against its own row. This file in the
+repository carries the resolved value.
 
 Amendment 1 replaces assembly-level stratification of the benchmark with discrete
 target profiles taken at the observed quartiles of contig count and contig N50, and
