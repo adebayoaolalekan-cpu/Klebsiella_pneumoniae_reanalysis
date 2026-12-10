@@ -124,16 +124,35 @@ def repeat_families(hsps, min_len):
 
 
 def _contig(replicon, start, end, kind, alts=()):
-    length = end - start + 1
-    return dict(replicon=replicon, start=start, end=end, length=length, kind=kind,
-                alts=[(r, a, a + length - 1) for (r, a) in alts])
+    """alts are whole repeat-family-member intervals, taken as given.
+
+    They are NOT offset-mapped onto this contig. repeat_families merges several
+    HSP intervals into one span per replicon, and those HSPs need not be
+    co-linear, so a position's offset in one member says nothing about its offset
+    in another. In GCF_056382215.1 two 9.3 kb members of one family carry
+    blaCTX-M-15 at offsets 1,705 and 6,754, which is 5 kb apart. An earlier
+    version derived each alt's end from the representative's length and shifted
+    alts on every cut, which placed that second copy outside its own family
+    member's window and scored a gene that is plainly present as not recovered.
+
+    So an alt says only: this contig came from a family whose members include
+    that whole interval. Where in it, we do not know.
+    """
+    return dict(replicon=replicon, start=start, end=end,
+                length=end - start + 1, kind=kind, alts=[tuple(a) for a in alts])
 
 
 def _cut(c, offset):
+    """Split a contig. Both halves keep the family's alt intervals whole.
+
+    Narrowing them by offset would assume co-linearity between repeat copies,
+    which does not hold (see _contig). Each half still came from that family, so
+    each keeps the same unnarrowed windows.
+    """
     left = dict(c, end=c["start"] + offset - 1, length=offset,
-                alts=[(r, a, a + offset - 1) for (r, a, b) in c["alts"]])
+                alts=list(c["alts"]))
     right = dict(c, start=c["start"] + offset, length=c["length"] - offset,
-                 alts=[(r, a + offset, b) for (r, a, b) in c["alts"]])
+                 alts=list(c["alts"]))
     return left, right
 
 
@@ -159,7 +178,8 @@ def component_a(seqs, hsps, min_repeat=MIN_REPEAT_BP):
                 root = root_of[key]
                 if keep_of[root] != key:
                     continue                      # collapsed into the representative
-                alts = [(m[0], index[m][0]) for m in families[root] if m != key]
+                alts = [(m[0], index[m][0], index[m][1])
+                        for m in families[root] if m != key]
                 contigs.append(_contig(sid, a, b, "repeat", alts))
             else:
                 contigs.append(_contig(sid, a, b, "unique"))
