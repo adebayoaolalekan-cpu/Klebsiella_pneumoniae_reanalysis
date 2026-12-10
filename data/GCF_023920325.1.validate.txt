@@ -1,0 +1,23 @@
+reference: 8 replicons, 5729441 bp
+assembly:  98 contigs, 5634531 bp, N50 144247, median 20518
+
+reference bases covered by the assembly: 5712586 (99.71%)
+total deficit 94910 bp = genuinely absent 16855 + collapsed 78055
+component A: 81 contigs, collapsed 85190 bp, N50 328709
+collapse: model 85190 vs real 78055, +9.1%
+
+B1 fit to the real contig count and N50, per seed:
+  seed 1: 30 breaks -> 111 contigs, N50 134760 (-6.6%)  COUNT MISSED
+  seed 2: 27 breaks -> 108 contigs, N50 139822 (-3.1%)  COUNT MISSED
+  seed 3: 28 breaks -> 109 contigs, N50 139148 (-3.5%)  COUNT MISSED
+  seed 4: 22 breaks -> 103 contigs, N50 144474 (+0.2%)  COUNT MISSED
+  seed 5: 38 breaks -> 119 contigs, N50 144471 (+0.2%)  COUNT MISSED
+  N50 range -6.6% to +0.2%, tolerance +/-10%: within
+  contig count 103 to 119 against the target 98: B1 alone already
+  exceeds the budget, so B2 never runs and the count overshoots.
+  The two targets are not jointly reachable on this genome.
+
+tail, model against real:
+                           <1kb   <5kb  <10kb bp<10k    median
+  model                       9     35     44   2.5%     18037
+  real                       10     37     42   2.0%     20518

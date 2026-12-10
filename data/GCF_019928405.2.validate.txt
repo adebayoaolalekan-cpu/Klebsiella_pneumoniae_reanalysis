@@ -1,0 +1,20 @@
+reference: 8 replicons, 5911839 bp
+assembly:  85 contigs, 5801498 bp, N50 199306, median 34439
+
+reference bases covered by the assembly: 5881795 (99.49%)
+total deficit 110341 bp = genuinely absent 30044 + collapsed 80297
+component A: 61 contigs, collapsed 110489 bp, N50 295471
+collapse: model 110489 vs real 80297, +37.6%
+
+B1 fit to the real contig count and N50, per seed:
+  seed 1: 15 breaks -> 85 contigs, N50 201827 (+1.3%)
+  seed 2: 10 breaks -> 85 contigs, N50 199234 (-0.0%)
+  seed 3: 18 breaks -> 85 contigs, N50 205218 (+3.0%)
+  seed 4: 11 breaks -> 85 contigs, N50 213695 (+7.2%)
+  seed 5: 10 breaks -> 85 contigs, N50 214330 (+7.5%)
+  N50 range -0.0% to +7.5%, tolerance +/-10%: within
+
+tail, model against real:
+                           <1kb   <5kb  <10kb bp<10k    median
+  model                      13     27     35   1.5%     25994
+  real                       12     31     37   1.6%     34439

@@ -156,10 +156,17 @@ fragmented, no plasmid call from R1. The gene sits in a 9,335 bp repeat at high
 identity, far above any threshold tested, so it collapses regardless.
 
 The over-collapse is therefore in short or divergent repeats that carry no target gene.
-It matters for describing the model and not for the endpoint on this genome. Whether
-that holds where a gene sits in a smaller repeat is exactly what validation on more
-genomes has to establish, and until then the 500 bp floor is kept because it is set by
-read geometry rather than fitted to a statistic.
+It matters for describing the model and not for the endpoint on this genome.
+
+Three further closed genomes have since been assembled the same way, spanning 44 to 86
+repeat loci and 2 to 8 replicons. The model over-collapses on all four, by 9 to 54
+percent, and never under-collapses: the direction belongs to the 500 bp threshold rather
+than to one genome's architecture, and the size of the error varies threefold, so no
+single refitted value would correct it everywhere. The thresholds stay at 500 bp and 95
+percent. `MODEL_VALIDATION.md` carries that work, including what the over-collapse does
+to the benchmark (it makes the problem harder for both arms in the same direction, so it
+does not bias the comparison between them), the one genome whose contig count and N50
+targets are not jointly reachable, and the out-of-sample test of the tail below.
 
 ## Pilot outcome, four profiles by five seeds
 
