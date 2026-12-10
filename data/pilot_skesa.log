@@ -1,0 +1,483 @@
+skesa --reads /root/claude-science-work/claude-042486f3/.cache/simtest/r1.fq,/root/claude-science-work/claude-042486f3/.cache/simtest/r2.fq --cores 2 --memory 6 
+
+Total mates: 641760 Paired reads: 320880
+Reads acquired in  2.452391s wall, 2.320000s user + 0.110000s system = 2.430000s CPU (99.1%)
+
+Kmer len: 19
+Raw kmers: 148888320 Memory needed (GB): 2.85866 Memory available (GB): 3.93027 1 cycle(s) will be performed
+Distinct kmers: 7646
+Kmer count in  10.848153s wall, 19.260000s user + 1.800000s system = 21.060000s CPU (194.1%)
+Uniq kmers merging in  0.000800s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+Adapters: 0 Reads before: 641760 Sequence before: 160440000 Reads after: 641760 Sequence after: 160440000 Reads clipped: 0
+Adapters clipped in  10.849054s wall, 19.260000s user + 1.800000s system = 21.060000s CPU (194.1%)
+
+Kmer len: 21
+Raw kmers: 147604800 Memory needed (GB): 2.83401 Memory available (GB): 3.88759 1 cycle(s) will be performed
+Distinct kmers: 5705938
+Kmer count in  10.738421s wall, 19.160000s user + 1.750000s system = 20.910000s CPU (194.7%)
+Uniq kmers merging in  0.158020s wall, 0.140000s user + 0.100000s system = 0.240000s CPU (151.9%)
+Kmers branching in  5.282178s wall, 9.550000s user + 0.020000s system = 9.570000s CPU (181.2%)
+
+Average read length: 250
+Genome size estimate: 4805302
+
+Kmer: 21 Graph size: 5705938 Contigs in: 0
+Valley: 5
+
+Mark used kmers in  0.000001s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+Kmers in multiple/single contigs: 0 0
+Fragments before: 3232 5221158
+Fragments after: 3223 5221158
+New seeds: 2864
+New seeds in  3.469431s wall, 6.730000s user + 0.030000s system = 6.760000s CPU (194.8%)
+Fragments before: 5728 120288
+Fragments after: 5728 120288
+Connectors: 0 Extenders: 5728
+Connections and extensions in  0.903542s wall, 1.750000s user + 0.010000s system = 1.760000s CPU (194.8%)
+Contigs out: 2864 Genome: 5136626 N50: 3321 L50: 443
+Assembled in  4.385151s wall, 8.490000s user + 0.040000s system = 8.530000s CPU (194.5%)
+
+
+Kmer len: 141
+Raw kmers: 70593600 Memory needed (GB): 4.06619 Memory available (GB): 3.78517 2 cycle(s) will be performed
+Distinct kmers: 5244553
+Kmer count in  11.184654s wall, 19.070000s user + 2.660000s system = 21.730000s CPU (194.3%)
+Uniq kmers merging in  0.391502s wall, 0.280000s user + 0.320000s system = 0.600000s CPU (153.3%)
+
+Kmer len: 131
+Raw kmers: 77011200 Memory needed (GB): 4.43585 Memory available (GB): 3.78517 2 cycle(s) will be performed
+Distinct kmers: 5328630
+Kmer count in  12.620771s wall, 21.610000s user + 2.840000s system = 24.450000s CPU (193.7%)
+Uniq kmers merging in  0.372514s wall, 0.290000s user + 0.290000s system = 0.580000s CPU (155.7%)
+
+Kmer len: 121
+Raw kmers: 83428800 Memory needed (GB): 4.00458 Memory available (GB): 3.78517 2 cycle(s) will be performed
+Distinct kmers: 5380808
+Kmer count in  11.986275s wall, 20.970000s user + 2.340000s system = 23.310000s CPU (194.5%)
+Uniq kmers merging in  0.290485s wall, 0.240000s user + 0.200000s system = 0.440000s CPU (151.5%)
+
+Kmer len: 111
+Raw kmers: 89846400 Memory needed (GB): 4.31263 Memory available (GB): 3.78517 2 cycle(s) will be performed
+Distinct kmers: 5417557
+Kmer count in  13.105175s wall, 22.630000s user + 3.130000s system = 25.760000s CPU (196.6%)
+Uniq kmers merging in  0.333469s wall, 0.260000s user + 0.260000s system = 0.520000s CPU (155.9%)
+
+Kmer len: 101
+Raw kmers: 96264000 Memory needed (GB): 4.62067 Memory available (GB): 3.78517 2 cycle(s) will be performed
+Distinct kmers: 5448666
+Kmer count in  14.783059s wall, 25.430000s user + 3.170000s system = 28.600000s CPU (193.5%)
+Uniq kmers merging in  0.355285s wall, 0.270000s user + 0.260000s system = 0.530000s CPU (149.2%)
+
+Kmer len: 91
+Raw kmers: 102681600 Memory needed (GB): 3.94297 Memory available (GB): 3.78517 2 cycle(s) will be performed
+Distinct kmers: 5477976
+Kmer count in  13.137290s wall, 22.820000s user + 2.720000s system = 25.540000s CPU (194.4%)
+Uniq kmers merging in  0.294338s wall, 0.240000s user + 0.190000s system = 0.430000s CPU (146.1%)
+
+Average count: 21.2213 Max kmer: 91
+Connected: 8302 ambiguously connected: 460 from 10000 mate pairs
+Connect pairs in  24.421372s wall, 44.620000s user + 1.380000s system = 46.000000s CPU (188.4%)
+
+N50 for inserts: 315
+
+Seed kmers: 0
+Cleaned reads: 224624
+Reads for connection: 151530
+Internal reads: 16802
+Reads cleaned in  3.889627s wall, 7.260000s user + 0.130000s system = 7.390000s CPU (190.0%)
+
+Kmer len: 27
+Raw kmers: 50315776 Memory needed (GB): 0.966063 Memory available (GB): 3.81 1 cycle(s) will be performed
+Distinct kmers: 2463529
+Kmer count in  3.574744s wall, 6.170000s user + 0.700000s system = 6.870000s CPU (192.2%)
+Uniq kmers merging in  0.073288s wall, 0.050000s user + 0.050000s system = 0.100000s CPU (136.4%)
+Kmers branching in  1.657035s wall, 3.040000s user + 0.090000s system = 3.130000s CPU (188.9%)
+Kmer: 27 Graph size: 2463529 Contigs in: 2864
+Valley: 8
+
+Mark used kmers in  0.886146s wall, 1.680000s user + 0.080000s system = 1.760000s CPU (198.6%)
+Kmers in multiple/single contigs: 0 2115959
+Fragments before: 3840 172246
+Fragments after: 3836 172246
+New seeds: 89
+New seeds in  0.418210s wall, 0.730000s user + 0.010000s system = 0.740000s CPU (176.9%)
+Fragments before: 5905 155525
+Fragments after: 3796 155525
+Connectors: 2109 Extenders: 1687
+Connections and extensions in  0.635115s wall, 1.230000s user + 0.000000s system = 1.230000s CPU (193.7%)
+Contigs out: 844 Genome: 5205283 N50: 13676 L50: 116
+Assembled in  1.944802s wall, 3.650000s user + 0.090000s system = 3.740000s CPU (192.3%)
+
+Seed kmers: 0
+Cleaned reads: 76252
+Reads for connection: 51558
+Internal reads: 5475
+Reads cleaned in  2.462911s wall, 4.460000s user + 0.120000s system = 4.580000s CPU (186.0%)
+
+Kmer len: 35
+Raw kmers: 16470432 Memory needed (GB): 0.474348 Memory available (GB): 3.82345 1 cycle(s) will be performed
+Distinct kmers: 838652
+Kmer count in  1.409072s wall, 2.450000s user + 0.180000s system = 2.630000s CPU (186.6%)
+Uniq kmers merging in  0.017028s wall, 0.030000s user + 0.010000s system = 0.040000s CPU (234.9%)
+Kmers branching in  0.525814s wall, 1.020000s user + 0.000000s system = 1.020000s CPU (194.0%)
+Kmer: 35 Graph size: 838652 Contigs in: 844
+Valley: 8
+
+Mark used kmers in  0.859544s wall, 1.690000s user + 0.020000s system = 1.710000s CPU (198.9%)
+Kmers in multiple/single contigs: 0 680821
+Fragments before: 1396 67117
+Fragments after: 1392 67117
+New seeds: 22
+New seeds in  0.213655s wall, 0.370000s user + 0.010000s system = 0.380000s CPU (177.9%)
+Fragments before: 1731 58208
+Fragments after: 1343 58208
+Connectors: 388 Extenders: 955
+Connections and extensions in  0.681205s wall, 1.330000s user + 0.010000s system = 1.340000s CPU (196.7%)
+Contigs out: 478 Genome: 5225461 N50: 24678 L50: 66
+Assembled in  1.757534s wall, 3.390000s user + 0.040000s system = 3.430000s CPU (195.2%)
+
+Seed kmers: 0
+Cleaned reads: 48470
+Reads for connection: 33510
+Internal reads: 3307
+Reads cleaned in  3.021998s wall, 5.480000s user + 0.090000s system = 5.570000s CPU (184.3%)
+
+Kmer len: 41
+Raw kmers: 10178700 Memory needed (GB): 0.293147 Memory available (GB): 3.81503 1 cycle(s) will be performed
+Distinct kmers: 506526
+Kmer count in  0.804171s wall, 1.430000s user + 0.100000s system = 1.530000s CPU (190.3%)
+Uniq kmers merging in  0.013286s wall, 0.020000s user + 0.000000s system = 0.020000s CPU (150.5%)
+Kmers branching in  0.364786s wall, 0.700000s user + 0.000000s system = 0.700000s CPU (191.9%)
+Kmer: 41 Graph size: 506526 Contigs in: 478
+Valley: 6
+
+Mark used kmers in  0.950678s wall, 1.860000s user + 0.020000s system = 1.880000s CPU (197.8%)
+Kmers in multiple/single contigs: 0 392949
+Fragments before: 907 41772
+Fragments after: 903 41772
+New seeds: 5
+New seeds in  0.160928s wall, 0.290000s user + 0.000000s system = 0.290000s CPU (180.2%)
+Fragments before: 965 34886
+Fragments after: 853 34886
+Connectors: 112 Extenders: 741
+Connections and extensions in  0.772675s wall, 1.510000s user + 0.020000s system = 1.530000s CPU (198.0%)
+Contigs out: 371 Genome: 5232991 N50: 40179 L50: 45
+Assembled in  1.885534s wall, 3.670000s user + 0.040000s system = 3.710000s CPU (196.8%)
+
+Seed kmers: 0
+Cleaned reads: 39254
+Reads for connection: 27698
+Internal reads: 2594
+Reads cleaned in  2.770344s wall, 5.000000s user + 0.110000s system = 5.110000s CPU (184.5%)
+
+Kmer len: 49
+Raw kmers: 7929308 Memory needed (GB): 0.228364 Memory available (GB): 3.8004 1 cycle(s) will be performed
+Distinct kmers: 393308
+Kmer count in  0.724000s wall, 1.230000s user + 0.080000s system = 1.310000s CPU (180.9%)
+Uniq kmers merging in  0.009591s wall, 0.010000s user + 0.010000s system = 0.020000s CPU (208.5%)
+Kmers branching in  0.293840s wall, 0.520000s user + 0.000000s system = 0.520000s CPU (177.0%)
+Kmer: 49 Graph size: 393308 Contigs in: 371
+Valley: 4
+
+Mark used kmers in  0.761784s wall, 1.480000s user + 0.030000s system = 1.510000s CPU (198.2%)
+Kmers in multiple/single contigs: 0 293515
+Fragments before: 710 36923
+Fragments after: 705 36923
+New seeds: 5
+New seeds in  0.111747s wall, 0.210000s user + 0.000000s system = 0.210000s CPU (187.9%)
+Fragments before: 751 30477
+Fragments after: 663 30477
+Connectors: 88 Extenders: 575
+Connections and extensions in  0.629181s wall, 1.220000s user + 0.020000s system = 1.240000s CPU (197.1%)
+Contigs out: 288 Genome: 5239019 N50: 53314 L50: 32
+Assembled in  1.503687s wall, 2.910000s user + 0.050000s system = 2.960000s CPU (196.8%)
+
+Seed kmers: 0
+Cleaned reads: 32128
+Reads for connection: 23180
+Internal reads: 2059
+Reads cleaned in  2.776660s wall, 5.010000s user + 0.070000s system = 5.080000s CPU (183.0%)
+
+Kmer len: 55
+Raw kmers: 6297088 Memory needed (GB): 0.181356 Memory available (GB): 3.78638 1 cycle(s) will be performed
+Distinct kmers: 306448
+Kmer count in  0.492430s wall, 0.840000s user + 0.070000s system = 0.910000s CPU (184.8%)
+Uniq kmers merging in  0.006459s wall, 0.010000s user + 0.000000s system = 0.010000s CPU (154.8%)
+Kmers branching in  0.183946s wall, 0.340000s user + 0.000000s system = 0.340000s CPU (184.8%)
+Kmer: 55 Graph size: 306448 Contigs in: 288
+Valley: 4
+
+Mark used kmers in  0.647156s wall, 1.260000s user + 0.020000s system = 1.280000s CPU (197.8%)
+Kmers in multiple/single contigs: 0 219789
+Fragments before: 581 30561
+Fragments after: 576 30561
+New seeds: 2
+New seeds in  0.091827s wall, 0.170000s user + 0.010000s system = 0.180000s CPU (196.0%)
+Fragments before: 579 24800
+Fragments after: 541 24800
+Connectors: 38 Extenders: 503
+Connections and extensions in  0.611642s wall, 1.190000s user + 0.010000s system = 1.200000s CPU (196.2%)
+Contigs out: 252 Genome: 5241936 N50: 60605 L50: 27
+Assembled in  1.351394s wall, 2.620000s user + 0.040000s system = 2.660000s CPU (196.8%)
+
+Seed kmers: 0
+Cleaned reads: 29022
+Reads for connection: 21274
+Internal reads: 1783
+Reads cleaned in  2.041329s wall, 3.540000s user + 0.060000s system = 3.600000s CPU (176.4%)
+
+Kmer len: 63
+Raw kmers: 5456136 Memory needed (GB): 0.157137 Memory available (GB): 3.77428 1 cycle(s) will be performed
+Distinct kmers: 266405
+Kmer count in  0.443257s wall, 0.770000s user + 0.040000s system = 0.810000s CPU (182.7%)
+Uniq kmers merging in  0.005533s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+Kmers branching in  0.137110s wall, 0.260000s user + 0.010000s system = 0.270000s CPU (196.9%)
+Kmer: 63 Graph size: 266405 Contigs in: 252
+Valley: 4
+
+Mark used kmers in  0.601104s wall, 1.150000s user + 0.020000s system = 1.170000s CPU (194.6%)
+Kmers in multiple/single contigs: 0 184776
+Fragments before: 504 32026
+Fragments after: 498 32026
+New seeds: 8
+New seeds in  0.077110s wall, 0.140000s user + 0.000000s system = 0.140000s CPU (181.6%)
+Fragments before: 520 25911
+Fragments after: 479 25911
+Connectors: 41 Extenders: 438
+Connections and extensions in  0.688327s wall, 1.350000s user + 0.010000s system = 1.360000s CPU (197.6%)
+Contigs out: 219 Genome: 5247181 N50: 78589 L50: 22
+Assembled in  1.367259s wall, 2.640000s user + 0.030000s system = 2.670000s CPU (195.3%)
+
+Seed kmers: 0
+Cleaned reads: 25730
+Reads for connection: 19212
+Internal reads: 1521
+Reads cleaned in  2.300192s wall, 4.020000s user + 0.100000s system = 4.120000s CPU (179.1%)
+
+Kmer len: 69
+Raw kmers: 4682860 Memory needed (GB): 0.179822 Memory available (GB): 3.76272 1 cycle(s) will be performed
+Distinct kmers: 224174
+Kmer count in  0.456022s wall, 0.750000s user + 0.070000s system = 0.820000s CPU (179.8%)
+Uniq kmers merging in  0.006112s wall, 0.000000s user + 0.010000s system = 0.010000s CPU (163.6%)
+Kmers branching in  0.128871s wall, 0.240000s user + 0.010000s system = 0.250000s CPU (194.0%)
+Kmer: 69 Graph size: 224174 Contigs in: 219
+Valley: 4
+
+Mark used kmers in  0.800398s wall, 1.560000s user + 0.010000s system = 1.570000s CPU (196.2%)
+Kmers in multiple/single contigs: 0 151373
+Fragments before: 461 29411
+Fragments after: 455 29411
+New seeds: 1
+New seeds in  0.084485s wall, 0.160000s user + 0.000000s system = 0.160000s CPU (189.4%)
+Fragments before: 440 23431
+Fragments after: 426 23431
+Connectors: 14 Extenders: 412
+Connections and extensions in  0.679314s wall, 1.330000s user + 0.010000s system = 1.340000s CPU (197.3%)
+Contigs out: 206 Genome: 5248665 N50: 87170 L50: 20
+Assembled in  1.564781s wall, 3.050000s user + 0.020000s system = 3.070000s CPU (196.2%)
+
+Seed kmers: 0
+Cleaned reads: 24464
+Reads for connection: 18396
+Internal reads: 1423
+Reads cleaned in  1.974366s wall, 3.500000s user + 0.110000s system = 3.610000s CPU (182.8%)
+
+Kmer len: 77
+Raw kmers: 4256736 Memory needed (GB): 0.163459 Memory available (GB): 3.75044 1 cycle(s) will be performed
+Distinct kmers: 207123
+Kmer count in  0.389902s wall, 0.660000s user + 0.040000s system = 0.700000s CPU (179.5%)
+Uniq kmers merging in  0.004559s wall, 0.010000s user + 0.000000s system = 0.010000s CPU (219.4%)
+Kmers branching in  0.104662s wall, 0.200000s user + 0.000000s system = 0.200000s CPU (191.1%)
+Kmer: 77 Graph size: 207123 Contigs in: 206
+Valley: 4
+
+Mark used kmers in  0.608482s wall, 1.190000s user + 0.000000s system = 1.190000s CPU (195.6%)
+Kmers in multiple/single contigs: 0 136595
+Fragments before: 433 31720
+Fragments after: 424 31720
+New seeds: 3
+New seeds in  0.061544s wall, 0.110000s user + 0.000000s system = 0.110000s CPU (178.7%)
+Fragments before: 412 25563
+Fragments after: 400 25563
+Connectors: 12 Extenders: 388
+Connections and extensions in  0.632120s wall, 1.250000s user + 0.000000s system = 1.250000s CPU (197.7%)
+Contigs out: 194 Genome: 5251452 N50: 98281 L50: 17
+Assembled in  1.302668s wall, 2.550000s user + 0.000000s system = 2.550000s CPU (195.8%)
+
+Seed kmers: 0
+Cleaned reads: 23272
+Reads for connection: 17588
+Internal reads: 1363
+Reads cleaned in  2.557739s wall, 4.370000s user + 0.080000s system = 4.450000s CPU (174.0%)
+
+Kmer len: 83
+Raw kmers: 3909696 Memory needed (GB): 0.150132 Memory available (GB): 3.73848 1 cycle(s) will be performed
+Distinct kmers: 192134
+Kmer count in  0.380908s wall, 0.650000s user + 0.030000s system = 0.680000s CPU (178.5%)
+Uniq kmers merging in  0.005914s wall, 0.010000s user + 0.000000s system = 0.010000s CPU (169.1%)
+Kmers branching in  0.129967s wall, 0.240000s user + 0.010000s system = 0.250000s CPU (192.4%)
+Kmer: 83 Graph size: 192134 Contigs in: 194
+Valley: 4
+
+Mark used kmers in  0.691865s wall, 1.340000s user + 0.020000s system = 1.360000s CPU (196.6%)
+Kmers in multiple/single contigs: 0 125508
+Fragments before: 392 31718
+Fragments after: 386 31718
+New seeds: 3
+New seeds in  0.056546s wall, 0.100000s user + 0.000000s system = 0.100000s CPU (176.8%)
+Fragments before: 390 25405
+Fragments after: 365 25405
+Connectors: 25 Extenders: 340
+Connections and extensions in  0.657944s wall, 1.260000s user + 0.010000s system = 1.270000s CPU (193.0%)
+Contigs out: 170 Genome: 5254694 N50: 120277 L50: 15
+Assembled in  1.406927s wall, 2.700000s user + 0.030000s system = 2.730000s CPU (194.0%)
+
+Seed kmers: 0
+Cleaned reads: 21148
+Reads for connection: 16078
+Internal reads: 1230
+Reads cleaned in  2.278229s wall, 3.840000s user + 0.090000s system = 3.930000s CPU (172.5%)
+
+Kmer len: 91
+Raw kmers: 3383680 Memory needed (GB): 0.129933 Memory available (GB): 3.72701 1 cycle(s) will be performed
+Distinct kmers: 167580
+Kmer count in  0.331622s wall, 0.580000s user + 0.020000s system = 0.600000s CPU (180.9%)
+Uniq kmers merging in  0.004144s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+Kmers branching in  0.094545s wall, 0.180000s user + 0.000000s system = 0.180000s CPU (190.4%)
+Kmer: 91 Graph size: 167580 Contigs in: 170
+Valley: 4
+
+Mark used kmers in  0.719491s wall, 1.410000s user + 0.000000s system = 1.410000s CPU (196.0%)
+Kmers in multiple/single contigs: 0 106601
+Fragments before: 335 30177
+Fragments after: 328 30177
+New seeds: 4
+New seeds in  0.056125s wall, 0.100000s user + 0.000000s system = 0.100000s CPU (178.2%)
+Fragments before: 340 25875
+Fragments after: 319 25875
+Connectors: 21 Extenders: 298
+Connections and extensions in  0.947126s wall, 1.860000s user + 0.010000s system = 1.870000s CPU (197.4%)
+Contigs out: 149 Genome: 5259461 N50: 153099 L50: 13
+Assembled in  1.723188s wall, 3.370000s user + 0.010000s system = 3.380000s CPU (196.1%)
+
+Seed kmers: 0
+Cleaned reads: 19732
+Reads for connection: 14904
+Internal reads: 1211
+Reads cleaned in  2.242195s wall, 4.070000s user + 0.120000s system = 4.190000s CPU (186.9%)
+
+Connecting mate pairs using kmer length: 21
+Connected: 5165 ambiguously connected: 1366 from 7452 mate pairs
+Connect pairs in  25.700130s wall, 33.450000s user + 0.210000s system = 33.660000s CPU (131.0%)
+
+Connecting mate pairs using kmer length: 27
+Connected: 195 ambiguously connected: 1153 from 1366 mate pairs
+Connect pairs in  3.440281s wall, 4.370000s user + 0.020000s system = 4.390000s CPU (127.6%)
+
+Connecting mate pairs using kmer length: 35
+Connected: 167 ambiguously connected: 971 from 1153 mate pairs
+Connect pairs in  2.953574s wall, 3.670000s user + 0.000000s system = 3.670000s CPU (124.3%)
+
+Connecting mate pairs using kmer length: 41
+Connected: 119 ambiguously connected: 849 from 971 mate pairs
+Connect pairs in  1.521064s wall, 2.010000s user + 0.020000s system = 2.030000s CPU (133.5%)
+
+Connecting mate pairs using kmer length: 49
+Connected: 91 ambiguously connected: 749 from 849 mate pairs
+Connect pairs in  1.045372s wall, 1.360000s user + 0.010000s system = 1.370000s CPU (131.1%)
+
+Connecting mate pairs using kmer length: 55
+Connected: 42 ambiguously connected: 697 from 749 mate pairs
+Connect pairs in  0.829532s wall, 1.090000s user + 0.000000s system = 1.090000s CPU (131.4%)
+
+Connecting mate pairs using kmer length: 63
+Connected: 39 ambiguously connected: 646 from 697 mate pairs
+Connect pairs in  0.568592s wall, 0.850000s user + 0.010000s system = 0.860000s CPU (151.3%)
+
+Connecting mate pairs using kmer length: 69
+Connected: 27 ambiguously connected: 612 from 646 mate pairs
+Connect pairs in  0.520967s wall, 0.800000s user + 0.010000s system = 0.810000s CPU (155.5%)
+
+Connecting mate pairs using kmer length: 77
+Connected: 67 ambiguously connected: 532 from 612 mate pairs
+Connect pairs in  0.534875s wall, 0.840000s user + 0.000000s system = 0.840000s CPU (157.0%)
+
+Connecting mate pairs using kmer length: 83
+Connected: 71 ambiguously connected: 450 from 532 mate pairs
+Connect pairs in  0.357655s wall, 0.570000s user + 0.000000s system = 0.570000s CPU (159.4%)
+
+Connecting mate pairs using kmer length: 91
+Connected: 66 ambiguously connected: 366 from 450 mate pairs
+Connect pairs in  0.320734s wall, 0.480000s user + 0.000000s system = 0.480000s CPU (149.7%)
+Totally connected: 6049
+Added notconnected: 731
+
+Kmer len: 113
+Raw kmers: 2108772 Memory needed (GB): 0.101221 Memory available (GB): 3.7165 1 cycle(s) will be performed
+Distinct kmers: 133440
+Kmer count in  0.216142s wall, 0.370000s user + 0.010000s system = 0.380000s CPU (175.8%)
+Uniq kmers merging in  0.003500s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+Kmers branching in  0.076696s wall, 0.150000s user + 0.000000s system = 0.150000s CPU (195.6%)
+Kmer: 113 Graph size: 133440 Contigs in: 149
+Valley: 2
+
+Mark used kmers in  0.702154s wall, 1.360000s user + 0.010000s system = 1.370000s CPU (195.1%)
+Kmers in multiple/single contigs: 0 87974
+Fragments before: 263 29053
+Fragments after: 258 29053
+New seeds: 4
+New seeds in  0.047245s wall, 0.080000s user + 0.010000s system = 0.090000s CPU (190.5%)
+Fragments before: 282 26542
+Fragments after: 256 26542
+Connectors: 26 Extenders: 230
+Connections and extensions in  0.814312s wall, 1.600000s user + 0.010000s system = 1.610000s CPU (197.7%)
+Contigs out: 116 Genome: 5264578 N50: 203902 L50: 9
+Assembled in  1.564097s wall, 3.040000s user + 0.030000s system = 3.070000s CPU (196.3%)
+
+
+Kmer len: 213
+Raw kmers: 1324213 Memory needed (GB): 0.1017 Memory available (GB): 3.70575 1 cycle(s) will be performed
+Distinct kmers: 130141
+Kmer count in  0.169464s wall, 0.270000s user + 0.010000s system = 0.280000s CPU (165.2%)
+Uniq kmers merging in  0.004260s wall, 0.000000s user + 0.010000s system = 0.010000s CPU (234.8%)
+Kmers branching in  0.108850s wall, 0.210000s user + 0.000000s system = 0.210000s CPU (192.9%)
+Kmer: 213 Graph size: 130141 Contigs in: 116
+Valley: 2
+
+Mark used kmers in  0.922245s wall, 1.780000s user + 0.020000s system = 1.800000s CPU (195.2%)
+Kmers in multiple/single contigs: 0 76401
+Fragments before: 189 38141
+Fragments after: 183 38141
+New seeds: 0
+New seeds in  0.067445s wall, 0.120000s user + 0.000000s system = 0.120000s CPU (177.9%)
+Fragments before: 193 35646
+Fragments after: 174 35646
+Connectors: 19 Extenders: 155
+Connections and extensions in  1.119692s wall, 2.120000s user + 0.060000s system = 2.180000s CPU (194.7%)
+Contigs out: 79 Genome: 5270082 N50: 255413 L50: 6
+Assembled in  2.109745s wall, 4.020000s user + 0.080000s system = 4.100000s CPU (194.3%)
+
+
+Kmer len: 315
+Raw kmers: 625649 Memory needed (GB): 0.0660685 Memory available (GB): 3.69201 1 cycle(s) will be performed
+Distinct kmers: 104629
+Kmer count in  0.084254s wall, 0.140000s user + 0.010000s system = 0.150000s CPU (178.0%)
+Uniq kmers merging in  0.005283s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+Kmers branching in  0.097267s wall, 0.170000s user + 0.000000s system = 0.170000s CPU (174.8%)
+Kmer: 315 Graph size: 104629 Contigs in: 79
+Valley: 0
+
+Mark used kmers in  0.855760s wall, 1.580000s user + 0.010000s system = 1.590000s CPU (185.8%)
+Kmers in multiple/single contigs: 0 65215
+Fragments before: 123 18955
+Fragments after: 119 18955
+New seeds: 0
+New seeds in  0.033191s wall, 0.060000s user + 0.000000s system = 0.060000s CPU (180.8%)
+Fragments before: 118 17964
+Fragments after: 115 17964
+Connectors: 3 Extenders: 112
+Connections and extensions in  1.031028s wall, 1.760000s user + 0.030000s system = 1.790000s CPU (173.6%)
+Contigs out: 70 Genome: 5269565 N50: 255413 L50: 6
+Assembled in  1.920290s wall, 3.400000s user + 0.040000s system = 3.440000s CPU (179.1%)
+
+DONE
