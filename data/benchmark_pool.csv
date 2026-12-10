@@ -1,0 +1,130 @@
+accession,strain,country,african,collection_year,host,isolation_source,biosample,total_length,replicons,plasmids,amr_genes_total,ctxm15_chromosome,ctxm15_plasmid,carbapenemase_chromosome,carbapenemase_plasmid,carbapenemase_families,plasmid_replicon_types,eligible
+GCF_000764615.1,PMK1,Nepal,no,2011,Homo sapiens,blood,SAMN02885365,5990738,5,4,22,1,1,0,3,blaNDM-1,IncFIB(K);IncFIB(Mar);IncFIB(pKPHS1);IncHI1B;repB(R1701),yes
+GCF_001307175.1,KP617,Korea,no,2013,Homo sapiens,Burn Patient,SAMN04044480,5696051,3,2,17,0,0,0,2,blaNDM-1;blaOXA-232,ColKP3;IncFIB(Mar);IncHI1B,yes
+GCF_001316565.3,ST101:960186733,South Africa,yes,miss,Homo sapiens,missing,SAMN04011426,5846356,3,2,21,1,0,0,1,blaNDM-1,IncFIB(K);repB(R1701),yes
+GCF_001644765.1,SKGH01,United Arab Emirates,no,2015,Homo sapiens,Urine sample,SAMN04917370,6088457,6,5,15,1,0,3,0,blaOXA-181,IncFIB(Mar);IncFII;IncFII(pKPX1);IncHI1B;IncN4;repB(R1701),yes
+GCF_003076555.1,616,Iran,no,2009,Homo sapiens,urine,SAMN08391417,5359558,3,2,11,0,1,0,0,,IncL/M(pMU407);IncN,yes
+GCF_009387775.1,LH94,Laos,no,2012,Homo sapiens,stool,SAMN10740431,5709714,5,4,16,0,0,0,0,,IncFIB(K)(pCAV1099-114);IncFII(pSDP9R);RepB;repB(R1701);repFIB,no
+GCF_009791475.1,BD_DM_914,Bangladesh,no,2017,Homo sapiens,,SAMN13564660,5874653,5,4,23,0,1,0,0,,IncFIB(K);IncFIB(pQil),yes
+GCF_011065365.1,33,Tanzania,yes,2010,Homo sapiens,feces,SAMN10390469,5481636,2,1,8,0,1,0,0,,IncR,yes
+GCF_014725775.1,ENT1988,Singapore,no,2015,Homo sapiens,Stool/Rectal Swab,SAMN16085534,5630650,4,3,12,0,0,0,1,blaKPC-2,IncHI1B;repB;repB(R1701),yes
+GCF_014905815.1,M941,Myanmar,no,2018,Homo sapiens,,SAMD00237915,5746759,6,5,19,0,1,0,1,blaNDM-5,ColRNAI;IncFIA(HI1);IncFIB(K);IncFII;IncR,yes
+GCF_016801375.1,33Kpn22,Colombia,no,2015,Homo sapiens,blood,SAMN16246926,6102548,6,5,15,0,0,1,1,blaKPC-3,IncFIB(K);IncFII(Yp);IncI2;IncR;repA(pKOX);repB(R1701),yes
+GCF_017161135.1,EGKP3,Egypt,yes,2015,Homo sapiens,fecal isolate from poultry farm worker,SAMN13497075,5794831,8,7,24,0,1,0,1,blaNDM-1,ColRNAI;IncFIB(K);IncL/M(pMU407);IncR;IncX1,yes
+GCF_017161155.1,EGKP6,Egypt,yes,2015,cattle,feces from livestock farm,SAMN14858807,5746424,6,5,21,0,0,0,1,blaNDM-1,ColRNAI;IncFIB(K);IncFII;IncL/M(pMU407);IncR,yes
+GCF_017161485.1,EGKP7,Egypt,yes,2015,chicken,chicken-internal organs from poultry farm,SAMN14082726,5748078,6,5,21,0,0,0,1,blaNDM-1,ColRNAI;IncFIB(K);IncFII;IncL/M(pMU407);IncR,yes
+GCF_017161505.1,EGKP4,Egypt,yes,2015,Homo sapiens,fecal isolate from poultry farm worker,SAMN14082702,5761802,6,5,18,0,0,0,1,blaNDM-1,ColRNAI;IncFIB(K);IncFII;IncL/M(pMU407);IncR,yes
+GCF_017301375.1,SA-KpST14,Saudi Arabia,no,2019,Homo sapiens,blood,SAMN18096031,5906615,6,5,18,0,0,0,2,blaNDM-1;blaOXA-48,ColRNAI;IncFIB(K);IncFIB(Mar);IncHI1B;IncL/M(pMU407);IncR,yes
+GCF_019915325.1,SCAID PHRX2-2021 (20/245),Kazakhstan,no,2021,Homo sapiens,Swab from Pharynx,SAMN20982460,5576938,3,2,4,0,0,0,0,,IncFIA(HI1);IncFIB(K),no
+GCF_019927345.2,MRSN740795,Ukraine,no,2019,Homo sapiens,respiratory,SAMN18874776,5848109,4,3,10,0,1,1,0,blaOXA-48,Col(CriePir75);IncFIB(K),yes
+GCF_019927385.2,MRSN731029,South Korea,no,2019,Homo sapiens,urine,SAMN18874774,5730003,4,3,12,0,0,0,0,,IncFIB(K);IncFII,no
+GCF_019927405.2,MRSN702261,Kenya,yes,2019,Homo sapiens,wound,SAMN18874770,5378015,2,1,13,1,0,0,0,,,yes
+GCF_019927425.2,MRSN702325,Kenya,yes,2019,Homo sapiens,wound,SAMN18874771,5535407,6,5,9,0,0,0,0,,IncFIB(K);IncR;repB(R1701),no
+GCF_019927525.2,MRSN681054,Philippines,no,2015,Homo sapiens,urine,SAMN18874767,5516582,5,4,21,1,1,0,1,blaNDM-7,Col440I;ColRNAI;IncFIB(K);IncQ1,yes
+GCF_019927625.2,MRSN613682,Kenya,yes,2018,Homo sapiens,Enviromental,SAMN18874760,5896652,8,7,37,0,2,0,1,blaNDM-1,Col440I;ColpVC;IncFIA(HI1);IncFIB(K);IncFIB(Mar);IncFII;IncFII(pKPX1);IncHI1B;IncR;repB(R1701),yes
+GCF_019927655.2,MRSN614201,Kenya,yes,2018,Homo sapiens,Enviromental,SAMN18874761,5699934,5,4,6,1,0,0,0,,Col(pHAD28);IncFIB(K),yes
+GCF_019928045.2,MRSN515247,Jordan,no,2016,Homo sapiens,not collected,SAMN18874741,5927864,6,5,16,0,1,0,2,blaNDM-1;blaOXA-48,ColRNAI;IncFIB(pQil);IncHI1B;IncL/M(pMU407);IncR;repB,yes
+GCF_019928215.2,MRSN430405,Israel,no,2013,Homo sapiens,blood,SAMN18874733,5725638,4,3,16,0,0,0,1,blaKPC-3,ColRNAI;IncFIB(K);IncFIB(pQil),yes
+GCF_019928365.2,MRSN368320,Kenya,yes,2015,Homo sapiens,blood,SAMN18874725,5778142,8,7,14,0,1,0,1,blaOXA-232,Col440I;ColKP3;IncFIB(K),yes
+GCF_019928405.2,MRSN366562,Kenya,yes,2015,Homo sapiens,urine,SAMN18874723,5911839,8,7,21,1,1,2,1,blaOXA-181,IncFIB(Mar);IncFII(pKPX1);IncHI1B;IncR;repB(R1701),yes
+GCF_019928625.2,MRSN22265,Peru,no,2012,Homo sapiens,respiratory,SAMN18874709,5448399,4,3,16,0,0,0,0,,IncFIA(HI1);IncFII(pSDP9R),no
+GCF_019930085.2,MRSN19073,Afghanistan,no,2013,Homo sapiens,wound,SAMN18874704,5524343,4,3,12,0,1,0,0,,IncFIB(K),yes
+GCF_019930285.2,MRSN13748,Turkey,no,2011,Homo sapiens,blood,SAMN18874693,5793606,3,2,19,0,0,0,1,blaOXA-48,IncFIB(K);IncFII;IncL/M(pOXA-48),yes
+GCF_019930345.2,MRSN6778,USA,no,2011,Homo sapiens,urine,SAMN18874690,5657136,3,2,14,0,1,0,0,,IncFIB(K);IncFII;repB(R1701),yes
+GCF_019930355.2,MRSN6031,Germany,no,2011,Homo sapiens,not collected,SAMN18874689,5436284,3,2,14,0,1,0,0,,IncFIB(K);IncFII;repB(R1701),yes
+GCF_020406995.2,MRSN752729,Italy,no,2019,Homo sapiens,Surveillance,SAMN18874780,5922434,6,5,22,0,2,0,1,blaNDM-1,IncFIB(Mar);IncFIB(pQil);IncHI1B;IncR,yes
+GCF_020407015.2,MRSN368001,Kenya,yes,2015,Homo sapiens,not collected,SAMN18874724,5848599,3,2,20,1,0,0,1,blaNDM-1,IncFIB(K);IncFIB(Mar);IncHI1B,yes
+GCF_020525645.1,SB1170,Netherlands,no,2002,Homo sapiens,feces,SAMN22024793,5644528,3,2,4,0,0,0,0,,Col440I;IncFIB(K);IncFII,no
+GCF_020526005.1,SB2390,Curacao,no,2002,Homo sapiens,Urinary tract,SAMN22024794,5697330,4,3,14,0,0,0,0,,IncFIB(K);IncR,no
+GCF_020906545.1,KP_3,Tanzania,yes,2018,,soil/stream/plastic litter,SAMN13620534,5562023,2,1,16,1,1,0,0,,IncFIB(K),yes
+GCF_022790305.2,2016-733,Norway,no,2016,,marine environment,SAMN13382572,5829750,7,6,4,0,0,0,0,,IncFIB(K);IncFIB(pQil);IncR,no
+GCF_022964795.1,Iso00267,Ghana,yes,2016,Homo sapiens,Chronic wound,SAMN17766602,5729943,5,4,19,0,1,0,0,,ColRNAI;IncFIA(HI1);IncFIB(K);repB(R1701),yes
+GCF_022964835.1,Iso00100,Ghana,yes,2016,Homo sapiens,Chronic wound,SAMN17766553,5611909,5,4,26,0,1,0,0,,Col440I;ColRNAI;IncFIB(K);repB(R1701),yes
+GCF_022964855.1,Iso00199,Ghana,yes,2016,Homo sapiens,Chronic wound,SAMN17766581,5637364,5,4,12,0,1,0,0,,IncFIB(K);IncP1,yes
+GCF_022964875.1,Iso00073,Ghana,yes,2016,Homo sapiens,Chronic wound,SAMN17766548,5821381,5,4,23,0,1,0,0,,IncFIA(HI1);IncFIB(K);IncFII;IncR,yes
+GCF_023920325.1,EFN 299,Ghana,yes,2018,Homo sapiens,sputum culture,SAMN26139404,5729441,8,7,20,2,0,0,1,blaOXA-48,ColRNAI;IncFIA(HI1);IncFIB(K);IncFII;IncL/M(pOXA-48);IncQ1;IncR,yes
+GCF_025144525.1,10MC160002271,Qatar,no,2016,Homo sapiens,pus,SAMN15813776,5806556,6,5,29,0,1,0,2,blaNDM-5;blaOXA-48,IncFIB(Mar);IncHI1B;IncL/M(pOXA-48),yes
+GCF_027126715.1,KP6870155,not applicable,no,not ,Homo sapiens,not applicable,SAMN23708555,5554356,6,5,8,0,0,0,0,,Col(pHAD28);IncFIB(K);IncN;IncR;IncU,no
+GCF_029025805.1,RX.G5M15,Hong Kong,no,2021,,Shoe,SAMN33453558,5381940,3,2,4,0,0,0,0,,Col440I;IncFIB(K);IncFII,no
+GCF_029201485.1,GN4539,Jamaica,no,2021,Homo sapiens,urine,SAMN30273448,5657937,5,4,19,0,1,0,1,blaNDM-5,ColRNAI;IncFIB(K);IncR;IncX3,yes
+GCF_030845375.1,505107,Egypt,yes,2016,Homo sapiens,missing,SAMN36071316,5352160,3,2,4,0,0,0,0,,IncFIA(HI1);IncHI1B;repB,no
+GCF_030845635.1,550037,Uganda,yes,2017,Homo sapiens,respiratory,SAMN36071303,5396302,2,1,4,0,0,0,0,,RepB;repB,no
+GCF_030845675.1,517485,Egypt,yes,2014,Homo sapiens,missing,SAMN36071301,6054606,7,6,17,0,1,0,0,,IncA/C2;IncFIA(HI1);IncFIB(K)(pCAV1099-114);IncFIB(pQil);IncX3,yes
+GCF_034421615.1,FF29-002PS2,Tanzania,yes,2022,Homo sapiens,Pus,SAMN38454646,5793213,7,6,15,1,0,0,2,blaNDM-5;blaOXA-181,ColKP3;IncFIB(K);IncFII;IncX3,yes
+GCF_037031245.3,ODKB-16,Russia,no,2018,Homo sapiens,tracheobronchial tree,SAMN38878515,5830643,5,4,14,0,0,0,0,,IncFIA(HI1);IncHI1B;IncL/M(pOXA-48);repB,no
+GCF_045037375.1,98229,Egypt,yes,2020,Homo sapiens,swab,SAMN44530458,5824571,5,4,21,0,1,0,2,blaNDM-5;blaOXA-48,ColRNAI;IncFIB(Mar);IncFIB(pQil);IncHI1B;IncL/M(pOXA-48),yes
+GCF_045037455.1,98890,Egypt,yes,2020,Homo sapiens,urine,SAMN44530465,5874727,7,6,16,0,1,0,2,blaNDM-5;blaOXA-48,ColRNAI;IncFIB(Mar);IncFIB(pQil);IncHI1B;IncL/M(pOXA-48),yes
+GCF_045037835.1,98231,Egypt,yes,2020,Homo sapiens,urine,SAMN44530460,5796890,5,4,27,0,1,0,3,blaNDM-5;blaOXA-48,Col440II;ColRNAI;IncFIA(HI1);IncFIB(K)(pCAV1099-114);IncL/M(pOXA-48);IncR;RepB,yes
+GCF_045288205.1,FF29-001BS,Tanzania,yes,2022,Homo sapiens,blood,SAMN38451788,5750033,8,7,17,1,0,0,3,blaNDM-5;blaOXA-181,ColKP3;ColpVC;IncFIB(K);IncFII;IncX3,yes
+GCF_046031135.2,23_A,Spain,no,2022,Homo sapiens,missing,SAMN35827767,5594754,6,5,10,0,1,0,1,blaOXA-48,IncFIB(K);IncL/M(pOXA-48),yes
+GCF_046529105.1,35Gaza2023,Gaza Strip,no,2023,Homo sapiens,blood culture,SAMN39921800,5840685,3,2,24,1,0,1,0,blaNDM-5,IncFIB(Mar);IncFIB(pQil);IncHI1B;IncR,yes
+GCF_046736255.1,GN4144,Guatemala,no,2019,Homo sapiens,Orotracheal aspirate,SAMN39321918,5754305,7,6,11,0,0,0,1,blaOXA-232,Col440I;ColKP3;IncFIB(K);IncX4,yes
+GCF_051549555.1,KP873,Hungary,no,2021,Homo sapiens,blood,SAMN37732685,5553410,3,2,4,0,0,0,0,,IncFIB(K);IncFII,no
+GCF_051549705.1,KP2208042,Ireland,no,2022,Homo sapiens,missing,SAMN46544982,6175718,5,4,21,0,1,0,2,blaNDM-1;blaOXA-48,IncFIB(K);IncFIB(Mar);IncHI1B;IncL/M(pOXA-48),yes
+GCF_051620725.1,KPE111,Australia,no,2021,Homo sapiens,blood,SAMN49815548,5441763,5,4,6,0,0,0,0,,IncFIB(K);IncN,no
+GCF_052068375.1,KP7452024BG,Bulgaria,no,2024,Homo sapiens,human urine,SAMN50231565,5701405,4,3,18,0,0,1,0,blaNDM-5,IncFIB(K);IncFIB(pQil);IncFII;IncR,yes
+GCF_052373235.2,JH-p-10,Argentina,no,2023,Homo sapiens,missing,SAMN50739028,5734946,6,5,18,1,0,0,1,blaNDM-5,Col(pHAD28);ColpVC;IncFIA(HI1);IncFIB(K);IncFII;IncR;repB(R1701),yes
+GCF_053691675.1,21AR0491,New Zealand,no,2021,Homo sapiens,Screen,SAMN51215382,5955759,3,2,34,0,1,0,1,blaIMP-4,IncFIB(K);IncHI2;IncHI2A,yes
+GCF_054047925.1,ESBLKP_MG15,Malaysia,no,2024,Homo sapiens,Rectal swab,SAMN50743364,5849504,3,2,13,0,1,0,0,,IncHI1B;IncR;repB,yes
+GCF_054391535.1,PRO_A-1465-6W-A_ESBL,Tanzania,yes,2022,Homo sapiens,feces,SAMN53669762,5412465,3,2,12,0,1,0,0,,IncFIB(pKPHS1);repB(R1701),yes
+GCF_054391795.1,PRO_A-1010-6W-A_ESBL,Tanzania,yes,2022,Homo sapiens,feces,SAMN53669743,5611841,5,4,15,0,1,0,0,,Col440II;IncFIB(K),yes
+GCF_056113455.1,W817,Greece,no,2025,,Hospital wastewater,SAMN55192510,5867554,5,4,15,1,0,0,1,blaKPC-2,IncFIB(K);IncFIB(Mar);IncFIB(pQil),yes
+GCF_056268965.2,LAU_91,Lebanon,no,2025,Homo sapiens,missing,SAMN54886993,5914682,7,6,27,0,1,0,2,blaNDM-5;blaOXA-48,Col440II;ColRNAI;IncFIB(Mar);IncHI1B;IncL/M(pOXA-48),yes
+GCF_056382215.1,S6B,Nigeria,yes,2024,Gallus gallus,Poultry farm,SAMN54441709,5348110,2,1,17,2,1,0,0,,IncFIB(K)(pCAV1099-114);IncHI1B,yes
+GCF_056644195.2,,Senegal,yes,2024,Homo sapiens,urine,SAMN56433692,5579988,3,2,4,0,0,0,0,,IncHI1B;repB,no
+GCF_057812755.1,1342KP,Czech Republic,no,2022,Homo sapiens,,SAMN53300914,6005050,5,4,8,0,1,0,1,blaOXA-48,Col(CriePir75);IncFIB(K);IncFIB(Mar);IncHI1B,yes
+GCF_058068485.1,Kpn_16-3466,Saint Kitts and Nevis,no,2016,feline,Broncho-alveolar lavage (BAL) fluid,SAMN60394100,5531160,3,2,14,0,1,0,0,,IncFIB(K),yes
+GCF_058119605.1,KP/21/38R,India,no,2021,Homo sapiens,gut stool,SAMN44502090,5860053,3,2,28,0,1,0,3,blaNDM-1,IncFIB(K);IncFIB(Mar);IncHI1B,yes
+GCF_058216715.1,GN4746,Costa Rica,no,2021,Homo sapiens,tissue,SAMN55315751,5917475,5,4,19,1,0,0,1,blaNDM-1,ColRNAI;IncA/C2;IncFIB(K),yes
+GCF_059237735.1,JRCGR-Kleb,Pakistan,no,2023,Homo sapiens,blood,SAMN42492081,5833586,6,5,18,2,0,0,2,blaNDM-5;blaOXA-232,ColKP3;IncFIA;IncFIB(pQil);IncFII(pAMA1167-NDM-5);IncX3,yes
+GCF_059932905.2,04A19CPO004,Canada,no,2019,Homo sapiens,missing,SAMN29503399,5890221,6,5,20,1,0,0,2,blaNDM-1;blaOXA-232,ColKP3;IncFIB(Mar);IncHI1B,yes
+GCF_060240835.1,F0067,Switzerland,no,2018,alfalfa-cress,sprouts,SAMN43844645,5660557,3,2,12,0,1,0,0,,IncFIB(K);IncFII,yes
+GCF_060388525.1,KP98,missing,no,2019,Homo sapiens,sputum,SAMN49942157,5730598,4,3,22,0,2,0,1,blaKPC-2,ColRNAI;IncFIB(K);IncR;repB(R1701),yes
+GCF_060517785.1,,not collected,no,not ,not collected,not collected,SAMN57400925,5876025,4,3,22,1,0,0,1,blaOXA-181,ColKP3;IncA/C2;IncFIB(K);IncX3,yes
+GCF_061110795.1,CCUG 77088,Sweden,no,2022,Homo sapiens,fecal sample,SAMN44370164,5984492,6,5,15,0,1,0,1,blaNDM-5,IncFIB(Mar);IncHI1B;IncR,yes
+GCF_061579955.1,,Viet Nam,no,2024,,seafood processing wastewater,SAMN63155445,5458328,3,2,14,0,0,0,0,,ColRNAI;IncFIB(K),no
+GCF_061612755.1,KP_B1,Poland,no,2025,,river water,SAMN63192485,5900016,4,3,21,0,1,0,1,blaNDM-5,IncFIB(Mar);IncFIB(pKPHS1);IncHI1B;IncR,yes
+GCF_062052460.1,VetCLIN_AMR_CPE_5,United Kingdom,no,2025,Canis lupus familiaris,urine,SAMN61880625,5508992,4,3,8,0,0,0,1,blaOXA-181,Col440II;ColKP3;ColRNAI;IncFIA(HI1);IncX3;repB(R1701),yes
+GCF_062075177.1,2023N24-011,Taiwan,no,2023,Homo sapiens,blood,SAMN57316767,5801748,4,3,13,0,0,0,1,blaKPC-2,ColRNAI;IncA/C2;IncFII(pHN7A8);IncN;IncR,yes
+GCF_062075178.1,2023N24-008,Taiwan,no,2023,Homo sapiens,blood,SAMN57316766,5844259,5,4,16,0,0,0,1,blaKPC-2,ColRNAI;IncA/C2;IncFII(pHN7A8);IncFII(pSDP9R);IncR,yes
+GCF_062077388.1,UCO-360,Chile,no,2024,Homo sapiens,urine,SAMN64130752,5830485,5,4,16,0,0,0,2,blaKPC-21;blaNDM-1,IncA/C2;IncFIB(pQil);IncFII(pSDP9R),yes
+GCF_062080493.1,RSU-KP-Osteomyelitis1,Latvia,no,2025,Homo sapiens,Surgical material,SAMN64511890,5884927,6,5,14,0,0,0,1,blaKPC-3,ColRNAI;IncFIB(K);IncFIB(Mar);IncHI1B;IncX3,yes
+GCF_062090250.1,P259,Brazil,no,2023,,vegetable,SAMN64872080,5817306,4,3,8,0,1,0,0,,Col(IMGS31);IncFIB(K);IncFIB(Mar);IncHI1B,yes
+GCF_062091070.1,KU-00156,Japan,no,2025,Homo sapiens,urine,SAMD01927836,5514001,3,2,32,0,0,0,1,blaNDM-5,IncHI2;IncHI2A,yes
+GCF_062097580.1,CNR6783,Reunion,no,2025,Homo sapiens,liver abscess,SAMN65133774,5784863,3,2,4,0,0,0,0,,IncFIA(HI1);IncFIB(K),no
+GCF_062100382.1,KPT3,China,no,2025,Homo sapiens,blood,SAMN64237094,6073350,7,6,12,0,0,0,1,blaKPC-2,ColRNAI;IncFIB(pKPHS1);IncFII(pHN7A8);IncFII(pSDP9R);IncHI1B;IncR;repB,yes
+GCF_062101965.1,c14,China,no,2026,Homo sapiens,,SAMN65209729,6052849,6,5,16,0,1,0,1,blaKPC-2,ColRNAI;IncFII(pHN7A8);IncFII(pSDP9R);IncHI1B;IncR;repB,yes
+GCF_062105497.1,CUVET23-1731,Thailand,no,2023,dog,Hemoculture,SAMN52392046,5800402,6,5,16,1,0,0,1,blaOXA-181,Col(BS512);ColKP3;IncFIB(K);IncR;IncX3,yes
+GCF_928375965.1,,Venezuela,no,2014,,,SAMEA12561090,5588326,5,4,10,0,0,0,0,,Col440I;IncFIB(K);IncL/M(pOXA-48),no
+GCF_946966015.1,,not stated,no,,,,SAMEA11350960,5762707,3,2,14,0,1,0,0,,IncFIB(K);IncFIB(pKPHS1),yes
+GCF_964199005.1,Zagreb039,Croatia,no,2021,Homo sapiens,clinical material,SAMEA115720042,5629644,5,4,12,1,1,0,1,blaOXA-48,Col440II;IncFIA(HI1);IncR,yes
+GCF_965283175.2,,France,no,2022,,,SAMEA117982244,5532301,6,5,9,0,0,0,0,,Col440I;IncHI1B,no
+GCF_977019125.1,,Malawi,yes,2010,Homo sapiens,abdomen,SAMEA120474026,5605769,5,4,14,0,1,0,0,,IncFIB(K);IncR,yes
+GCF_977019135.2,,Malawi,yes,2019,Homo sapiens,blood,SAMEA120474029,5718374,5,4,25,0,2,0,0,,IncFIA(HI1);IncFIB(K);IncFIB(pQil);IncR,yes
+GCF_977019145.2,,Malawi,yes,2017,Homo sapiens,CSF,SAMEA120474027,5741448,4,3,14,0,1,0,0,,IncFIB(K),yes
+GCF_977019155.2,,Malawi,yes,2017,Homo sapiens,blood,SAMEA120474028,5733308,3,2,14,0,1,0,0,,IncFIB(K),yes
+GCF_977019965.1,,Malawi,yes,2019,Homo sapiens,blood,SAMEA120474030,5424902,4,3,13,0,1,0,0,,IncR,yes
+GCF_984572935.1,,restricted access,no,rest,,restricted access,SAMEA122715351,5765270,6,5,16,0,0,0,1,blaKPC-2,ColRNAI;IncFIB(K);IncFIB(pQil),yes
+GCF_990135710.1,,South Africa,yes,2022,Homo sapiens,Tissue,SAMEA123410767,5691776,4,3,13,0,1,0,1,blaOXA-48,IncFIB(K)(pCAV1099-114);IncL/M(pOXA-48),yes
+GCF_990135726.1,,South Africa,yes,2022,Homo sapiens,sputum,SAMEA123410768,5869546,4,3,13,0,1,0,1,blaOXA-232,ColKP3;ColRNAI;IncFIB(Mar);IncHI1B,yes
+GCF_990135738.1,,South Africa,yes,2022,Homo sapiens,Abdominal Abscess,SAMEA123410765,5869893,3,2,21,1,0,0,2,blaNDM-1;blaOXA-232,ColKP3;IncFIB(Mar);IncHI1B,yes
+GCF_990135739.1,,South Africa,yes,2022,Homo sapiens,urine,SAMEA123410766,5869888,3,2,21,1,0,0,2,blaNDM-1;blaOXA-232,ColKP3;IncFIB(Mar);IncHI1B,yes
+GCF_990135740.1,,South Africa,yes,2022,Homo sapiens,urine,SAMEA123410769,5707107,3,2,13,0,1,0,0,,IncFIB(K);IncX3,yes
+GCF_990135752.1,,South Africa,yes,2022,Homo sapiens,Blood Culture,SAMEA123410775,5673239,4,3,19,0,1,0,1,blaOXA-181,ColKP3;IncFIA(HI1);IncFIB(K);IncR;IncX3,yes
+GCF_990135753.1,,South Africa,yes,2022,Homo sapiens,Blood Culture,SAMEA123410771,5658532,3,2,18,0,1,0,1,blaOXA-181,ColKP3;IncFIB(K);IncX3,yes
+GCF_990135754.1,,South Africa,yes,2022,Homo sapiens,urine,SAMEA123410770,5664102,3,2,18,0,1,0,1,blaOXA-181,ColKP3;IncFIB(K);IncX3,yes
+GCF_990135755.1,,South Africa,yes,2022,Homo sapiens,urine,SAMEA123410774,5804321,3,2,6,0,0,0,1,blaOXA-181,ColKP3;IncFIB(Mar);IncX3;RepB,yes
+GCF_990135757.1,,South Africa,yes,2022,Homo sapiens,sputum,SAMEA123410783,5938569,6,5,18,1,1,0,2,blaNDM-1;blaOXA-232,ColKP3;IncFIB(Mar);IncFIB(pQil);IncHI1B,yes
+GCF_990135759.1,,South Africa,yes,2022,Homo sapiens,Tissue,SAMEA123410773,5758695,5,4,8,0,1,0,1,blaNDM-1,IncFIB(K)(pCAV1099-114);IncFIB(pQil);IncFII(pECLA);IncR,yes
+GCF_990135760.1,,South Africa,yes,2022,Homo sapiens,urine,SAMEA123410781,5924966,6,5,21,0,1,0,2,blaNDM-1;blaOXA-232,ColKP3;ColRNAI;IncFIB(Mar);IncHI1B,yes
+GCF_990135761.1,,South Africa,yes,2022,Homo sapiens,bone,SAMEA123410784,6006487,7,6,21,0,1,0,2,blaNDM-1;blaOXA-232,IncFIB(Mar);IncFIB(pQil);IncHI1B;p0111,yes
+GCF_990135763.1,,South Africa,yes,2022,Homo sapiens,Intra-abdominal fluid,SAMEA123410772,5843133,7,6,23,1,1,0,1,blaOXA-48,ColRNAI;IncFIB(K)(pCAV1099-114);IncFIB(pKPHS1);IncFII(Yp);IncL/M(pOXA-48);IncU;RepB;repB(R1701),yes
+GCF_990135768.1,,South Africa,yes,2022,Homo sapiens,(1) Tracheal aspirate; (2) CVP Tip,SAMEA123410787,5680626,3,2,19,0,1,0,1,blaNDM-1,IncFIB(K);IncFIB(pQil),yes
+GCF_990135769.1,,South Africa,yes,2022,Homo sapiens,Blood Culture,SAMEA123410788,5809826,6,5,25,0,1,0,2,blaNDM-1;blaOXA-181,ColKP3;FII(pBK30683);IncFIA(HI1);IncFIB(K);IncL/M;IncR;IncX3,yes
+GCF_990135770.1,,South Africa,yes,2020,Homo sapiens,Blood Culture,SAMEA123410777,5675703,5,4,16,1,0,0,1,blaOXA-48,ColRNAI;IncFIB(K)(pCAV1099-114);IncFIB(pQil);IncL/M(pOXA-48);RepB;repB(R1701),yes
+GCF_990135773.1,,South Africa,yes,2022,Homo sapiens,urine,SAMEA123410785,5736071,4,3,25,0,1,1,1,blaNDM-1;blaOXA-181,ColKP3;IncFIA(HI1);IncFIB(K);IncL/M;IncR;IncX3,yes
+GCF_990135774.1,,South Africa,yes,2022,Homo sapiens,(1) Tracheal Aspirate; (2) Pus Swab; (3) Tracheal aspirate,SAMEA123410782,5616885,6,5,16,0,1,0,1,blaOXA-181,Col440I;ColKP3;IncFIA(HI1);IncFIB(K)(pCAV1099-114);IncN3;IncR;IncX3;RepB;repFIB,yes
+GCF_990135775.1,,South Africa,yes,2022,Homo sapiens,urine,SAMEA123410779,5682069,5,4,21,0,1,0,1,blaOXA-48,ColRNAI;IncFIB(K)(pCAV1099-114);IncL/M(pOXA-48);IncN,yes
+GCF_990135776.1,,South Africa,yes,2022,Homo sapiens,urine,SAMEA123410778,5676573,5,4,15,0,1,0,1,blaOXA-48,ColRNAI;IncFIB(K)(pCAV1099-114);IncL/M(pOXA-48),yes
+GCF_990135777.1,,South Africa,yes,2022,Homo sapiens,urine,SAMEA123410786,5738729,6,5,25,0,1,0,2,blaNDM-1;blaOXA-181,ColKP3;IncFIA(HI1);IncFIB(K);IncL/M;IncR;IncX3,yes
+GCF_990135778.1,,South Africa,yes,2022,Homo sapiens,urine,SAMEA123410776,5791031,5,4,18,0,1,0,0,,ColKP3;ColRNAI;IncFIB(Mar);IncHI1B,yes

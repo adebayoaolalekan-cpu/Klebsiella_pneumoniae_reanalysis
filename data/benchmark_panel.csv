@@ -1,0 +1,31 @@
+accession,strain,sequence_type,country,african,collection_year,host,isolation_source,biosample,total_length,replicons,plasmids,amr_genes_total,ctxm15_chromosome,ctxm15_plasmid,carbapenemase_chromosome,carbapenemase_plasmid,carbapenemase_families,plasmid_replicon_types,target_genes_total,selection_reason
+GCF_017161135.1,EGKP3,35,Egypt,yes,2015,Homo sapiens,fecal isolate from poultry farm worker,SAMN13497075,5794831,8,7,24,0,1,0,1,blaNDM-1,ColRNAI;IncFIB(K);IncL/M(pMU407);IncR;IncX1,2,African (Egypt)
+GCF_045037835.1,98231,101,Egypt,yes,2020,Homo sapiens,urine,SAMN44530460,5796890,5,4,27,0,1,0,3,blaNDM-5;blaOXA-48,Col440II;ColRNAI;IncFIA(HI1);IncFIB(K)(pCAV1099-114);IncL/M(pOXA-48);IncR;RepB,4,carbapenemase blaNDM-5
+GCF_022964855.1,Iso00199,17,Ghana,yes,2016,Homo sapiens,Chronic wound,SAMN17766581,5637364,5,4,12,0,1,0,0,,IncFIB(K);IncP1,1,adds 1 replicon type(s)
+GCF_023920325.1,EFN 299,11,Ghana,yes,2018,Homo sapiens,sputum culture,SAMN26139404,5729441,8,7,20,2,0,0,1,blaOXA-48,ColRNAI;IncFIA(HI1);IncFIB(K);IncFII;IncL/M(pOXA-48);IncQ1;IncR,3,chromosomal target gene (African)
+GCF_019928405.2,MRSN366562,147,Kenya,yes,2015,Homo sapiens,urine,SAMN18874723,5911839,8,7,21,1,1,2,1,blaOXA-181,IncFIB(Mar);IncFII(pKPX1);IncHI1B;IncR;repB(R1701),5,chromosomal target gene (African)
+GCF_020407015.2,MRSN368001,14,Kenya,yes,2015,Homo sapiens,not collected,SAMN18874724,5848599,3,2,20,1,0,0,1,blaNDM-1,IncFIB(K);IncFIB(Mar);IncHI1B,2,chromosomal target gene (African)
+GCF_056382215.1,S6B,966,Nigeria,yes,2024,Gallus gallus,Poultry farm,SAMN54441709,5348110,2,1,17,2,1,0,0,,IncFIB(K)(pCAV1099-114);IncHI1B,3,"only Nigerian complete genome (poultry, 2024)"
+GCF_001316565.3,ST101:960186733,101,South Africa,yes,miss,Homo sapiens,missing,SAMN04011426,5846356,3,2,21,1,0,0,1,blaNDM-1,IncFIB(K);repB(R1701),2,chromosomal target gene (African)
+GCF_990135738.1,,2497,South Africa,yes,2022,Homo sapiens,Abdominal Abscess,SAMEA123410765,5869893,3,2,21,1,0,0,2,blaNDM-1;blaOXA-232,ColKP3;IncFIB(Mar);IncHI1B,3,chromosomal target gene (African)
+GCF_990135739.1,,2497,South Africa,yes,2022,Homo sapiens,urine,SAMEA123410766,5869888,3,2,21,1,0,0,2,blaNDM-1;blaOXA-232,ColKP3;IncFIB(Mar);IncHI1B,3,chromosomal target gene (African)
+GCF_990135757.1,,6787,South Africa,yes,2022,Homo sapiens,sputum,SAMEA123410783,5938569,6,5,18,1,1,0,2,blaNDM-1;blaOXA-232,ColKP3;IncFIB(Mar);IncFIB(pQil);IncHI1B,4,chromosomal target gene (African)
+GCF_990135761.1,,2497,South Africa,yes,2022,Homo sapiens,bone,SAMEA123410784,6006487,7,6,21,0,1,0,2,blaNDM-1;blaOXA-232,IncFIB(Mar);IncFIB(pQil);IncHI1B;p0111,3,adds 1 replicon type(s)
+GCF_990135763.1,,219,South Africa,yes,2022,Homo sapiens,Intra-abdominal fluid,SAMEA123410772,5843133,7,6,23,1,1,0,1,blaOXA-48,ColRNAI;IncFIB(K)(pCAV1099-114);IncFIB(pKPHS1);IncFII(Yp);IncL/M(pOXA-48);IncU;RepB;repB(R1701),3,chromosomal target gene (African)
+GCF_990135769.1,,17,South Africa,yes,2022,Homo sapiens,Blood Culture,SAMEA123410788,5809826,6,5,25,0,1,0,2,blaNDM-1;blaOXA-181,ColKP3;FII(pBK30683);IncFIA(HI1);IncFIB(K);IncL/M;IncR;IncX3,3,adds 1 replicon type(s)
+GCF_990135773.1,,17,South Africa,yes,2022,Homo sapiens,urine,SAMEA123410785,5736071,4,3,25,0,1,1,1,blaNDM-1;blaOXA-181,ColKP3;IncFIA(HI1);IncFIB(K);IncL/M;IncR;IncX3,3,chromosomal target gene (African)
+GCF_990135774.1,,17,South Africa,yes,2022,Homo sapiens,(1) Tracheal Aspirate; (2) Pus Swab; (3) Tracheal aspirate,SAMEA123410782,5616885,6,5,16,0,1,0,1,blaOXA-181,Col440I;ColKP3;IncFIA(HI1);IncFIB(K)(pCAV1099-114);IncN3;IncR;IncX3;RepB;repFIB,2,adds 2 replicon type(s)
+GCF_990135775.1,,1927,South Africa,yes,2022,Homo sapiens,urine,SAMEA123410779,5682069,5,4,21,0,1,0,1,blaOXA-48,ColRNAI;IncFIB(K)(pCAV1099-114);IncL/M(pOXA-48);IncN,2,adds 1 replicon type(s)
+GCF_052373235.2,JH-p-10,11,Argentina,no,2023,Homo sapiens,missing,SAMN50739028,5734946,6,5,18,1,0,0,1,blaNDM-5,Col(pHAD28);ColpVC;IncFIA(HI1);IncFIB(K);IncFII;IncR;repB(R1701),2,adds 2 replicon type(s)
+GCF_062077388.1,UCO-360,25,Chile,no,2024,Homo sapiens,urine,SAMN64130752,5830485,5,4,16,0,0,0,2,blaKPC-21;blaNDM-1,IncA/C2;IncFIB(pQil);IncFII(pSDP9R),2,carbapenemase blaKPC-21
+GCF_062101965.1,c14,11,China,no,2026,Homo sapiens,,SAMN65209729,6052849,6,5,16,0,1,0,1,blaKPC-2,ColRNAI;IncFII(pHN7A8);IncFII(pSDP9R);IncHI1B;IncR;repB,2,adds 2 replicon type(s)
+GCF_016801375.1,33Kpn22,258,Colombia,no,2015,Homo sapiens,blood,SAMN16246926,6102548,6,5,15,0,0,1,1,blaKPC-3,IncFIB(K);IncFII(Yp);IncI2;IncR;repA(pKOX);repB(R1701),2,adds 2 replicon type(s)
+GCF_046736255.1,GN4144,25,Guatemala,no,2019,Homo sapiens,Orotracheal aspirate,SAMN39321918,5754305,7,6,11,0,0,0,1,blaOXA-232,Col440I;ColKP3;IncFIB(K);IncX4,1,adds 1 replicon type(s)
+GCF_019928215.2,MRSN430405,512,Israel,no,2013,Homo sapiens,blood,SAMN18874733,5725638,4,3,16,0,0,0,1,blaKPC-3,ColRNAI;IncFIB(K);IncFIB(pQil),1,carbapenemase blaKPC-3
+GCF_053691675.1,21AR0491,429,New Zealand,no,2021,Homo sapiens,Screen,SAMN51215382,5955759,3,2,34,0,1,0,1,blaIMP-4,IncFIB(K);IncHI2;IncHI2A,2,carbapenemase blaIMP-4
+GCF_059237735.1,JRCGR-Kleb,231,Pakistan,no,2023,Homo sapiens,blood,SAMN42492081,5833586,6,5,18,2,0,0,2,blaNDM-5;blaOXA-232,ColKP3;IncFIA;IncFIB(pQil);IncFII(pAMA1167-NDM-5);IncX3,4,adds 2 replicon type(s)
+GCF_019927525.2,MRSN681054,340,Philippines,no,2015,Homo sapiens,urine,SAMN18874767,5516582,5,4,21,1,1,0,1,blaNDM-7,Col440I;ColRNAI;IncFIB(K);IncQ1,3,carbapenemase blaNDM-7
+GCF_062105497.1,CUVET23-1731,147,Thailand,no,2023,dog,Hemoculture,SAMN52392046,5800402,6,5,16,1,0,0,1,blaOXA-181,Col(BS512);ColKP3;IncFIB(K);IncR;IncX3,2,adds 1 replicon type(s)
+GCF_019927345.2,MRSN740795,395,Ukraine,no,2019,Homo sapiens,respiratory,SAMN18874776,5848109,4,3,10,0,1,1,0,blaOXA-48,Col(CriePir75);IncFIB(K),2,adds 1 replicon type(s)
+GCF_001644765.1,SKGH01,147,United Arab Emirates,no,2015,Homo sapiens,Urine sample,SAMN04917370,6088457,6,5,15,1,0,3,0,blaOXA-181,IncFIB(Mar);IncFII;IncFII(pKPX1);IncHI1B;IncN4;repB(R1701),4,adds 1 replicon type(s)
+GCF_060388525.1,KP98,1326,missing,no,2019,Homo sapiens,sputum,SAMN49942157,5730598,4,3,22,0,2,0,1,blaKPC-2,ColRNAI;IncFIB(K);IncR;repB(R1701),3,carbapenemase blaKPC-2
