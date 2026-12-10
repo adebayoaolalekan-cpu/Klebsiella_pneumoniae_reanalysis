@@ -25,8 +25,10 @@ import subprocess
 import sys
 import tempfile
 
+HERE = os.path.dirname(os.path.abspath(__file__))
 MIN_REPEAT_BP = 500       # insert size; shorter repeats are spanned by a read pair
 MIN_IDENTITY = 95.0
+N50_TOLERANCE = 0.10      # fixed before the panel runs
 
 
 def read_fasta(path):
@@ -184,16 +186,32 @@ def b1_interior(contigs, n_breaks, rng, min_piece=2000):
     return out
 
 
-def b2_shave(contigs, target_n, rng, min_frag=300, max_frag=5000):
+def load_tail_pool(path=None):
+    """Real short-contig lengths that B2 draws from."""
+    if path is None:
+        path = os.path.join(HERE, os.pardir, "data", "medugu_tail_pool.txt")
+    with open(path) as handle:
+        return [int(line) for line in handle
+                if line.strip() and not line.startswith("#")]
+
+
+def b2_shave(contigs, target_n, rng, tail_pool, min_keep=2000):
+    """End shaving with fragment lengths drawn from the real tail distribution.
+
+    Drawing uniformly from 300 to 5000 bp, as an earlier version did, put four
+    times too much sequence into the tail and made its contigs an order of
+    magnitude too long: the deposits are 54.5 percent sub-500 bp contigs holding
+    3.2 percent of the assembly.
+    """
     out = [dict(c) for c in contigs]
     guard = 0
-    while len(out) < target_n and guard < target_n * 60:
+    while len(out) < target_n and guard < target_n * 80:
         guard += 1
-        big = [i for i, c in enumerate(out) if c["length"] > max_frag * 4]
+        frag = rng.choice(tail_pool)
+        big = [i for i, c in enumerate(out) if c["length"] >= frag + min_keep]
         if not big:
-            break
+            continue
         i = rng.choice(big)
-        frag = rng.randint(min_frag, min(max_frag, out[i]["length"] // 4))
         if rng.random() < 0.5:
             left, right = _cut(out[i], frag)
             out[i], piece = right, left
@@ -204,10 +222,13 @@ def b2_shave(contigs, target_n, rng, min_frag=300, max_frag=5000):
     return out
 
 
-def fragment(seqs, hsps, n_interior, target_n, seed, min_repeat=MIN_REPEAT_BP):
+def fragment(seqs, hsps, n_interior, target_n, seed, min_repeat=MIN_REPEAT_BP,
+             tail_pool=None):
     rng = random.Random(seed)
+    if tail_pool is None:
+        tail_pool = load_tail_pool()
     return b2_shave(b1_interior(component_a(seqs, hsps, min_repeat), n_interior, rng),
-                    target_n, rng)
+                    target_n, rng, tail_pool)
 
 
 def n50(lengths):
@@ -220,11 +241,13 @@ def n50(lengths):
     return 0, 0
 
 
-def fit(seqs, hsps, target_n, target_n50, seed, max_breaks=80):
-    """Search B1 break count for the N50 target; A and B2 are not tuned."""
+def fit(seqs, hsps, target_n, target_n50, seed, max_breaks=80, tail_pool=None):
+    """Search B1 for the N50 target, per seed. A is fixed; B2 follows the count."""
+    if tail_pool is None:
+        tail_pool = load_tail_pool()
     best = None
     for nb in range(max_breaks):
-        contigs = fragment(seqs, hsps, nb, target_n, seed)
+        contigs = fragment(seqs, hsps, nb, target_n, seed, tail_pool=tail_pool)
         value, _ = n50([c["length"] for c in contigs])
         err = abs(value - target_n50) / target_n50
         if best is None or err < best[0]:
@@ -256,6 +279,12 @@ def main():
     print("contig kinds: %s" % dict(kinds))
     print("contigs carrying alternative origins: %d"
           % sum(1 for c in contigs if c["alts"]))
+    short = [c["length"] for c in contigs if c["length"] < 10000]
+    print("tail: %d contigs under 10 kb holding %.1f%% of the span"
+          % (len(short), sum(short) / span * 100))
+    if err > N50_TOLERANCE:
+        print("WARNING: N50 is %.1f%% off target, outside the %.0f%% tolerance"
+              % (err * 100, N50_TOLERANCE * 100))
 
 
 if __name__ == "__main__":

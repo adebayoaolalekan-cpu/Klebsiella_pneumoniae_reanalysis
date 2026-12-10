@@ -57,12 +57,44 @@ plus or minus 10 percent relative N50 deviation, fixed here before the panel run
 genome-profile-seed combination outside it is flagged rather than quietly used, and all
 achieved values are reported, not a representative one.
 
-L50 runs 4 to 12 against the deposits' 5 to 16, median 8. One profile falls below the
-observed minimum, and four profile-level values cannot establish that the whole
-contig-length distribution is reproduced. Comparing full length distributions against
-the individual deposits, including the sub-1 kb, sub-5 kb and sub-10 kb counts, is
-outstanding work and is what would test whether B2 reproduces the real short-contig tail
-rather than merely reaching the right count.
+L50 runs 4 to 12 against the deposits' 5 to 16, median 8.
+
+### The short-contig tail, measured and recalibrated
+
+Per-contig lengths for all 16 deposits were fetched from NCBI, which settles what
+contig count actually represents in this data:
+
+| Contig length | Share of all 3,777 contigs |
+|---|---|
+| under 500 bp | 54.5% |
+| 500 bp to 1 kb | 8.2% |
+| 1 to 2 kb | 5.7% |
+| 2 to 5 kb | 8.1% |
+| 5 to 10 kb | 3.9% |
+
+The median contig in a Medugu deposit is 400 bp. A deposit carries a median of 118
+contigs under 1 kb, up to 415 in one case, and everything under 10 kb together holds a
+median of 3.2 percent of the assembly.
+
+This bears directly on the nuisance-parameter question. A contig under 1 kb cannot carry
+both a resistance gene of roughly 870 bp and a replicon marker of roughly 560 bp, so the
+contigs that make up most of the count cannot satisfy R1 either way. The hypothesis is
+still to be tested by the benchmark rather than asserted, but the mechanism now has a
+measurement behind it.
+
+It also exposed a miscalibration. B2 originally drew fragments uniformly from 300 to
+5000 bp, which put four times too much sequence into the tail and made its contigs an
+order of magnitude too long. B2 now samples from the real distribution, committed as
+`medugu_tail_pool.txt`:
+
+| | Contigs under 1 kb | Share of span under 10 kb | Median contig |
+|---|---|---|---|
+| B2 uniform, old | 28 | 13.2% | 3,318 bp |
+| B2 empirical, new | 149 | 7.3% | 989 bp |
+| Real deposits of comparable count | 145 to 233 | 3.2 to 8.2% | 298 to 1,398 bp |
+
+With that change, all four profiles sit inside the plus or minus 10 percent N50
+tolerance across all five seeds.
 
 Reaching the low-N50 profiles takes many more B1 breaks than the high-N50 profiles,
 while repeats contribute 13 contigs throughout. Within the model, this shows N50 can be
@@ -98,9 +130,36 @@ Separating them by aligning every contig back to the reference:
 | Attributable to repeat collapse | 53,559 bp |
 
 The model drops 74,163 bp to collapse against the real 53,559 bp, so it **over-collapses
-by about 38 percent**, not agreeing to within 6 percent. The 500 bp and 95 percent
-identity thresholds are collapsing sequence that SKESA in fact resolved, which is the
-direction a sensitivity analysis on those two parameters now has to address.
+by about 38 percent**, not agreeing to within 6 percent.
+
+### Threshold sensitivity, and why the over-collapse does not move the endpoint
+
+Sweeping both parameters against the measured 53,559 bp:
+
+| Setting | Collapsed | vs real |
+|---|---|---|
+| 95%, 500 bp (original) | 74,163 | +38.5% |
+| 95%, 1500 bp | 57,496 | +7.4% |
+| 97%, 1500 bp | 53,853 | +0.5% |
+| 99%, 1500 bp | 53,446 | -0.2% |
+| 99.5%, 500 bp | 50,666 | -5.4% |
+
+The repeat-length threshold does the work, not identity: 1500 bp lands within 8 percent
+at any identity from 95 to 99. That is consistent with SKESA resolving repeats well
+above the nominal insert size.
+
+**The thresholds have not been refitted, because the benchmark outcome does not depend
+on them.** Scoring the pilot genome's three gene occurrences across all fifteen
+combinations of 500 to 3000 bp and 95 to 99 percent gives an identical result every
+time: the plasmid copy copy-ambiguous, one chromosomal copy copy-ambiguous, one
+fragmented, no plasmid call from R1. The gene sits in a 9,335 bp repeat at high
+identity, far above any threshold tested, so it collapses regardless.
+
+The over-collapse is therefore in short or divergent repeats that carry no target gene.
+It matters for describing the model and not for the endpoint on this genome. Whether
+that holds where a gene sits in a smaller repeat is exactly what validation on more
+genomes has to establish, and until then the 500 bp floor is kept because it is set by
+read geometry rather than fitted to a statistic.
 
 ## Pilot outcome, four profiles by five seeds
 
