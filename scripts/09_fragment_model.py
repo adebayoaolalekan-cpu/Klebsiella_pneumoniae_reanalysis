@@ -241,13 +241,15 @@ def n50(lengths):
     return 0, 0
 
 
-def fit(seqs, hsps, target_n, target_n50, seed, max_breaks=80, tail_pool=None):
+def fit(seqs, hsps, target_n, target_n50, seed, max_breaks=80, tail_pool=None,
+        min_repeat=MIN_REPEAT_BP):
     """Search B1 for the N50 target, per seed. A is fixed; B2 follows the count."""
     if tail_pool is None:
         tail_pool = load_tail_pool()
     best = None
     for nb in range(max_breaks):
-        contigs = fragment(seqs, hsps, nb, target_n, seed, tail_pool=tail_pool)
+        contigs = fragment(seqs, hsps, nb, target_n, seed, min_repeat=min_repeat,
+                           tail_pool=tail_pool)
         value, _ = n50([c["length"] for c in contigs])
         err = abs(value - target_n50) / target_n50
         if best is None or err < best[0]:
