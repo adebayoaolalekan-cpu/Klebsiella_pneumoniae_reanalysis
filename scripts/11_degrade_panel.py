@@ -56,29 +56,33 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--min-repeat", type=int, default=_m.MIN_REPEAT_BP)
+    ap.add_argument("--tag", default=None,
+                    help="suffix for the output data files; defaults to the "
+                         "repeat floor, so the two floors never overwrite")
     ap.add_argument("--dry-run", action="store_true",
                     help="report reachability only; write nothing")
     ap.add_argument("--genome-dir",
                     default=os.path.join(os.environ.get("CS_WORKDIR", "."),
                                          ".cache", "genomes"))
-    ap.add_argument("--out-dir",
-                    default=os.path.join(os.environ.get("CS_WORKDIR", "."),
-                                         ".cache", "degraded"))
+    ap.add_argument("--out-dir", default=None)
     ap.add_argument("--cache-dir",
                     default=os.path.join(os.environ.get("CS_WORKDIR", "."),
                                          ".cache", "hsps"))
     args = ap.parse_args()
+    tag = args.tag or str(args.min_repeat)
 
     panel = [r["accession"] for r in
              csv.DictReader(open(os.path.join(ROOT, "data/benchmark_panel.csv")))]
     pool = _m.load_tail_pool(os.path.join(ROOT, "data/medugu_tail_pool.txt"))
-    os.makedirs(args.out_dir, exist_ok=True)
+    out_dir = args.out_dir or os.path.join(
+        os.environ.get("CS_WORKDIR", "."), ".cache", "degraded_%s" % tag)
+    os.makedirs(out_dir, exist_ok=True)
     print("panel: %d genomes, %d profiles, seed %d, min repeat %d bp, "
           "tail pool %d lengths"
           % (len(panel), len(PROFILES), args.seed, args.min_repeat, len(pool)))
 
-    manifest = gzip.open(os.path.join(ROOT, "data/degraded_panel_manifest.csv.gz"),
-                         "wt", newline="")
+    manifest = gzip.open(os.path.join(
+        ROOT, "data/degraded_panel_manifest_%s.csv.gz" % tag), "wt", newline="")
     w = csv.writer(manifest)
     w.writerow(["genome", "profile", "contig", "length", "kind", "replicon",
                 "start", "end", "n_alt_origins", "alt_origins"])
@@ -127,7 +131,7 @@ def main():
                     with_alts=sum(1 for c in contigs if c["alts"]),
                     unique=0, repeat=0, background=0))
                 continue
-            out = os.path.join(args.out_dir, "%s__%s.fna" % (acc, pname))
+            out = os.path.join(out_dir, "%s__%s.fna" % (acc, pname))
             with open(out, "w") as fh:
                 for i, c in enumerate(sorted(contigs, key=lambda x: -x["length"]), 1):
                     cid = "%s_%s_ctg%04d" % (acc, pname, i)
@@ -164,8 +168,8 @@ def main():
                 print("    %-18s %-8s %s" % (acc, pname, why))
         return 1 if fails else 0
 
-    with open(os.path.join(ROOT, "data/degraded_panel_summary.csv"), "w",
-              newline="") as fh:
+    with open(os.path.join(ROOT, "data/degraded_panel_summary_%s.csv" % tag),
+              "w", newline="") as fh:
         ww = csv.DictWriter(fh, fieldnames=list(summary[0]))
         ww.writeheader()
         ww.writerows(summary)
