@@ -35,6 +35,25 @@ Resolution status, shared by both arms:
 | plasmid | 154 | 36 | 17 |
 | chromosome | 22 | 44 | 23 |
 
+### Paired tests
+
+Two independent intervals do not test whether the methods differ
+when both answered about the same occurrences. Exact McNemar on
+the discordant pairs does, and the exact binomial form is used
+because several discordant counts are small.
+
+| Comparison | Only the rule | Only MOB-recon | Exact McNemar p |
+|---|---|---|---|
+| R1 vs MOB-recon, plasmid (n=154) | 6 | 94 | 2.01e-21 |
+| R2 vs MOB-recon, plasmid (n=154) | 0 | 146 | 2.24e-44 |
+| R3 vs MOB-recon, plasmid (n=154) | 6 | 117 | 8.42e-28 |
+| R1 vs MOB-recon, chromosome (n=22) | 4 | 3 | 1 |
+| R2 vs MOB-recon, chromosome (n=22) | 0 | 3 | 0.25 |
+| R3 vs MOB-recon, chromosome (n=22) | 0 | 3 | 0.25 |
+
+On plasmid-borne occurrences a difference is a difference in
+sensitivity; on chromosomal ones, in specificity.
+
 A copy-ambiguous occurrence sits on a contig standing for two or more
 places in the closed genome, which can differ in whether they are
 plasmid. It has no single true answer, so it is excluded from the

@@ -12,6 +12,7 @@ import argparse, collections, csv, gzip, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 _m = __import__("16_benchmark_metrics")
+_p = __import__("19_paired_tests")
 
 
 def load(p):
@@ -79,6 +80,9 @@ def main():
         else:
             cells = {(r["genome"], r["profile"]) for r in b}
             a_p = [r for r in a if (r["genome"], r["profile"]) in cells]
+            key = lambda r: (r["genome"], r["profile"], r["gene"], r["replicon"])
+            aidx = {key(r): r for r in a_p}
+            bidx = {key(r): r for r in b}
             w("Paired on the %d cells both arms completed, %d occurrences."
               % (len(cells), len(a_p)))
             w("")
@@ -98,6 +102,40 @@ def main():
             w("| %s | %d | %d | %d |" % (loc, st[(loc, "resolved")],
               st[(loc, "copy-ambiguous")], st[(loc, "not recovered")]))
         w("")
+        if b is not None:
+            w("### Paired tests")
+            w("")
+            w("Two independent intervals do not test whether the methods differ")
+            w("when both answered about the same occurrences. Exact McNemar on")
+            w("the discordant pairs does, and the exact binomial form is used")
+            w("because several discordant counts are small.")
+            w("")
+            w("| Comparison | Only the rule | Only MOB-recon | Exact McNemar p |")
+            w("|---|---|---|---|")
+            for loc in ("plasmid", "chromosome"):
+                keys = [k for k in set(aidx) & set(bidx)
+                        if aidx[k]["true_location"] == loc
+                        and aidx[k]["status"] == "resolved"
+                        and bidx[k]["status"] == "resolved"]
+                for rule in ("R1", "R2", "R3"):
+                    n10 = n01 = 0
+                    for k in keys:
+                        x = _p.verdict(aidx[k], rule)
+                        y = _p.verdict(bidx[k], "B")
+                        if x is None or y is None:
+                            continue
+                        if x and not y:
+                            n10 += 1
+                        elif y and not x:
+                            n01 += 1
+                    pv = _p.exact_mcnemar(n10, n01)
+                    w("| %s vs MOB-recon, %s (n=%d) | %d | %d | %s |"
+                      % (rule, loc, len(keys), n10, n01,
+                         ("%.3g" % pv) if pv == pv else "n/a"))
+            w("")
+            w("On plasmid-borne occurrences a difference is a difference in")
+            w("sensitivity; on chromosomal ones, in specificity.")
+            w("")
         w("A copy-ambiguous occurrence sits on a contig standing for two or more")
         w("places in the closed genome, which can differ in whether they are")
         w("plasmid. It has no single true answer, so it is excluded from the")
