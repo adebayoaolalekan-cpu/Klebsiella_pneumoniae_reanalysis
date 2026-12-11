@@ -157,19 +157,27 @@ more compute.
   cannot fire even on the closed references. See `PROXIMITY_CEILING.md`.
 - R3's sensitivity sits against its closed-genome ceiling, so it is bounded
   by where these genes lie in the genome rather than by fragmentation.
-- The fragmentation model over-collapses repeat sequence by 9 to 54 percent
-  across four validation genomes and never under-collapses, so both arms
-  face a harder problem than real assemblies would. Both were evaluated on
-  identical inputs, but identical inputs do not imply equal effect: R1
-  needs a marker adjacent to the gene on one contig, while MOB-recon
+- The fragmentation model over-collapsed repeat-associated sequence
+  relative to the corresponding validation assemblies, with excess
+  collapse of 9 to 54 percent across the four validation genomes and no
+  genome under-collapsing. The benchmark may therefore impose a greater
+  assembly-resolution burden than the original draft assemblies did.
+  Both assignment approaches were evaluated on identical degraded
+  assemblies, but equivalent exposure to the modelled fragmentation does
+  not imply equivalent effect on their performance: R1 to R3 depend on a
+  local gene-to-marker relationship on one contig, while MOB-recon
   classifies a contig by homology to known plasmids and needs no marker
-  nearby. Excessive repeat collapse could plausibly penalise the
-  proximity rules more. Whether it does has not been established, so the
-  magnitude of MOB-recon's advantage should not be assumed to transfer
-  unchanged to less aggressively collapsed real assemblies. The 500 bp
-  sensitivity floor collapses more than the primary 1500 bp floor and so
-  bears directly on this; see the sensitivity section when it completes.
-  `MODEL_VALIDATION.md` carries the collapse measurements.
+  nearby, so excess repeat collapse could alter their error profiles
+  differently. Whether it does is evaluated by the alternative
+  repeat-floor sensitivity analysis, which is the point of running the
+  500 bp floor. Until that is complete these results should be read as
+  performance under the specified degradation model rather than as an
+  unbiased estimate of performance on real draft assemblies.
+  `MODEL_VALIDATION.md` carries the collapse measurements, and note that
+  the floor comparison tests sensitivity to one assumption; it does not
+  by itself show the 1500 bp model is correctly calibrated against real
+  assemblies, which is what the validation-genome collapse measurement
+  addresses.
 - Neither arm was tuned. R1 to R3 are fixed by the publication and
   MOB-recon ran at its shipped defaults, so this compares untuned against
   untuned. Whether a tuned classifier would do better is a different
@@ -200,8 +208,18 @@ more compute.
   occurrences in that cell are copy-ambiguous in both arms and so excluded
   from every confusion matrix. No reported figure changes. The deviation
   stands as a deviation; its effect on this panel is zero. See
-  `data/RESFINDER_DEVIATION.md`, which also notes that this says nothing
-  about how the databases would differ on the Nigerian assemblies.
+  Both arms were then re-scored end to end with the pinned database and
+  all 26 reported quantities diffed. No performance figure changes: every
+  confusion matrix and end-to-end count is identical for R1, R2, R3 and
+  MOB-recon. Four cells of the resolution table shift by one occurrence,
+  because two blaCTX-M-15 occurrences are copy-ambiguous under the 2026
+  database and not recovered under the 2021 one, and the blaCTX-M-15
+  family breakdown shifts with them. So the deviation has no measurable
+  effect on the assignment-performance outcomes and a one-occurrence
+  effect on the resolution accounting. It does not establish equivalence
+  of the databases on other genomes, and the 2021 release should remain
+  primary for the Nigerian analysis while the protocol specifies it. See
+  `data/RESFINDER_DEVIATION.md` and `data/db_version_audit_1500.csv`.
 - MOB-suite 3.1.9; database v3.1.8, DOI 10.5281/zenodo.10304948,
   published 2023-12-08, archive md5 670e293e4ff1918db5b654278a60bea8.
 - NCBI taxonomy for the ete3 library: taxdump.tar.gz md5

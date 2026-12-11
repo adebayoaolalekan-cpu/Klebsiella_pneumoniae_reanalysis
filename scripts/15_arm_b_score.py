@@ -50,6 +50,9 @@ def main():
     ap.add_argument("--floor", default="1500")
     ap.add_argument("--settings", default="default")
     ap.add_argument("--work", default=os.environ.get("CS_WORKDIR", "."))
+    ap.add_argument("--detect-dir", default=None)
+    ap.add_argument("--gene-suffix", default="resfinder")
+    ap.add_argument("--out-tag", default=None)
     args = ap.parse_args()
 
     manifest = _a.load_manifest(args.floor)
@@ -62,7 +65,8 @@ def main():
     for r in truth:
         by_genome[r["genome"]].append(r)
 
-    abr = os.path.join(args.work, ".cache", "abricate_%s" % args.floor)
+    abr = args.detect_dir or os.path.join(args.work, ".cache",
+                                          "abricate_%s" % args.floor)
     mob = os.path.join(args.work, ".cache",
                        "mobrecon_%s_%s" % (args.floor, args.settings))
     reports = sorted(glob.glob(os.path.join(mob, "*.contig_report.txt")))
@@ -76,7 +80,8 @@ def main():
     rows = []
     for cell in cells:
         genome, profile = cell.split("__")
-        genes = _a.read_tsv(os.path.join(abr, "%s.resfinder.tsv" % cell))
+        genes = _a.read_tsv(os.path.join(abr, "%s.%s.tsv"
+                                        % (cell, args.gene_suffix)))
         calls = read_mob(os.path.join(mob, "%s.contig_report.txt" % cell))
         if genes is None:
             continue
@@ -126,7 +131,7 @@ def main():
             rows.append(rec)
 
     out = os.path.join(ROOT, "data/arm_b_calls_%s_%s.csv.gz"
-                       % (args.floor, args.settings))
+                       % (args.out_tag or args.floor, args.settings))
     with gzip.open(out, "wt", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()

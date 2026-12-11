@@ -115,6 +115,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--floor", default="1500")
     ap.add_argument("--work", default=os.environ.get("CS_WORKDIR", "."))
+    ap.add_argument("--detect-dir", default=None,
+                    help="directory of abricate output to score; defaults to "
+                         "abricate_<floor>. Used to re-score with another "
+                         "ResFinder version.")
+    ap.add_argument("--gene-suffix", default="resfinder",
+                    help="the database name in the gene TSV file names")
+    ap.add_argument("--out-tag", default=None,
+                    help="suffix for the output file; defaults to the floor")
     args = ap.parse_args()
 
     manifest = load_manifest(args.floor)
@@ -129,7 +137,9 @@ def main():
     for r in truth:
         truth_by_genome[r["genome"]].append(r)
 
-    abr = os.path.join(args.work, ".cache", "abricate_%s" % args.floor)
+    abr = args.detect_dir or os.path.join(args.work, ".cache",
+                                          "abricate_%s" % args.floor)
+    marks_dir = os.path.join(args.work, ".cache", "abricate_%s" % args.floor)
     deg = os.path.join(args.work, ".cache", "degraded_%s" % args.floor)
     cells = sorted(os.path.basename(p)[:-4]
                    for p in __import__("glob").glob(os.path.join(deg, "*.fna")))
@@ -139,8 +149,11 @@ def main():
     rows, skipped = [], []
     for cell in cells:
         genome, profile = cell.split("__")
-        genes = read_tsv(os.path.join(abr, "%s.resfinder.tsv" % cell))
-        marks = read_tsv(os.path.join(abr, "%s.plasmidfinder.tsv" % cell))
+        genes = read_tsv(os.path.join(abr, "%s.%s.tsv"
+                                      % (cell, args.gene_suffix)))
+        # PlasmidFinder is unchanged between the two ResFinder versions, so the
+        # replicon markers always come from the primary detection directory.
+        marks = read_tsv(os.path.join(marks_dir, "%s.plasmidfinder.tsv" % cell))
         if genes is None or marks is None:
             skipped.append(cell)
             continue
@@ -199,7 +212,8 @@ def main():
                     rec[rname] = "no assignment"
             rows.append(rec)
 
-    out = os.path.join(ROOT, "data/arm_a_calls_%s.csv.gz" % args.floor)
+    out = os.path.join(ROOT, "data/arm_a_calls_%s.csv.gz"
+                       % (args.out_tag or args.floor))
     with gzip.open(out, "wt", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()

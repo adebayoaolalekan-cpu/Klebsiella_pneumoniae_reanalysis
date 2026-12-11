@@ -1,0 +1,29 @@
+quantity,db2026,db2021,differs
+sha256: 2026 abricate resfinder sequences,e0df4d10932cafa32df26f732574c5984f017fea54cc0b552bd65cc6c815de05,,
+sha256: 2021 snapshot built sequences,70ddcdde83181f43fe46631c036b08f42b98c788e1db0559bc05b3460137e0ca,,
+resolution plasmid/resolved,154,154,no
+resolution plasmid/copy-ambiguous,36,35,yes
+resolution plasmid/not recovered,17,18,yes
+resolution chromosome/resolved,22,22,no
+resolution chromosome/copy-ambiguous,44,43,yes
+resolution chromosome/not recovered,23,24,yes
+occurrences with a differing status,0,2,yes
+confusion matrix R1,"(58, 96, 4, 18)","(58, 96, 4, 18)",no
+end-to-end correct R1,58,58,no
+confusion matrix R2,"(0, 154, 0, 22)","(0, 154, 0, 22)",no
+end-to-end correct R2,0,0,no
+confusion matrix R3,"(35, 119, 0, 22)","(35, 119, 0, 22)",no
+end-to-end correct R3,35,35,no
+gene-family status blaCTX-M-15,"(55, 62, 17)","(55, 60, 19)",yes
+gene-family status blaIMP-4,"(4, 0, 0)","(4, 0, 0)",no
+gene-family status blaKPC-2,"(5, 0, 2)","(5, 0, 2)",no
+gene-family status blaKPC-21,"(4, 0, 0)","(4, 0, 0)",no
+gene-family status blaKPC-3,"(4, 4, 4)","(4, 4, 4)",no
+gene-family status blaNDM-1,"(35, 0, 2)","(35, 0, 2)",no
+gene-family status blaNDM-5,"(8, 8, 0)","(8, 8, 0)",no
+gene-family status blaNDM-7,"(3, 0, 1)","(3, 0, 1)",no
+gene-family status blaOXA-181,"(16, 6, 12)","(16, 6, 12)",no
+gene-family status blaOXA-232,"(24, 0, 0)","(24, 0, 0)",no
+gene-family status blaOXA-48,"(18, 0, 2)","(18, 0, 2)",no
+confusion matrix MOB-recon,"(146, 8, 3, 19)","(146, 8, 3, 19)",no
+end-to-end correct MOB-recon,146,146,no

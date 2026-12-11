@@ -75,20 +75,72 @@ and identity 100 percent, which the 2026 database reports and the 2021 database
 does not. It begins at position 1, so the gene runs off the contig edge and the
 match is truncated.
 
-**It changes no reported number.** Both blaCTX-M-15 occurrences in that cell are
-scored copy-ambiguous, under both arms, because the contig stands for more than
-one place in the closed genome. Copy-ambiguous occurrences are excluded from
-every confusion matrix in both arms, so the disagreement cannot reach a
-sensitivity, specificity or misassignment figure.
-`scripts/21_resfinder_version_compare.py` checks this by consequence rather than
-by counting differences, and exits non-zero only when a disagreement touches an
-occurrence that a reported figure depends on.
+### What it changes, stated precisely
+
+An earlier version of this note said the difference changes no reported number.
+That was wrong, and the error came from checking too narrow a set of quantities:
+the detection difference is confined to occurrences no confusion matrix uses,
+which is true, but the report also presents the resolution status table as a
+result, and that table does change.
+
+Both arms were therefore re-scored end to end with the pinned database and every
+quantity the report prints was diffed, by
+`scripts/22_db_version_audit.py`. Of 26 quantities, 6 differ and 20 do not.
+
+**No performance figure changes.** All four confusion matrices are identical:
+
+| | 2026 database | 2021 database |
+|---|---|---|
+| R1 (TP, FN, FP, TN) | 58, 96, 4, 18 | 58, 96, 4, 18 |
+| R2 | 0, 154, 0, 22 | 0, 154, 0, 22 |
+| R3 | 35, 119, 0, 22 | 35, 119, 0, 22 |
+| MOB-recon | 146, 8, 3, 19 | 146, 8, 3, 19 |
+
+End-to-end recovery counts are identical for all four methods. So every
+sensitivity, specificity, PPV, misassignment rate and end-to-end figure in
+`BENCHMARK_REPORT.md` holds unchanged under the registered database.
+
+**The resolution accounting does change, by one occurrence.** Two blaCTX-M-15
+occurrences in `GCF_019927525.2__Clo_Nhi` are copy-ambiguous under the 2026
+database and not recovered under the 2021 database, because the 2021 database
+does not report the truncated hit that places them on that contig. Four cells of
+the resolution table move by one each:
+
+| | 2026 | 2021 |
+|---|---|---|
+| plasmid, copy-ambiguous | 36 | 35 |
+| plasmid, not recovered | 17 | 18 |
+| chromosome, copy-ambiguous | 44 | 43 |
+| chromosome, not recovered | 23 | 24 |
+
+The blaCTX-M-15 family breakdown shifts with them, from 55 resolved, 62
+copy-ambiguous and 17 not recovered to 55, 60 and 19.
+
+Both arms shift identically, because resolution status is a property of the
+assembly and the detection, not of the method being tested.
+
+### Checksums
+
+| Database | Sequences | sha256 (first 32) |
+|---|---|---|
+| abricate bundle, 2026-Apr-3 | 3,206 | `e0df4d10932cafa32df26f732574c598` |
+| 2021 snapshot as built | 3,160 | `70ddcdde83181f43fe46631c036b08f4` |
+
+The machine-readable diff is `data/db_version_audit_1500.csv`. The audit script
+exits non-zero only if a performance quantity differs, and reports a resolution
+change without failing, because the two have different consequences.
 
 ## What this does and does not settle
 
-It settles the benchmark. The rule calibration reported in
-`BENCHMARK_REPORT.md` would be identical under the registered database, so the
-deviation does not undermine the comparison between the arms.
+It settles the performance comparison. Every assignment-performance figure in
+`BENCHMARK_REPORT.md` is identical under the registered database, so the
+deviation does not undermine the comparison between the arms. The resolution
+accounting differs by one occurrence, which is reported rather than smoothed
+over.
+
+Status in the amendment record changes from "impact unknown" to "impact
+empirically assessed; no change to any performance endpoint; resolution table
+differs by one occurrence".
 
 It does not make the deviation disappear. The benchmark still ran on the 2026
 database, which is not what the protocol registered, and that remains an
@@ -100,3 +152,8 @@ degraded reference panel. It says nothing about how the two databases would
 differ on the Nigerian assemblies, which carry different sequence and were never
 touched here. The agreement found on 30 closed genomes is reassuring about the
 target gene definitions, not a guarantee about another dataset.
+
+It follows that the 2021 database should remain the primary choice for the
+Nigerian analysis for as long as the registered protocol specifies that version.
+This comparison is a sensitivity analysis on the reference panel, not a licence
+to substitute databases downstream.
