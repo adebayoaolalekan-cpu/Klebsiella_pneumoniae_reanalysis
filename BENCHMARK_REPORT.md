@@ -190,9 +190,18 @@ more compute.
   environment, and the target-gene detections should be compared against
   the 2021 release before this workflow is applied to the Nigerian
   genomes. Recorded as a database-version deviation requiring an
-  amendment. `data/RESFINDER_DEVIATION.md` records every route tried and
-  why each is closed; `bitbucket.org`, which hosts the database
-  repository, is the one host that would open it.
+  amendment. Its effect has since been measured rather than assumed. The
+  pinned database was obtained from its Bitbucket repository at the last
+  commit on or before 30 May 2021, built into an abricate database, and
+  run across all 114 primary-floor assemblies through the same tool at the
+  same thresholds. Of 181 target-gene hits, 180 are identical in gene,
+  contig and coordinates; one truncated blaCTX-M-15 hit at 93.5 percent
+  coverage is reported by the 2026 database only, and both blaCTX-M-15
+  occurrences in that cell are copy-ambiguous in both arms and so excluded
+  from every confusion matrix. No reported figure changes. The deviation
+  stands as a deviation; its effect on this panel is zero. See
+  `data/RESFINDER_DEVIATION.md`, which also notes that this says nothing
+  about how the databases would differ on the Nigerian assemblies.
 - MOB-suite 3.1.9; database v3.1.8, DOI 10.5281/zenodo.10304948,
   published 2023-12-08, archive md5 670e293e4ff1918db5b654278a60bea8.
 - NCBI taxonomy for the ete3 library: taxdump.tar.gz md5

@@ -46,11 +46,57 @@ calibrate is itself specified against the 2021 release. A rule calibrated on
 2026 detections and then applied to 2021 detections would be a mismatch of a
 different kind from the one recorded here.
 
-## What would close it
+## The comparison, now run
 
-Adding `bitbucket.org` to the network allowlist. The repository is version
-controlled, so the state as of 30 May 2021 can be checked out exactly, the
-target-gene detections re-run on the degraded panel against it, and the two
-detection sets compared. That comparison is the thing to do before this workflow
-is applied to the Nigerian genomes, and until it is done the deviation stands
-open rather than merely documented.
+`bitbucket.org` was added to the allowlist, so the pinned database was obtained
+and the comparison done rather than left outstanding.
+
+The ResFinder database repository holds 298 commits. The last commit on or before
+30 May 2021 is `6d00142a7d14fccf0b9c6b802cfeea7d97dc6873`, dated 20 April 2021,
+so the database did not change in the intervening six weeks and that commit is
+the pinned state. It carries 3,160 sequences in 17 files against the 2026
+bundle's 3,206, and all eight target genes are present in both.
+
+That snapshot was built into an abricate database in abricate's own format, so
+detection ran through the same tool at the same coverage and identity thresholds
+with only the database differing, rather than by some substitute method. It was
+then run across all 114 primary-floor assemblies.
+
+| | Target-gene hits |
+|---|---|
+| identical in gene, contig and coordinates | 180 |
+| found only with the 2026 database | 1 |
+| found only with the 2021 database | 0 |
+| cells where the two differ at all | 1 of 114 |
+
+The single difference is a blaCTX-M-15 hit on contig
+`GCF_019927525.2_Clo_Nhi_ctg0066` at positions 1 to 819, coverage 93.49 percent
+and identity 100 percent, which the 2026 database reports and the 2021 database
+does not. It begins at position 1, so the gene runs off the contig edge and the
+match is truncated.
+
+**It changes no reported number.** Both blaCTX-M-15 occurrences in that cell are
+scored copy-ambiguous, under both arms, because the contig stands for more than
+one place in the closed genome. Copy-ambiguous occurrences are excluded from
+every confusion matrix in both arms, so the disagreement cannot reach a
+sensitivity, specificity or misassignment figure.
+`scripts/21_resfinder_version_compare.py` checks this by consequence rather than
+by counting differences, and exits non-zero only when a disagreement touches an
+occurrence that a reported figure depends on.
+
+## What this does and does not settle
+
+It settles the benchmark. The rule calibration reported in
+`BENCHMARK_REPORT.md` would be identical under the registered database, so the
+deviation does not undermine the comparison between the arms.
+
+It does not make the deviation disappear. The benchmark still ran on the 2026
+database, which is not what the protocol registered, and that remains an
+amendment matter. What has changed is that the deviation's effect is now measured
+at zero on this panel rather than assumed small.
+
+One caveat on scope. This compares detection of the eight target genes on the
+degraded reference panel. It says nothing about how the two databases would
+differ on the Nigerian assemblies, which carry different sequence and were never
+touched here. The agreement found on 30 closed genomes is reassuring about the
+target gene definitions, not a guarantee about another dataset.
