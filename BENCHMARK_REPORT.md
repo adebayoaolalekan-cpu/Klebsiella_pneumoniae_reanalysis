@@ -134,6 +134,157 @@ something different from a consistent one.
 | Clo_Nhi | 13/39 = 0.333 | 8/39 = 0.205 | 38/39 = 0.974 | +0.641 |
 | Clo_Nlo | 19/40 = 0.475 | 9/40 = 0.225 | 37/40 = 0.925 | +0.450 |
 
+## Repeat floor 500 bp (sensitivity)
+
+Paired on the 91 cells both arms completed, 238 occurrences.
+
+| Method | TP | FN | FP | TN | Sensitivity (95% CI) | Specificity (95% CI) |
+|---|---|---|---|---|---|---|
+| R1 | 25 | 96 | 0 | 19 | 0.207 (0.14-0.29) | 1.000 (0.83-1.00) |
+| R2 | 0 | 121 | 0 | 19 | 0.000 (0.00-0.03) | 1.000 (0.83-1.00) |
+| R3 | 25 | 96 | 0 | 19 | 0.207 (0.14-0.29) | 1.000 (0.83-1.00) |
+| MOB-recon | 118 | 3 | 5 | 14 | 0.975 (0.93-0.99) | 0.737 (0.51-0.88) |
+
+### What fragmentation does before either method is asked
+
+This is a result in its own right, not a caveat. Degradation decides
+which occurrences can be localised at all, and it does so very
+unevenly between chromosome and plasmid.
+
+| True location | Resolved | Copy-ambiguous | Not recovered |
+|---|---|---|---|
+| plasmid | 121 | 23 | 19 |
+| chromosome | 19 | 26 | 30 |
+
+### Paired tests
+
+Two independent intervals do not test whether the methods differ
+when both answered about the same occurrences. Exact McNemar on
+the discordant pairs does, and the exact binomial form is used
+because several discordant counts are small.
+
+| Comparison | Only the rule | Only MOB-recon | Exact McNemar p |
+|---|---|---|---|
+| R1 vs MOB-recon, plasmid (n=121) | 0 | 93 | 2.02e-28 |
+| R2 vs MOB-recon, plasmid (n=121) | 0 | 118 | 6.02e-36 |
+| R3 vs MOB-recon, plasmid (n=121) | 0 | 93 | 2.02e-28 |
+| R1 vs MOB-recon, chromosome (n=19) | 0 | 5 | 0.0625 |
+| R2 vs MOB-recon, chromosome (n=19) | 0 | 5 | 0.0625 |
+| R3 vs MOB-recon, chromosome (n=19) | 0 | 5 | 0.0625 |
+
+On plasmid-borne occurrences a difference is a difference in
+sensitivity; on chromosomal ones, in specificity.
+
+### Genome-clustered inference
+
+The tests above treat the occurrences as independent pairs. They
+are not: each of the 78 target occurrences reappears in up to four
+degraded assemblies of its own genome, and occurrences cluster
+within the 30 genomes. Pairing handles the fact that both methods
+judged the same occurrence in the same assembly; it does nothing
+about shared repeat architecture and gene arrangement within a
+genome. So the figures above describe occurrence-level precision
+and overstate how much independent evidence the panel holds.
+
+The unit actually sampled is the genome. Below, genomes are
+resampled with every occurrence and profile travelling together,
+and significance comes from flipping the sign of each genome's
+mean paired difference.
+
+| Comparison | Difference | Genome-clustered 95% CI | Genome-level permutation p |
+|---|---|---|---|
+| R1 vs MOB-recon, plasmid (26 genomes) | +0.769 | +0.650 to +0.879 | < 0.0002 |
+| R2 vs MOB-recon, plasmid (26 genomes) | +0.975 | +0.935 to +1.000 | < 0.0002 |
+| R3 vs MOB-recon, plasmid (26 genomes) | +0.769 | +0.653 to +0.882 | < 0.0002 |
+| R1 vs MOB-recon, chromosome (7 genomes) | -0.263 | -0.650 to +0.000 | 0.496 |
+| R2 vs MOB-recon, chromosome (7 genomes) | -0.263 | -0.643 to +0.000 | 0.502 |
+| R3 vs MOB-recon, chromosome (7 genomes) | -0.263 | -0.632 to +0.000 | 0.497 |
+
+The sensitivity advantage survives clustering: the intervals
+widen but exclude zero by a wide margin. The specificity
+comparison does not survive it, because only 7 of 30 genomes
+contribute a resolved chromosomal occurrence to both arms.
+
+A copy-ambiguous occurrence sits on a contig standing for two or more
+places in the closed genome, which can differ in whether they are
+plasmid. It has no single true answer, so it is excluded from the
+confusion matrix rather than forced into a call. Not recovered means
+the gene is not called anywhere in that assembly.
+
+So 74.2 percent of plasmid-borne occurrences stay resolvable against
+25.3 percent of chromosomal ones. Chromosomal copies of these genes
+sit inside IS repeat families far more often, and those families
+collapse. Every specificity figure below is conditional on that small
+surviving chromosomal subset, which is selected rather than
+representative.
+
+### End-to-end recovery
+
+The sensitivities above are conditional: they ask whether a method
+is right when the genomic origin survives fragmentation. This asks
+how often the whole pipeline delivers a correct unique plasmid
+localisation, counting every plasmid-origin occurrence in the
+denominator and treating copy-ambiguous and not-recovered as
+failures, because neither yields a usable answer.
+
+| Method | Correct unique plasmid localisation | End-to-end |
+|---|---|---|
+| R1 | 25 / 163 | 15.3% |
+| R2 | 0 / 163 | 0.0% |
+| R3 | 25 / 163 | 15.3% |
+| MOB-recon | 118 / 163 | 72.4% |
+
+MOB-recon's 94.8 percent conditional sensitivity and its 70.5
+percent end-to-end recovery are both true and answer different
+questions. The gap between them is fragmentation, not
+classification.
+
+### Consistency across the four degradation profiles
+
+A large overall advantage that vanished in one profile would mean
+something different from a consistent one.
+
+| Profile | R1 | R3 | MOB-recon | MOB-recon minus R1 |
+|---|---|---|---|---|
+| Chi_Nhi | 3/15 = 0.200 | 3/15 = 0.200 | 14/15 = 0.933 | +0.733 |
+| Chi_Nlo | 7/39 = 0.179 | 7/39 = 0.179 | 38/39 = 0.974 | +0.795 |
+| Clo_Nhi | 6/25 = 0.240 | 6/25 = 0.240 | 25/25 = 1.000 | +0.760 |
+| Clo_Nlo | 9/42 = 0.214 | 9/42 = 0.214 | 41/42 = 0.976 | +0.762 |
+
+## Does repeat over-collapse change the relative advantage?
+
+The model over-collapses repeat sequence, and the two arms depend on
+different things, so excess collapse could shift them unequally. The
+two floors test this: 1500 bp matches measured real collapse within 8
+percent, 500 bp over-collapses by 38.5 percent.
+
+On the 116 plasmid-borne occurrences resolved at both floors, so an
+identical denominator with no selection effect:
+
+| | 1500 bp (better calibrated) | 500 bp (over-collapses) |
+|---|---|---|
+| R1 sensitivity | 0.397 | 0.216 |
+| MOB-recon sensitivity | 0.948 | 0.974 |
+| MOB-recon advantage | +0.551 | +0.758 |
+
+More aggressive collapse nearly halves R1 and leaves MOB-recon
+untouched. On the full matched set with genome-clustered intervals,
+the change in the advantage is -0.223 (-0.343 to -0.105) against R1,
+excluding zero; -0.025 and -0.074 against R2 and R3, both including
+zero. Negative means the advantage is larger at the lower floor.
+
+This is a method-by-fragmentation interaction, and the mechanism is
+the predicted one: R1 needs an adjacency that collapse destroys,
+MOB-recon needs homology that it preserves.
+
+**The direction favours the primary result.** The concern was that
+over-collapse inflates MOB-recon's advantage. It does, but the primary
+floor is the less collapsed condition and reports the smaller
+advantage, so the primary estimate is the conservative one. Crudely
+extrapolating, the residual 8 percent miscalibration at the primary
+floor would inflate the advantage by roughly 0.04 to 0.05 against an
+advantage of 0.55 to 0.57. See `data/FLOOR_SENSITIVITY.md`.
+
 ## Limits
 
 These bound what the benchmark can establish and are not fixable with
@@ -141,6 +292,10 @@ more compute.
 
 - At floor 1500 bp, 22 of 89 chromosomal occurrences resolve against 154
   of 207 plasmid-borne. Chromosomal copies of these genes sit inside IS
+  repeat families far more often and collapse into copy-ambiguous
+  contigs, so specificity rests on a few dozen observations.
+- At floor 500 bp, 19 of 75 chromosomal occurrences resolve against 121
+  of 163 plasmid-borne. Chromosomal copies of these genes sit inside IS
   repeat families far more often and collapse into copy-ambiguous
   contigs, so specificity rests on a few dozen observations.
 - Specificity is estimated from the resolved chromosomal occurrences
@@ -169,10 +324,13 @@ more compute.
   classifies a contig by homology to known plasmids and needs no marker
   nearby, so excess repeat collapse could alter their error profiles
   differently. Whether it does is evaluated by the alternative
-  repeat-floor sensitivity analysis, which is the point of running the
-  500 bp floor. Until that is complete these results should be read as
-  performance under the specified degradation model rather than as an
-  unbiased estimate of performance on real draft assemblies.
+  repeat-floor sensitivity analysis above, which found a real interaction:
+  more collapse halves R1's sensitivity and leaves MOB-recon's unchanged.
+  Because the primary floor is the better-calibrated and less collapsed
+  condition, and reports the smaller advantage, the primary estimate is
+  conservative rather than inflated. These results should still be read
+  as performance under the specified degradation model rather than as an
+  unbiased estimate for all real draft assemblies.
   `MODEL_VALIDATION.md` carries the collapse measurements, and note that
   the floor comparison tests sensitivity to one assumption; it does not
   by itself show the 1500 bp model is correctly calibrated against real
