@@ -78,7 +78,9 @@ fails, rather than assume it.
 
 ## 3. The recalibrated B2 reproduces the real tail out of sample
 
-B2 now samples contig lengths from the 16 Medugu deposits. None of these three
+B2 now samples lengths from the 16 Medugu deposits (their deposited scaffolds
+under 20 kb; see the correction in `FRAGMENTATION_MODEL.md`, which does not
+affect this pool). None of these three
 genomes contributed to that pool, so this is an out-of-sample test.
 
 | Genome | | under 1 kb | under 5 kb | under 10 kb | span under 10 kb | median |

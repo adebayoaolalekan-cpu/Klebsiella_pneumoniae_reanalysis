@@ -61,10 +61,23 @@ L50 runs 4 to 12 against the deposits' 5 to 16, median 8.
 
 ### The short-contig tail, measured and recalibrated
 
-Per-contig lengths for all 16 deposits were fetched from NCBI, which settles what
-contig count actually represents in this data:
+Per-sequence lengths for all 16 deposits were fetched from NCBI, which settles
+what contig count actually represents in this data.
 
-| Contig length | Share of all 3,777 contigs |
+One correction before the numbers. What `sequence_reports` returns, and what
+`medugu_sequence_lengths.csv` holds, is the deposited **scaffolds**, not contigs.
+NCBI's `number_of_contigs` splits scaffolds at their gaps and so runs higher: 3,827
+against 3,777 across the panel, the 50 difference matching `number_of_contigs`
+minus `number_of_scaffolds` exactly. The held span equals NCBI's reported total to
+the byte for all 16, so nothing is missing; the two figures simply count different
+things. Gaps total 0 to 1,084 bp per deposit, are present in 11 of 16, and every
+one sits in a sequence of 20 kb or more. The table below is therefore scaffolds,
+and the tail pool, which draws only from sequences under 20 kb, is unaffected by
+the distinction. The profile targets are untouched: they come from NCBI's own
+`number_of_contigs` and `contig_n50`, which are in contig space, as the simulated
+gapless assemblies are.
+
+| Scaffold length | Share of all 3,777 scaffolds |
 |---|---|
 | under 500 bp | 54.5% |
 | 500 bp to 1 kb | 8.2% |
@@ -72,8 +85,8 @@ contig count actually represents in this data:
 | 2 to 5 kb | 8.1% |
 | 5 to 10 kb | 3.9% |
 
-The median contig in a Medugu deposit is 400 bp. A deposit carries a median of 118
-contigs under 1 kb, up to 415 in one case, and everything under 10 kb together holds a
+The median scaffold in a Medugu deposit is 400 bp. A deposit carries a median of 118
+scaffolds under 1 kb, up to 415 in one case, and everything under 10 kb together holds a
 median of 3.2 percent of the assembly.
 
 This bears directly on the nuisance-parameter question. A contig under 1 kb cannot carry

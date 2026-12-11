@@ -1,7 +1,10 @@
-# Contig lengths under 20 kb from the 16 Medugu K. pneumoniae deposits.
-# Sampled by component B2 of the fragmentation model so that the simulated
-# short-contig tail follows the real length distribution rather than a
-# uniform draw. Source: NCBI Datasets sequence_reports, 10 December 2026.
+# Deposited-sequence lengths under 20 kb from the 16 Medugu K. pneumoniae
+# assemblies. These are scaffolds as NCBI deposits them, not contigs: NCBI's
+# number_of_contigs splits scaffolds at gaps and runs 50 higher across the
+# panel. Every gap in these assemblies sits in a sequence of 20 kb or more, so
+# the distinction does not reach this pool. Component B2 samples these so the
+# simulated short-sequence tail follows the real length distribution rather
+# than a uniform draw. Source: NCBI Datasets sequence_reports, 10 December 2026.
 18328
 17497
 16481
