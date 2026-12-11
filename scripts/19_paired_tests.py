@@ -42,10 +42,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--floor", default="1500")
     args = ap.parse_args()
-    a = {(r["genome"], r["profile"], r["gene"], r["replicon"]): r
+    a = {(r["genome"], r["profile"], r["gene"], r["replicon"], r["start"]): r
          for r in csv.DictReader(gzip.open(
              os.path.join(ROOT, "data/arm_a_calls_%s.csv.gz" % args.floor), "rt"))}
-    b = {(r["genome"], r["profile"], r["gene"], r["replicon"]): r
+    b = {(r["genome"], r["profile"], r["gene"], r["replicon"], r["start"]): r
          for r in csv.DictReader(gzip.open(
              os.path.join(ROOT, "data/arm_b_calls_%s_default.csv.gz" % args.floor),
              "rt"))}

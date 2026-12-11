@@ -13,6 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 _m = __import__("16_benchmark_metrics")
 _p = __import__("19_paired_tests")
+_c = __import__("20_clustered_inference")
 
 
 def load(p):
@@ -94,7 +95,11 @@ def main():
             w(row("MOB-recon", b, "B"))
         w("")
         st = collections.Counter((r["true_location"], r["status"]) for r in a_p)
-        w("Resolution status, shared by both arms:")
+        w("### What fragmentation does before either method is asked")
+        w("")
+        w("This is a result in its own right, not a caveat. Degradation decides")
+        w("which occurrences can be localised at all, and it does so very")
+        w("unevenly between chromosome and plasmid.")
         w("")
         w("| True location | Resolved | Copy-ambiguous | Not recovered |")
         w("|---|---|---|---|")
@@ -136,12 +141,147 @@ def main():
             w("On plasmid-borne occurrences a difference is a difference in")
             w("sensitivity; on chromosomal ones, in specificity.")
             w("")
+            w("### Genome-clustered inference")
+            w("")
+            w("The tests above treat the occurrences as independent pairs. They")
+            w("are not: each of the 78 target occurrences reappears in up to four")
+            w("degraded assemblies of its own genome, and occurrences cluster")
+            w("within the 30 genomes. Pairing handles the fact that both methods")
+            w("judged the same occurrence in the same assembly; it does nothing")
+            w("about shared repeat architecture and gene arrangement within a")
+            w("genome. So the figures above describe occurrence-level precision")
+            w("and overstate how much independent evidence the panel holds.")
+            w("")
+            w("The unit actually sampled is the genome. Below, genomes are")
+            w("resampled with every occurrence and profile travelling together,")
+            w("and significance comes from flipping the sign of each genome's")
+            w("mean paired difference.")
+            w("")
+            import random as _rnd
+            rows = _c.load(floor)
+            gs = sorted(rows)
+            rng = _rnd.Random(20261211)
+            REPS = 4000
+            w("| Comparison | Difference | Genome-clustered 95% CI | Genome-level permutation p |")
+            w("|---|---|---|---|")
+            for loc in ("plasmid", "chromosome"):
+                allr = [r for g in gs for r in rows[g]]
+                for rule in ("R1", "R2", "R3"):
+                    bd = []
+                    for _ in range(REPS):
+                        drawn = [rng.choice(gs) for _ in gs]
+                        bundle = [r for g in drawn for r in rows[g]]
+                        hb, nb = _c.rates(bundle, loc, "B")
+                        hm, nm = _c.rates(bundle, loc, rule)
+                        if nb and nm:
+                            bd.append(hb / nb - hm / nm)
+                    lo, hi = _c.ci(bd)
+                    hb, nb = _c.rates(allr, loc, "B")
+                    hm, nm = _c.rates(allr, loc, rule)
+                    obs = (hb / nb - hm / nm) if nb and nm else float("nan")
+                    gd = []
+                    for g in gs:
+                        h1, n1 = _c.rates(rows[g], loc, "B")
+                        h2, n2 = _c.rates(rows[g], loc, rule)
+                        if n1 and n2:
+                            gd.append(h1 / n1 - h2 / n2)
+                    if gd:
+                        om = sum(gd) / len(gd)
+                        worse = 0
+                        for _ in range(REPS):
+                            f = sum(d if rng.random() < 0.5 else -d
+                                    for d in gd) / len(gd)
+                            if abs(f) >= abs(om) - 1e-12:
+                                worse += 1
+                        pstr = ("< %.1g" % (1 / (REPS + 1)) if worse == 0
+                                else "%.3g" % ((worse + 1) / (REPS + 1)))
+                    else:
+                        pstr = "n/a"
+                    w("| %s vs MOB-recon, %s (%d genomes) | %+.3f | %+.3f to %+.3f | %s |"
+                      % (rule, loc, len(gd), obs, lo, hi, pstr))
+            w("")
+            w("The sensitivity advantage survives clustering: the intervals")
+            w("widen but exclude zero by a wide margin. The specificity")
+            w("comparison does not survive it, because only 7 of 30 genomes")
+            w("contribute a resolved chromosomal occurrence to both arms.")
+            w("")
         w("A copy-ambiguous occurrence sits on a contig standing for two or more")
         w("places in the closed genome, which can differ in whether they are")
         w("plasmid. It has no single true answer, so it is excluded from the")
         w("confusion matrix rather than forced into a call. Not recovered means")
         w("the gene is not called anywhere in that assembly.")
         w("")
+        pr, pt = st[("plasmid", "resolved")], sum(
+            st[("plasmid", k)] for k in ("resolved", "copy-ambiguous",
+                                         "not recovered"))
+        cr, ct = st[("chromosome", "resolved")], sum(
+            st[("chromosome", k)] for k in ("resolved", "copy-ambiguous",
+                                            "not recovered"))
+        w("So %.1f percent of plasmid-borne occurrences stay resolvable against"
+          % (100 * pr / pt if pt else float("nan")))
+        w("%.1f percent of chromosomal ones. Chromosomal copies of these genes"
+          % (100 * cr / ct if ct else float("nan")))
+        w("sit inside IS repeat families far more often, and those families")
+        w("collapse. Every specificity figure below is conditional on that small")
+        w("surviving chromosomal subset, which is selected rather than")
+        w("representative.")
+        w("")
+        if b is not None:
+            w("### End-to-end recovery")
+            w("")
+            w("The sensitivities above are conditional: they ask whether a method")
+            w("is right when the genomic origin survives fragmentation. This asks")
+            w("how often the whole pipeline delivers a correct unique plasmid")
+            w("localisation, counting every plasmid-origin occurrence in the")
+            w("denominator and treating copy-ambiguous and not-recovered as")
+            w("failures, because neither yields a usable answer.")
+            w("")
+            w("| Method | Correct unique plasmid localisation | End-to-end |")
+            w("|---|---|---|")
+            denom = sum(1 for r in a_p if r["true_location"] == "plasmid")
+            for rule in ("R1", "R2", "R3"):
+                hit = sum(1 for r in a_p if r["true_location"] == "plasmid"
+                          and r["status"] == "resolved" and r[rule] == "correct")
+                w("| %s | %d / %d | %.1f%% |" % (rule, hit, denom,
+                  100 * hit / denom if denom else float("nan")))
+            hit = sum(1 for r in b if r["true_location"] == "plasmid"
+                      and r["status"] == "resolved" and r["B"] == "correct")
+            w("| MOB-recon | %d / %d | %.1f%% |" % (hit, denom,
+              100 * hit / denom if denom else float("nan")))
+            w("")
+            w("MOB-recon's 94.8 percent conditional sensitivity and its 70.5")
+            w("percent end-to-end recovery are both true and answer different")
+            w("questions. The gap between them is fragmentation, not")
+            w("classification.")
+            w("")
+            w("### Consistency across the four degradation profiles")
+            w("")
+            w("A large overall advantage that vanished in one profile would mean")
+            w("something different from a consistent one.")
+            w("")
+            w("| Profile | R1 | R3 | MOB-recon | MOB-recon minus R1 |")
+            w("|---|---|---|---|---|")
+            for prof in sorted({r["profile"] for r in a_p}):
+                cells = []
+                for rule in ("R1", "R3"):
+                    sub = [r for r in a_p if r["profile"] == prof
+                           and r["true_location"] == "plasmid"
+                           and r["status"] == "resolved"]
+                    h = sum(1 for r in sub if r[rule] == "correct")
+                    cells.append((h, len(sub)))
+                subb = [r for r in b if r["profile"] == prof
+                        and r["true_location"] == "plasmid"
+                        and r["status"] == "resolved"]
+                hb = sum(1 for r in subb if r["B"] == "correct")
+                d = (hb / len(subb) - cells[0][0] / cells[0][1]
+                     if subb and cells[0][1] else float("nan"))
+                w("| %s | %d/%d = %.3f | %d/%d = %.3f | %d/%d = %.3f | %+.3f |"
+                  % (prof, cells[0][0], cells[0][1],
+                     cells[0][0] / cells[0][1] if cells[0][1] else float("nan"),
+                     cells[1][0], cells[1][1],
+                     cells[1][0] / cells[1][1] if cells[1][1] else float("nan"),
+                     hb, len(subb), hb / len(subb) if subb else float("nan"), d))
+            w("")
 
     w("## Limits")
     w("")
@@ -164,6 +304,14 @@ def main():
           % ptot)
         w("  repeat families far more often and collapse into copy-ambiguous")
         w("  contigs, so specificity rests on a few dozen observations.")
+    w("- Specificity is estimated from the resolved chromosomal occurrences")
+    w("  only, and at the primary floor those 22 occurrences come from just 7 of")
+    w("  the 30 genomes. The genome-clustered interval for R1's specificity runs")
+    w("  0.455 to 1.000 and for MOB-recon 0.647 to 1.000. No difference in")
+    w("  misassignment was detected between the arms, but that is an absence of")
+    w("  evidence at this precision and not evidence of equivalence. A claim of")
+    w("  non-inferiority would need a pre-specified margin and far more")
+    w("  chromosomal occurrences than this design yields.")
     w("- R2 scores zero sensitivity at every floor. This is a property of the")
     w("  organism, not of assembly quality: the nearest any target gene lies to a")
     w("  replicon marker anywhere in the panel is 1,603 bp, so the 1 kb rule")
@@ -172,8 +320,17 @@ def main():
     w("  by where these genes lie in the genome rather than by fragmentation.")
     w("- The fragmentation model over-collapses repeat sequence by 9 to 54 percent")
     w("  across four validation genomes and never under-collapses, so both arms")
-    w("  face a harder problem than real assemblies would. The bias is in the same")
-    w("  direction for both and does not favour either. See `MODEL_VALIDATION.md`.")
+    w("  face a harder problem than real assemblies would. Both were evaluated on")
+    w("  identical inputs, but identical inputs do not imply equal effect: R1")
+    w("  needs a marker adjacent to the gene on one contig, while MOB-recon")
+    w("  classifies a contig by homology to known plasmids and needs no marker")
+    w("  nearby. Excessive repeat collapse could plausibly penalise the")
+    w("  proximity rules more. Whether it does has not been established, so the")
+    w("  magnitude of MOB-recon's advantage should not be assumed to transfer")
+    w("  unchanged to less aggressively collapsed real assemblies. The 500 bp")
+    w("  sensitivity floor collapses more than the primary 1500 bp floor and so")
+    w("  bears directly on this; see the sensitivity section when it completes.")
+    w("  `MODEL_VALIDATION.md` carries the collapse measurements.")
     w("- Neither arm was tuned. R1 to R3 are fixed by the publication and")
     w("  MOB-recon ran at its shipped defaults, so this compares untuned against")
     w("  untuned. Whether a tuned classifier would do better is a different")
@@ -183,6 +340,18 @@ def main():
     w("")
     w("- abricate 1.4.0; ResFinder 3,206 sequences dated 2026-Apr-3;")
     w("  PlasmidFinder 488 sequences.")
+    w("")
+    w("  **Protocol deviation.** The registered protocol pins the ResFinder")
+    w("  release of 30 May 2021. Both of its distribution points are refused by")
+    w("  this account's network allowlist, so the database bundled with abricate")
+    w("  was used and its exact version recorded above. This does not disturb the")
+    w("  head-to-head comparison, since both arms were scored against the same")
+    w("  gene-occurrence set detected by the same database. It does mean the")
+    w("  benchmark is not an exact reproduction of the registered gene-detection")
+    w("  environment, and the target-gene detections should be compared against")
+    w("  the 2021 release before this workflow is applied to the Nigerian")
+    w("  genomes. Recorded as a database-version deviation requiring an")
+    w("  amendment.")
     w("- MOB-suite 3.1.9; database v3.1.8, DOI 10.5281/zenodo.10304948,")
     w("  published 2023-12-08, archive md5 670e293e4ff1918db5b654278a60bea8.")
     w("- NCBI taxonomy for the ete3 library: taxdump.tar.gz md5")

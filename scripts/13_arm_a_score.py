@@ -167,7 +167,7 @@ def main():
                            for (r, s, e, _how) in h[4])]
             if not matched:
                 rows.append(dict(genome=genome, profile=profile, gene=t["gene"],
-                                 replicon=trep,
+                                 replicon=trep, start=ts, end=te,
                                  true_location="plasmid" if true_plasmid
                                  else "chromosome",
                                  status="not recovered", contig="",
@@ -177,8 +177,12 @@ def main():
             matched.sort(key=lambda h: h[5])
             seq, a, b, _, pl, nplaces = matched[0]
             status = "resolved" if nplaces == 1 else "copy-ambiguous"
+            # start and end identify the occurrence: a gene can occur several
+            # times on one replicon (blaOXA-181 three times on one chromosome
+            # here), so genome+profile+gene+replicon is not unique and keying on
+            # it silently merges occurrences.
             rec = dict(genome=genome, profile=profile, gene=t["gene"],
-                       replicon=trep,
+                       replicon=trep, start=ts, end=te,
                        true_location="plasmid" if true_plasmid else "chromosome",
                        status=status, contig=seq, n_places=nplaces)
             for rname, window in RULES:

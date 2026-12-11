@@ -95,8 +95,10 @@ def main():
                        if h[3] == tg and any(
                            r == trep and not (e < ts or s > te)
                            for (r, s, e, _how) in h[4])]
+            # start and end identify the occurrence; see the note in
+            # 13_arm_a_score.py on why gene plus replicon is not unique.
             rec = dict(genome=genome, profile=profile, gene=t["gene"],
-                       replicon=trep,
+                       replicon=trep, start=ts, end=te,
                        true_location="plasmid" if true_plasmid else "chromosome")
             if not matched:
                 rec.update(status="not recovered", contig="", n_places=0,

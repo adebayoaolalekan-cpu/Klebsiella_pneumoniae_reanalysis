@@ -28,7 +28,11 @@ Paired on the 114 cells both arms completed, 296 occurrences.
 | R3 | 35 | 119 | 0 | 22 | 0.227 (0.17-0.30) | 1.000 (0.85-1.00) |
 | MOB-recon | 146 | 8 | 3 | 19 | 0.948 (0.90-0.97) | 0.864 (0.67-0.95) |
 
-Resolution status, shared by both arms:
+### What fragmentation does before either method is asked
+
+This is a result in its own right, not a caveat. Degradation decides
+which occurrences can be localised at all, and it does so very
+unevenly between chromosome and plasmid.
 
 | True location | Resolved | Copy-ambiguous | Not recovered |
 |---|---|---|---|
@@ -54,11 +58,81 @@ because several discordant counts are small.
 On plasmid-borne occurrences a difference is a difference in
 sensitivity; on chromosomal ones, in specificity.
 
+### Genome-clustered inference
+
+The tests above treat the occurrences as independent pairs. They
+are not: each of the 78 target occurrences reappears in up to four
+degraded assemblies of its own genome, and occurrences cluster
+within the 30 genomes. Pairing handles the fact that both methods
+judged the same occurrence in the same assembly; it does nothing
+about shared repeat architecture and gene arrangement within a
+genome. So the figures above describe occurrence-level precision
+and overstate how much independent evidence the panel holds.
+
+The unit actually sampled is the genome. Below, genomes are
+resampled with every occurrence and profile travelling together,
+and significance comes from flipping the sign of each genome's
+mean paired difference.
+
+| Comparison | Difference | Genome-clustered 95% CI | Genome-level permutation p |
+|---|---|---|---|
+| R1 vs MOB-recon, plasmid (26 genomes) | +0.571 | +0.414 to +0.720 | < 0.0002 |
+| R2 vs MOB-recon, plasmid (26 genomes) | +0.948 | +0.894 to +0.989 | < 0.0002 |
+| R3 vs MOB-recon, plasmid (26 genomes) | +0.721 | +0.570 to +0.866 | < 0.0002 |
+| R1 vs MOB-recon, chromosome (7 genomes) | +0.045 | -0.350 to +0.500 | 1 |
+| R2 vs MOB-recon, chromosome (7 genomes) | -0.136 | -0.375 to +0.000 | 0.502 |
+| R3 vs MOB-recon, chromosome (7 genomes) | -0.136 | -0.364 to +0.000 | 0.493 |
+
+The sensitivity advantage survives clustering: the intervals
+widen but exclude zero by a wide margin. The specificity
+comparison does not survive it, because only 7 of 30 genomes
+contribute a resolved chromosomal occurrence to both arms.
+
 A copy-ambiguous occurrence sits on a contig standing for two or more
 places in the closed genome, which can differ in whether they are
 plasmid. It has no single true answer, so it is excluded from the
 confusion matrix rather than forced into a call. Not recovered means
 the gene is not called anywhere in that assembly.
+
+So 74.4 percent of plasmid-borne occurrences stay resolvable against
+24.7 percent of chromosomal ones. Chromosomal copies of these genes
+sit inside IS repeat families far more often, and those families
+collapse. Every specificity figure below is conditional on that small
+surviving chromosomal subset, which is selected rather than
+representative.
+
+### End-to-end recovery
+
+The sensitivities above are conditional: they ask whether a method
+is right when the genomic origin survives fragmentation. This asks
+how often the whole pipeline delivers a correct unique plasmid
+localisation, counting every plasmid-origin occurrence in the
+denominator and treating copy-ambiguous and not-recovered as
+failures, because neither yields a usable answer.
+
+| Method | Correct unique plasmid localisation | End-to-end |
+|---|---|---|
+| R1 | 58 / 207 | 28.0% |
+| R2 | 0 / 207 | 0.0% |
+| R3 | 35 / 207 | 16.9% |
+| MOB-recon | 146 / 207 | 70.5% |
+
+MOB-recon's 94.8 percent conditional sensitivity and its 70.5
+percent end-to-end recovery are both true and answer different
+questions. The gap between them is fragmentation, not
+classification.
+
+### Consistency across the four degradation profiles
+
+A large overall advantage that vanished in one profile would mean
+something different from a consistent one.
+
+| Profile | R1 | R3 | MOB-recon | MOB-recon minus R1 |
+|---|---|---|---|---|
+| Chi_Nhi | 12/38 = 0.316 | 8/38 = 0.211 | 37/38 = 0.974 | +0.658 |
+| Chi_Nlo | 14/37 = 0.378 | 10/37 = 0.270 | 34/37 = 0.919 | +0.541 |
+| Clo_Nhi | 13/39 = 0.333 | 8/39 = 0.205 | 38/39 = 0.974 | +0.641 |
+| Clo_Nlo | 19/40 = 0.475 | 9/40 = 0.225 | 37/40 = 0.925 | +0.450 |
 
 ## Limits
 
@@ -69,6 +143,14 @@ more compute.
   of 207 plasmid-borne. Chromosomal copies of these genes sit inside IS
   repeat families far more often and collapse into copy-ambiguous
   contigs, so specificity rests on a few dozen observations.
+- Specificity is estimated from the resolved chromosomal occurrences
+  only, and at the primary floor those 22 occurrences come from just 7 of
+  the 30 genomes. The genome-clustered interval for R1's specificity runs
+  0.455 to 1.000 and for MOB-recon 0.647 to 1.000. No difference in
+  misassignment was detected between the arms, but that is an absence of
+  evidence at this precision and not evidence of equivalence. A claim of
+  non-inferiority would need a pre-specified margin and far more
+  chromosomal occurrences than this design yields.
 - R2 scores zero sensitivity at every floor. This is a property of the
   organism, not of assembly quality: the nearest any target gene lies to a
   replicon marker anywhere in the panel is 1,603 bp, so the 1 kb rule
@@ -77,8 +159,17 @@ more compute.
   by where these genes lie in the genome rather than by fragmentation.
 - The fragmentation model over-collapses repeat sequence by 9 to 54 percent
   across four validation genomes and never under-collapses, so both arms
-  face a harder problem than real assemblies would. The bias is in the same
-  direction for both and does not favour either. See `MODEL_VALIDATION.md`.
+  face a harder problem than real assemblies would. Both were evaluated on
+  identical inputs, but identical inputs do not imply equal effect: R1
+  needs a marker adjacent to the gene on one contig, while MOB-recon
+  classifies a contig by homology to known plasmids and needs no marker
+  nearby. Excessive repeat collapse could plausibly penalise the
+  proximity rules more. Whether it does has not been established, so the
+  magnitude of MOB-recon's advantage should not be assumed to transfer
+  unchanged to less aggressively collapsed real assemblies. The 500 bp
+  sensitivity floor collapses more than the primary 1500 bp floor and so
+  bears directly on this; see the sensitivity section when it completes.
+  `MODEL_VALIDATION.md` carries the collapse measurements.
 - Neither arm was tuned. R1 to R3 are fixed by the publication and
   MOB-recon ran at its shipped defaults, so this compares untuned against
   untuned. Whether a tuned classifier would do better is a different
@@ -88,6 +179,18 @@ more compute.
 
 - abricate 1.4.0; ResFinder 3,206 sequences dated 2026-Apr-3;
   PlasmidFinder 488 sequences.
+
+  **Protocol deviation.** The registered protocol pins the ResFinder
+  release of 30 May 2021. Both of its distribution points are refused by
+  this account's network allowlist, so the database bundled with abricate
+  was used and its exact version recorded above. This does not disturb the
+  head-to-head comparison, since both arms were scored against the same
+  gene-occurrence set detected by the same database. It does mean the
+  benchmark is not an exact reproduction of the registered gene-detection
+  environment, and the target-gene detections should be compared against
+  the 2021 release before this workflow is applied to the Nigerian
+  genomes. Recorded as a database-version deviation requiring an
+  amendment.
 - MOB-suite 3.1.9; database v3.1.8, DOI 10.5281/zenodo.10304948,
   published 2023-12-08, archive md5 670e293e4ff1918db5b654278a60bea8.
 - NCBI taxonomy for the ete3 library: taxdump.tar.gz md5
