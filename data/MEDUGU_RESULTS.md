@@ -38,10 +38,19 @@ a plasmid-cluster assignment, not evidence of chromosomal origin, as section 4
 sets out.
 
 Each of R1, R2 and R3 assigns nothing. `data/ARM_A_NON_TRANSFER.md` establishes
-that this is not an identifier mismatch, not scarcity, not fragmentation and not
-quite a threshold artifact: relaxing marker detection to 40 percent coverage and
-70 percent identity would let R1 assign 1 of 23, on a hit of 72.10 percent
-identity that no PlasmidFinder usage would accept.
+that this is not an identifier mismatch, not fragmentation and not quite a
+threshold artifact: relaxing marker detection to 40 percent coverage and 70
+percent identity would let R1 assign 1 of 23, on a hit of 72.10 percent identity
+that no PlasmidFinder usage would accept.
+
+`data/COLOCATION_COHORTS.md` sets the rate this should be read against.
+Gene-to-replicon co-location is uncommon in all real short-read drafts measured,
+at 2.85 percent of gene-bearing contigs in the same deposit's other 36
+assemblies and 3.95 percent across 40 unrelated *K. pneumoniae* deposits. The
+registered 16 sit at the bottom of that range rather than far below a high
+baseline, with 0 of 16 genomes showing any co-location against 11 of 40
+elsewhere, Fisher p = 0.0235. The deposit's CLC pipeline is not the explanation,
+since its other assemblies co-locate at the usual rate.
 
 ## 2. By gene
 

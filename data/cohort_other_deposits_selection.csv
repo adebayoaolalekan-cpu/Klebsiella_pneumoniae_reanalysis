@@ -1,0 +1,41 @@
+accession,bioproject,method,tech,level,n50,org,submitter
+GCA_026229705.1,PRJNA847686,SOAPdenovo v. 2.04,Illumina HiSeq,Contig,327082,Klebsiella pneumoniae,"Institute of Microbiology, Chinese Academy of Sciences"
+GCA_041345145.1,PRJNA839803,SOAPdenovo v. 3.10.1,Illumina HiSeq,Contig,348620,Klebsiella pneumoniae,Zhejiang university
+GCA_057401445.1,PRJNA1460326,SPAdes v. metaSPAdes 3.10.0,Illumina HiSeq,Contig,275049,Klebsiella pneumoniae,Henan Provincial Chest Hospital
+GCA_023244045.1,PRJNA826982,SPAdes v. 3.6.2,Illumina HiSeq,Contig,272659,Klebsiella pneumoniae,SCAU
+GCA_061346795.1,PRJNA1484769,SPAdes v. 3.13,Illumina HiSeq,Contig,321602,Klebsiella pneumoniae,Peking University Third hospital
+GCA_041200365.1,PRJNA1132810,SPAdes v. v3.14.0,Illumina HiSeq,Contig,367541,Klebsiella pneumoniae,Hopital Bicetre
+GCA_062023672.1,PRJNA1532103,SPAdes v. 4.2.1,Illumina,Scaffold,371587,Klebsiella pneumoniae,Henan Agricultural University
+GCA_024998075.1,PRJNA737586,Unicycler v. 4.8,Illumina HiSeq,Scaffold,260007,Klebsiella pneumoniae,Christian Medical College
+GCA_019678895.1,PRJNA435871,Spades v. 3.5.0,Illumina,Contig,345103,Klebsiella pneumoniae,German Federal Institute for Risk Assessment
+GCA_033033155.1,PRJNA971772,shovill v. 1,Illumina MiSeq,Contig,271902,Klebsiella pneumoniae,University of Oxford
+GCA_041079515.1,PRJNA1142249,SPAdes v. May 2016,Illumina,Contig,311773,Klebsiella pneumoniae,The University of Gloucestershire
+GCA_062054028.1,PRJNA791169,SPAdes v. 3.13.0,Illumina HiSeq,Contig,307862,Klebsiella pneumoniae,Peking University People's Hospital
+GCA_044989085.1,PRJNA1182857,SPAdes v. 3.13.1,Illumina NovaSeq,Scaffold,306693,Klebsiella pneumoniae,"Fifth Affiliated Hospital, Southern Medical University"
+GCA_019990765.1,PRJNA761893,SPAdes v. 3.6.9,Illumina MiSeq,Contig,311183,Klebsiella pneumoniae,German Federal Institute for Risk Assessment
+GCA_053852225.1,PRJNA1372067,SPAdes v. May-2020,Illumina,Contig,274883,Klebsiella pneumoniae,University of Gloucestershire
+GCA_054797435.1,PRJNA1330322,SPAdes v. July-2025,Illumina NextSeq,Contig,330709,Klebsiella pneumoniae,Cochin hospital
+GCA_027886005.1,PRJNA891510,Velvet v. velvet V1.2.03,Illumina,Contig,331019,Klebsiella pneumoniae,Gansu Provincial People's Hospital
+GCA_016805665.1,PRJNA507384,CLC Genomics Workbench v. 8.5,Illumina MiSeq,Contig,349068,Klebsiella pneumoniae,Universidad El Bosque
+GCA_056316765.1,PRJNA1168993,SPAdes v. v3.15.3,Illumina NovaSeq,Contig,250932,Klebsiella pneumoniae,Children's Hospital of Philadelphia
+GCA_002934725.1,PRJNA398449,CLC NGS Cell v. 8.0.3,Illumina HiSeq,Contig,276267,Klebsiella pneumoniae,Zhejiang University
+GCA_062012653.1,PRJNA1531685,SPAdes v. 4.2.0,Illumina NovaSeq,Scaffold,255728,Klebsiella pneumoniae,All India Institute of Medical sciences
+GCA_052510925.1,PRJNA1307811,Newbler v. 2.7,Illumina NextSeq,Contig,265025,Klebsiella pneumoniae,Makerere University Walter Reed Program
+GCA_025152945.1,PRJNA814108,A5_miseq v. v1,Illumina MiSeq,Contig,287079,Klebsiella pneumoniae,"MEPHI, IRD, APHM, IHU-Mediterranee Infection, Marseille, France"
+GCA_053107815.1,PRJNA1337421,Unicycler v. 0.5.0,Illumina NextSeq,Contig,377726,Klebsiella pneumoniae,Noguchi Memorial Institute for Medical Research
+GCA_033952385.1,PRJNA1042821,SPAdes v. 3.15. 5,Illumina HiSeq,Contig,294298,Klebsiella pneumoniae,University of pavia
+GCA_049316345.1,PRJNA1194642,SPAdes v. 3.12.0,Illumina NovaSeq,Contig,281072,Klebsiella pneumoniae,Landesbetrieb Hessisches Landeslabor (LHL)
+GCA_032462125.1,PRJNA1022462,SPAdes v. 3.15.3,Illumina MiSeq,Contig,351507,Klebsiella pneumoniae,National Institute of Health Dr Ricardo Jorge
+GCA_040757955.1,PRJNA1134644,SPAdes v. 3.16.0,Illumina iSeq100,Contig,279247,Klebsiella pneumoniae,"University of Verona, Italy"
+GCA_019679245.1,PRJNA477577,Spades v. 3.5,Illumina,Contig,296238,Klebsiella pneumoniae,German Federal Institute for Risk Assessment
+GCA_056132565.1,PRJNA1433881,SPAdes v. v4.2.0,Illumina,Contig,256356,Klebsiella pneumoniae,Taiyuan Center for Disease Control and Prevention
+GCA_050486605.1,PRJNA1227698,SPAdes v. 4.0,Illumina,Contig,302306,Klebsiella pneumoniae,UNIVERSIDAD EL BOSQUE
+GCA_016888485.1,PRJNA699319,SPAdes v. 3.14.1,Illumina NovaSeq,Scaffold,308603,Klebsiella pneumoniae,"Hatay Mustafa Kemal University, Faculty of Veterinary Medicine"
+GCA_041929755.1,PRJNA1157409,Velvet v. 2.8,Illumina,Scaffold,349253,Klebsiella pneumoniae,Shanghai Jiao Tong University School of Medicine
+GCA_046837355.1,PRJNA1162945,SKESA v. 2.4.0,Illumina NovaSeq,Contig,322054,Klebsiella pneumoniae,China Agricultural University
+GCA_025000445.1,PRJNA873295,CLC NGS Cell v. 2.3,Illumina MiniSeq,Contig,247565,Klebsiella pneumoniae,"the First Affiliated Hospital, Zhejiang University School of Medicine"
+GCA_017151605.1,PRJNA649083,SPAdes v. 3.6.2,Illumina MiSeq,Scaffold,378559,Klebsiella pneumoniae,South China Agricultural University
+GCA_053217215.1,PRJNA1274154,SPAdes v. 1.1.0,Illumina NovaSeq,Contig,343353,Klebsiella pneumoniae,University of La Rioja
+GCA_057842485.1,PRJNA1463473,SPAdes v. 3.15.4,Illumina NovaSeq,Contig,245798,Klebsiella pneumoniae,Shanghai Sixth People's Hospital Affiliated to Shanghai Jiao Tong University School of Medicine
+GCA_035284225.1,PRJNA1023396,SPAdes v. 3.15.4,Illumina MiSeq,Contig,248277,Klebsiella pneumoniae,INIAV
+GCA_001038365.1,PRJNA285085,SPAdes v. 3.5,Nextera paired-end; Illumina,Contig,246764,Klebsiella pneumoniae,UCSF

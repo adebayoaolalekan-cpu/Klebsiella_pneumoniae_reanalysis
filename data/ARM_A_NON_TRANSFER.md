@@ -9,6 +9,11 @@ This is a limitation finding, not an amendment. No rule definition, classifier
 setting, degradation parameter or seed is changed. The benchmark stands exactly
 as frozen; what changes is what may be claimed from it.
 
+Sections 3, 3b and 5 were revised after `data/COLOCATION_COHORTS.md` measured
+co-location in two comparison cohorts. The original length-weighted null in
+section 3 was wrong and its "far beyond chance" conclusion is withdrawn; the
+direction of the finding stands, its magnitude is smaller.
+
 ## 1. The result
 
 Primary configuration: reconstructed 30 May 2021 ResFinder, PlasmidFinder for
@@ -49,21 +54,33 @@ At the frozen cutoffs the two sets of contigs do not intersect once, in any of t
 16 assemblies. That is a statement about those cutoffs, and section 3b tests
 whether it is an artifact of them.
 
-## 3. The separation is far below chance
+## 3. The separation is below the rate in comparable cohorts
 
-Scarcity was the obvious explanation and it is wrong. Drawing gene-bearing and
-marker-bearing contigs at random in proportion to contig length, keeping each
-assembly's observed counts, over 2,000 draws:
+**This section originally reported a length-weighted permutation null predicting
+26.0 co-locating contigs, and concluded that genes and markers are segregated far
+beyond chance. That null was wrong and the conclusion drawn from it is
+withdrawn.** It assumed genes and markers land on contigs independently, in
+proportion to contig length. Real drafts do not behave that way: both concentrate
+on a minority of contigs, and replicons sit on particular ones.
+`data/COLOCATION_COHORTS.md` measures the rate in real cohorts and supersedes it.
 
-| | Co-occurring contigs |
-|---|---|
-| Observed | 0 |
-| Expected under the null | 26.0 |
-| Central 95 percent of draws | 19 to 33 |
-| Draws at or below the observed value | 0 of 2,000 (p < 0.0005) |
+The empirical rate, measured identically on two comparison cohorts:
 
-So the genes and the markers are not merely failing to meet by accident. They are
-segregated onto different contigs much more consistently than chance allows.
+| Cohort | Gene contigs | Both | Rate |
+|---|---|---|---|
+| Medugu *K. pneumoniae*, 16 | 163 | 0 | 0.00% |
+| Same deposit, other species, 36 | 281 | 8 | 2.85% |
+| Other deposits, *K. pneumoniae*, 40 | 304 | 12 | 3.95% |
+
+Applied to 163 gene-bearing contigs, those rates predict 4.6 and 6.4 co-locating
+contigs, with P(observing 0) of 0.0090 and 0.0014. At genome level, 0 of 16
+Medugu genomes have any co-locating contig against 8 of 36 and 11 of 40, Fisher
+p = 0.0475 and 0.0235.
+
+So the deficit is real and statistically supported, but it is a shortfall of
+about five expected events rather than twenty-six. The defensible statement is
+that co-location is intrinsically uncommon in real short-read drafts, and that
+this collection sits at the bottom of the observed range.
 
 ## 3b. Relaxing the marker threshold moves it off zero, barely
 
@@ -78,13 +95,14 @@ remain primary; this is a sensitivity analysis.
 | Marker-bearing contigs | 67 | 87 |
 | Gene-bearing contigs with a marker | 0 of 163 | 2 of 163 |
 | Target-gene occurrences with a marker on the contig | 0 of 23 | 1 of 23 |
-| Expected co-occurrence under the length-weighted null | 26.0 | 33.1 |
-| Draws at or below observed, of 2,000 | 0 (p < 0.0005) | 0 (p < 0.0005) |
+| Expected at the other-deposits cohort rate of 3.95% | 6.4 | 6.4 |
+| P(observing the count shown) at that rate | 0.0014 | 0.034 |
 
 So the zero is not entirely a property of the cutoffs, and the earlier wording
 "never" was too strong. Two contigs gain a marker. The honest form is that
-co-location is almost absent rather than absent, and the deficit against chance is
-unchanged: 2 observed against 33 expected is the same picture as 0 against 26.
+co-location is almost absent rather than absent. Against the empirical rate of
+3.95 percent in comparable drafts, 2 of 163 is still below expectation but only
+modestly so.
 
 Both gained hits are worth seeing, because a count alone would hide what they rest
 on.
@@ -160,8 +178,12 @@ and the same abricate settings:
 
 The degradation model reproduced the quantity it was fitted to, contig length
 distribution, and did not reproduce a quantity nobody fitted: where a gene and a
-replicon marker fall relative to a break. On that quantity the two sides do not
-overlap at all.
+replicon marker fall relative to a break.
+
+`data/COLOCATION_COHORTS.md` places that gap better than this comparison alone
+can. Real short-read drafts co-locate at 2.85 to 3.95 percent, so the model
+over-states co-location roughly fourfold against real data in general, not merely
+against this one collection. That is the broader and better supported statement.
 
 Two candidate causes, neither tested here, and the data cannot separate them:
 
