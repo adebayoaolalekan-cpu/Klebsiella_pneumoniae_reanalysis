@@ -125,28 +125,44 @@ def main():
           len({(r["genome"], r["replicon_accession"], r["gene"], r["start"])
                for r in truth}) == len(truth))
 
-    print("\n3. Has any Nigerian draft assembly been touched?")
-    # The Medugu deposits are the Nigerian drafts the protocol seals off. Only
-    # their contig LENGTHS were ever fetched, as assembly metadata.
+    print("\n3. Was the benchmark computed without any Nigerian draft?")
+    # Until the benchmark froze, no Nigerian sequence existed anywhere here, and
+    # this check asserted exactly that. The benchmark is now frozen and the
+    # Nigerian phase has legitimately begun, so the sweeping form of the claim is
+    # no longer true: Medugu assemblies ARE on disk, in caches of their own.
+    #
+    # The permanent claim, the one that protects the registered comparison, is
+    # narrower and still holds: nothing Nigerian entered the caches the benchmark
+    # was computed from. That is what is asserted below. The wording was changed
+    # rather than the scope of the search, because a check that passes while
+    # implying something false is worse than no check. Recorded in
+    # data/SELF_CHECK_RESCOPE.md.
+    BENCH_CACHES = ("degraded_1500", "degraded_500", "abricate_1500",
+                    "abricate_500", "abricate2021_1500",
+                    "mobrecon_1500_default", "mobrecon_500_default", "genomes")
     med_accs = set(med)
     touched = []
-    for d in ("degraded_1500", "degraded_500", "abricate_1500", "abricate_500",
-              "mobrecon_1500_default", "mobrecon_500_default", "genomes"):
-        p = os.path.join(args.work, ".cache", d)
-        for f in glob.glob(os.path.join(p, "*")):
+    for d in BENCH_CACHES:
+        dp = os.path.join(args.work, ".cache", d)
+        for f in glob.glob(os.path.join(dp, "*")):
             b = os.path.basename(f)
             if any(a.split(".")[0] in b for a in med_accs):
                 touched.append(os.path.join(d, b))
-    check("no Medugu accession appears in any analysis cache",
+    check("no Medugu accession appears in any benchmark cache",
           not touched, "found: %s" % touched[:5])
-    check("no Medugu sequence was ever downloaded",
+    check("no Medugu sequence sits in the benchmark genome cache",
           not glob.glob(os.path.join(args.work, ".cache", "genomes", "GCA_*.fna")),
           "GCA_* files are Medugu drafts; only GCF_* closed references belong here")
     md = os.path.join(ROOT, "data/medugu_sequence_lengths.csv")
     cols = next(csv.reader(open(md)))
-    check("the only Medugu data held is accessions and scaffold lengths",
+    check("the pre-freeze Medugu table still holds only accessions and lengths",
           set(c.lower() for c in cols) <= {"accession", "scaffold_lengths_desc"},
           "columns present: %s" % cols)
+    # Say which phase this is, so a passing run is never read as "no Nigerian
+    # data exists". This reports; it does not pass or fail.
+    nig = glob.glob(os.path.join(args.work, ".cache", "medugu_kp", "*.fna"))
+    print("         phase: %s (%d Nigerian assemblies in .cache/medugu_kp)"
+          % ("Nigerian analysis under way" if nig else "benchmark only", len(nig)))
 
     print("\n4. Do the scoring outputs add up?")
     for floor in floors:
