@@ -122,6 +122,15 @@ percent end-to-end recovery are both true and answer different
 questions. The gap between them is fragmentation, not
 classification.
 
+These are recovery proportions across the evaluated
+genome-profile assemblies, not estimates over independent
+biological isolates. The denominator counts each of the 78
+original gene occurrences once per degradation profile it
+appears in, so the 207 records come from far fewer distinct
+genes and only 30 genomes. Uncertainty on them is therefore
+taken from the genome-clustered bootstrap, not from the
+denominator.
+
 ### Consistency across the four degradation profiles
 
 A large overall advantage that vanished in one profile would mean
@@ -239,6 +248,15 @@ percent end-to-end recovery are both true and answer different
 questions. The gap between them is fragmentation, not
 classification.
 
+These are recovery proportions across the evaluated
+genome-profile assemblies, not estimates over independent
+biological isolates. The denominator counts each of the 78
+original gene occurrences once per degradation profile it
+appears in, so the 207 records come from far fewer distinct
+genes and only 30 genomes. Uncertainty on them is therefore
+taken from the genome-clustered bootstrap, not from the
+denominator.
+
 ### Consistency across the four degradation profiles
 
 A large overall advantage that vanished in one profile would mean
@@ -285,6 +303,13 @@ extrapolating, the residual 8 percent miscalibration at the primary
 floor would inflate the advantage by roughly 0.04 to 0.05 against an
 advantage of 0.55 to 0.57. See `data/FLOOR_SENSITIVITY.md`.
 
+This holds for the fragmentation model as specified. It does not
+establish that MOB-recon is unaffected by every form of real
+assembly degradation: the model varies repeat collapse and
+fragment-length distribution, and real assemblies also carry
+coverage variation, sequencing error and contamination that are not
+modelled here.
+
 ## Limits
 
 These bound what the benchmark can establish and are not fixable with
@@ -306,10 +331,15 @@ more compute.
   evidence at this precision and not evidence of equivalence. A claim of
   non-inferiority would need a pre-specified margin and far more
   chromosomal occurrences than this design yields.
-- R2 scores zero sensitivity at every floor. This is a property of the
-  organism, not of assembly quality: the nearest any target gene lies to a
-  replicon marker anywhere in the panel is 1,603 bp, so the 1 kb rule
-  cannot fire even on the closed references. See `PROXIMITY_CEILING.md`.
+- R2 scores zero sensitivity at every floor, and this is not a matter of
+  assembly quality. The nearest any target gene lies to a detected
+  replicon marker anywhere in this panel is 1,603 bp, so the 1 kb rule
+  cannot fire even on the closed references. Stated precisely: under the
+  registered marker definition, R2 is structurally incapable of
+  identifying the target associations in this reference panel. That is a
+  statement about these 30 genomes and this marker set, not about every
+  K. pneumoniae genome, and it should not be generalised beyond them
+  without a wider distance survey. See `PROXIMITY_CEILING.md`.
 - R3's sensitivity sits against its closed-genome ceiling, so it is bounded
   by where these genes lie in the genome rather than by fragmentation.
 - The fragmentation model over-collapsed repeat-associated sequence
