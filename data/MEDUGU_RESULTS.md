@@ -17,6 +17,12 @@ blaCTX-M-15, 4 blaNDM-1, 3 blaOXA-48, 1 blaNDM-5.
 specificity or accuracy is computed here, and none can be. Every figure below is
 an assignment outcome. The word accuracy does not apply to any of them.
 
+This study demonstrates a method effect. It does not demonstrate the biological
+accuracy of the 22 plasmid assignments, and the two conclusions are kept apart
+throughout. The reliability of a reference-dependent assignment is conditional on
+the representativeness of the reference set, which section 6b characterises and
+does not establish.
+
 ## 1. Final classification
 
 | Outcome | Arm A (R1, R2, R3) | MOB-recon |
@@ -161,6 +167,47 @@ plasmid circulates between isolates, that any transmission occurred, or that the
 isolates are epidemiologically related. These are hypotheses for further work and
 none was registered in this reanalysis.
 
+## 6b. What the 22 assignments rest on
+
+`data/MOB_REFERENCE_SUPPORT.md` characterises the reference support behind each
+assignment. It does not validate localisation and cannot, since the classifier
+and its reference set are not independent ground truth. Four findings constrain
+how the 22 may be read.
+
+**The contigs are not novel to the reference set.** All 22 align to deposited
+plasmids at 99.94 to 100 percent identity, with query coverage of 81 to 100
+percent. Robertson and Nash's caution about novel plasmids lacking database
+similarity does not describe this collection.
+
+**But their sequence does not select the cluster.** Each contig matches between
+150 and 4,864 deposited plasmids, median 2,275, spanning 17 to 580 primary
+clusters, median 266. The share of matched plasmids lying in the assigned cluster
+has a median of 0.6 percent. That is what a resistance gene in a mobile context
+looks like against a plasmid database: the sequence recurs across much of the
+deposited population and so carries little information about which plasmid it
+came from.
+
+**The reference evidence is bin-level, not contig-level.** In all 49 cases where
+an assembly's cluster holds two or more contigs, every contig carries the same
+Mash nearest neighbour and distance, so the field describes the reconstructed bin
+and the gene-bearing contig inherits it. The claim is therefore not that the
+gene's contig resembles a plasmid, but that it was binned with contigs that
+collectively do. Whether it belongs in that bin is untested. No gene-bearing
+contig carries a replicon or relaxase of its own, in 22 of 22, which independently
+confirms the Arm A result through MOB-suite's own marker database.
+
+**The 22 are not of uniform quality: 16 stronger, 6 weaker.** The stronger 16
+sit in bins carrying a replicon, 13 also a relaxase, with bin length 0.81 to 1.37
+times the cluster's reference median. All six weaker assignments are
+blaCTX-M-15; their bins carry no marker, or depart from the reference median by
+more than twofold, or sit near the 0.05 Mash threshold, and in two cases the bin
+is the gene-bearing contig alone. Cluster AA513, assigned to two of them, has
+*Salmonella enterica* as its commonest reference host and reference plasmids
+smaller than either Nigerian contig placed in it.
+
+Regional representation could not be assessed at all: the installed reference
+table carries organism and taxid and no geographic or collection-date column.
+
 ## 7. What this does and does not support
 
 Supported:
@@ -174,20 +221,25 @@ Supported:
   replicon marker, which is a difference in criteria rather than in correctness.
 - The chromosome-labelled occurrence shows why a software output category needs
   interpretation before it becomes a biological finding.
+- The 22 assignments differ in what they rest on, and 16 of them rest on bins
+  with independent replicon evidence while 6 do not.
 
 Not supported, and not to be claimed:
 
 - Any accuracy, sensitivity or localisation-accuracy figure for either arm in this
   collection. The benchmark supplies accuracy for simulated drafts, and
   `ARM_A_NON_TRANSFER.md` shows its Arm A figures do not transfer here.
-- That Arm B's 22 assignments are correct. Its benchmark sensitivity of 0.948 was
-  measured where co-location was present, and its mechanism does not depend on
-  co-location, which makes transfer more plausible than Arm A's but not
-  established. Its own untested exposure is how well MOB-suite's reference set
-  represents Nigerian plasmids.
+- That Arm B's 22 assignments are correct, or that its benchmark accuracy
+  transfers to this collection. What transfers is the mechanism, not the
+  accuracy: MOB-recon does not require co-location, which explains why it
+  produces output where the rules produce none, and explains nothing about
+  whether that output is right. Section 6 sets out what the assignments rest on.
 - That blaNDM-5 is chromosomal.
 - That genes sharing a primary cluster sit on the same plasmid, or that any
   cluster represents transmission.
+- That MOB-suite's reference set represents Nigerian plasmid diversity. The
+  question was not addressable here, because the installed reference table holds
+  no geographic metadata.
 - Anything about the 36 non-*K. pneumoniae* assemblies in the deposit, which were
   not analysed.
 
