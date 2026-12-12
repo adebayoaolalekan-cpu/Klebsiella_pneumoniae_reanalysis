@@ -62,6 +62,46 @@ At genome level, which is the unit that was sampled:
 Fisher exact, Medugu against each: p = 0.0475 against the same deposit's other
 species, p = 0.0235 against the other deposits. Significant, and only just.
 
+## 3b. The two cohorts differ in independence, not only in rate
+
+The genome-level test treats the Medugu 16 as 16 independent draws. They are not:
+they come from one deposit and one isolate collection. MLST, scheme klebsiella,
+mlst 2.35.0:
+
+| Cohort | Genomes | Sequence types | STs per genome | Genomes in a repeated ST |
+|---|---|---|---|---|
+| Medugu *K. pneumoniae* | 16 | 10 | 0.62 | 11 of 16 |
+| Other deposits, *K. pneumoniae* | 40 | 33 | 0.82 | 13 of 40 |
+
+The Medugu repeats are ST147 three times, then ST14, ST25, ST429 and ST1788
+twice each. Four of those five repeated STs carry an identical target-gene
+profile across their members: ST147 all blaCTX-M-15 with blaNDM-1, ST1788 both
+blaCTX-M-15 with blaOXA-48, ST429 and ST25 both blaCTX-M-15 alone. Only ST14
+differs internally. Shared lineage with shared resistance-gene content is what
+non-independence looks like here.
+
+The comparison cohort is diverse by construction, one assembly per deposit, so
+treating correlated genomes as independent inflates the Medugu side specifically.
+Repeating the test with the ST as the unit:
+
+| Unit | Medugu | Other deposits | Fisher p |
+|---|---|---|---|
+| Genome | 0 of 16 | 11 of 40 | 0.0235 |
+| Sequence type | 0 of 10 | 11 of 33 | 0.0432 |
+
+Collapsing to ST treats same-ST genomes as fully redundant, which is
+conservative; the genome count treats them as fully independent, which they are
+not. The honest reading is the range, and **the ST-level value is the one to
+quote as the bound: p = 0.043.** The finding survives at both units but narrowly,
+and one further clonal collapse would carry it past 0.05.
+
+This matters for how section 5's conclusion is worded. The difference is
+directionally consistent and nominally significant at both units, but it is
+fragile, and it should be reported with its p-value and its unit rather than as a
+bare claim of significance. The comparison against the deposit's other species,
+at p = 0.0475 per genome, is weaker still and would not survive any correction
+for having made two comparisons.
+
 ## 4. The pipeline is largely exonerated
 
 This is the clearest result. The same CLC pipeline, the same platform, the same
@@ -149,17 +189,20 @@ supported statement than the one it replaces.
 - The Medugu deposit's assembly pipeline is not the explanation for Arm A's
   silence, since the same pipeline's other 36 assemblies co-locate at the usual
   rate.
-- The registered 16 sit significantly below comparable cohorts, p = 0.024 at
-  genome level against other deposits, with species structure within the deposit
-  pointing the same way for Klebsiella.
+- The registered 16 sit below comparable cohorts, p = 0.0235 per genome and
+  p = 0.0432 per sequence type against other deposits, with species structure
+  within the deposit pointing the same way for Klebsiella. The result is nominally
+  significant at both units and fragile at both.
 - The central conclusion does not depend on resolving pipeline against isolates,
   because the rate is low in every real cohort measured.
 
 Not supported:
 
-- That the 16 isolates are biologically unusual. With 16 genomes and about five
-  expected events, chance remains a contributor at p of roughly 0.001 to 0.02
-  depending on the comparison.
+- That the 16 isolates are biologically unusual. They comprise 10 sequence types,
+  not 16 independent isolates, and with about five expected events chance remains
+  a contributor; the conservative test gives p = 0.0432.
+- Any claim of significance stated without its unit. The same comparison gives
+  0.0235 per genome and 0.0432 per sequence type.
 - Any claim about segregation far beyond chance. Withdrawn, see section 6.
 - Anything about species other than those measured, or about long-read
   assemblies, which were excluded by design.
@@ -167,6 +210,8 @@ Not supported:
 ## Reproducing
 
 ```
+mlst --scheme klebsiella   # over both K. pneumoniae cohorts, into .cache/mlst_cohorts
+scripts/31_colocation_lineage.py
 scripts/29_colocation_cohort.py --accessions data/medugu_other36_accessions.txt \
     --tag deposit_other36 --download --call --stat
 scripts/29_colocation_cohort.py --accessions data/cohort_other_deposits_accessions.txt \
