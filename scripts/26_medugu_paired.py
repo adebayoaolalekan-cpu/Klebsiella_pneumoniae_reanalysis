@@ -21,7 +21,7 @@ evidence bearing on that and claims nothing beyond it.
 
 Usage: 26_medugu_paired.py [--gene-db resfinder2021]
 """
-import argparse, collections, csv, glob, math, os, sys
+import argparse, collections, csv, glob, math, os, statistics, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -80,11 +80,28 @@ def main():
         mt, pc, sc = mob[r["accession"]].get(r["contig"], ("", "", ""))
         armb = {"plasmid": "plasmid", "chromosome": "chromosome"}.get(
             (mt or "").strip().lower(), "unclassified" if not mt else mt)
-        out.append(dict(r, arm_b=armb, mob_primary_cluster=pc,
-                        mob_secondary_cluster=sc))
+        # MOB-suite's raw molecule_type is preserved in arm_b exactly as the tool
+        # wrote it. The derived field below is this project's reading of it, and
+        # the two are kept apart on purpose. MOB_MOLECULE_TYPE_SEMANTICS.md shows
+        # that molecule_type "chromosome" is precisely the absence of a primary
+        # cluster and carries no positive chromosomal evidence, so it must not be
+        # reported as a chromosomal localisation. Nothing in this project ever
+        # derives a positive chromosomal localisation, because no output of
+        # either arm supplies one.
+        if armb == "plasmid":
+            interp = "plasmid_cluster_assignment"
+        elif armb == "chromosome" and not (pc or "").strip("- "):
+            interp = "unplaced_no_primary_cluster"
+        elif armb == "chromosome":
+            interp = "chromosome_label_with_cluster_REVIEW"
+        else:
+            interp = "unplaced_not_classified"
+        out.append(dict(r, arm_b=armb, localisation_interpretation=interp,
+                        mob_primary_cluster=pc, mob_secondary_cluster=sc))
 
     dst = os.path.join(ROOT, "data", "medugu_paired_%s.csv" % args.gene_db)
-    cols = list(rows[0].keys()) + ["arm_b", "mob_primary_cluster",
+    cols = list(rows[0].keys()) + ["arm_b", "localisation_interpretation",
+                                   "mob_primary_cluster",
                                    "mob_secondary_cluster"]
     with open(dst, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=cols)
@@ -95,20 +112,46 @@ def main():
     print("\noccurrences: %d across %d assemblies (database %s)\n"
           % (n, len(need), args.gene_db))
 
-    print("=== Arm B verdicts ===")
+    print("=== Raw MOB-suite molecule_type, as the tool wrote it ===")
     for k, v in sorted(collections.Counter(o["arm_b"] for o in out).items(),
                        key=lambda x: -x[1]):
-        lo, hi = wilson(v, n)
-        print("  %-14s %3d of %3d   %.3f  95%% CI %.3f to %.3f"
-              % (k, v, n, v / n, lo, hi))
+        print("  %-14s %3d of %3d" % (k, v, n))
 
-    print("\n=== Arm B verdicts by gene ===")
-    print("  %-14s %8s %11s %13s" % ("gene", "n", "plasmid", "chromosome"))
+    print("\n=== Final classification, both arms ===")
+    print("No row for positive chromosomal localisation is omitted; it is zero")
+    print("for both arms because neither arm produces such a finding.\n")
+    pa = sum(1 for o in out if o["R1"] == "plasmid")
+    pb = sum(1 for o in out
+             if o["localisation_interpretation"] == "plasmid_cluster_assignment")
+    print("  %-34s %8s %10s" % ("outcome", "Arm A", "MOB-recon"))
+    print("  %-34s %8d %10d" % ("plasmid-cluster assignment", pa, pb))
+    print("  %-34s %8d %10d" % ("positive chromosomal localisation", 0, 0))
+    print("  %-34s %8d %10d" % ("no confident localisation", n - pa, n - pb))
+    lo, hi = wilson(pb, n)
+    print("\n  MOB-recon plasmid-cluster assignment proportion %d of %d = %.3f"
+          % (pb, n, pb / n))
+    print("  occurrence-level Wilson interval %.3f to %.3f" % (lo, hi))
+    print("  This is a proportion of occurrences assigned, not an accuracy.")
+
+    print("\n=== Length of the contigs MOB-recon assigned to a cluster ===")
+    v = sorted(int(o["contig_len"]) for o in out
+               if o["localisation_interpretation"] == "plasmid_cluster_assignment")
+    # statistics.median, not integer halving: an even-length median can end in
+    # .5 and truncating it reports a length that no contig has and that differs
+    # from the real median.
+    print("  assigned contigs n=%d  min %d  median %s  max %d"
+          % (len(v), v[0], statistics.median(v), v[-1]))
+    w = sorted(int(o["contig_len"]) for o in out)
+    print("  all %d occurrences  min %d  median %s  max %d"
+          % (len(w), w[0], statistics.median(w), w[-1]))
+
+    print("\n=== By gene ===")
+    print("  %-14s %4s %10s %12s" % ("gene", "n", "assigned", "unplaced"))
     for gn in sorted({o["gene"] for o in out}):
         sub = [o for o in out if o["gene"] == gn]
-        p = sum(1 for o in sub if o["arm_b"] == "plasmid")
-        c = sum(1 for o in sub if o["arm_b"] == "chromosome")
-        print("  %-14s %8d %11d %13d" % (gn, len(sub), p, c))
+        a = sum(1 for o in sub
+                if o["localisation_interpretation"] == "plasmid_cluster_assignment")
+        print("  %-14s %4d %10d %12d" % (gn, len(sub), a, len(sub) - a))
 
     print("\n=== Assignment propensity, paired, exact McNemar ===")
     print("Tests whether the arms differ in how often they place a gene at all.")
@@ -116,7 +159,11 @@ def main():
     print("assignment is right.\n")
     for rule in ("R1", "R2", "R3"):
         a_assigns = [o[rule] == "plasmid" for o in out]
-        b_assigns = [o["arm_b"] in ("plasmid", "chromosome") for o in out]
+        # The endpoint is a positive plasmid-cluster assignment. Counting the
+        # residual chromosome label as an assignment, which an earlier version of
+        # this script did, contradicts MOB_MOLECULE_TYPE_SEMANTICS.md.
+        b_assigns = [o["localisation_interpretation"]
+                     == "plasmid_cluster_assignment" for o in out]
         b_only = sum(1 for x, y in zip(a_assigns, b_assigns) if y and not x)
         a_only = sum(1 for x, y in zip(a_assigns, b_assigns) if x and not y)
         both = sum(1 for x, y in zip(a_assigns, b_assigns) if x and y)
@@ -127,24 +174,15 @@ def main():
         print("      exact McNemar p = %s"
               % ("< 1e-6" if p < 1e-6 else "%.3g" % p))
 
-    print("\n=== Contig length and whether Arm B classified it ===")
-    for lbl, pred in (("classified", lambda o: o["arm_b"] in
-                       ("plasmid", "chromosome")),
-                      ("unclassified", lambda o: o["arm_b"] not in
-                       ("plasmid", "chromosome"))):
-        v = sorted(int(o["contig_len"]) for o in out if pred(o))
-        if v:
-            print("  %-13s n=%2d  min %6d  median %6d  max %6d"
-                  % (lbl, len(v), v[0], v[len(v) // 2], v[-1]))
-        else:
-            print("  %-13s n= 0" % lbl)
-
-    print("\n=== Plasmid clusters carrying the target genes ===")
+    print("\n=== MOB-suite primary plasmid clusters associated with the ===")
+    print("=== detected resistance-gene occurrences                   ===")
     cl = collections.Counter(
-        o["mob_primary_cluster"] for o in out if o["arm_b"] == "plasmid")
+        o["mob_primary_cluster"] for o in out
+        if o["localisation_interpretation"] == "plasmid_cluster_assignment")
     for k, v in sorted(cl.items(), key=lambda x: -x[1]):
         genes = sorted({o["gene"] for o in out
-                        if o["arm_b"] == "plasmid"
+                        if o["localisation_interpretation"]
+                        == "plasmid_cluster_assignment"
                         and o["mob_primary_cluster"] == k})
         print("  cluster %-10s %2d occurrence(s)  %s"
               % (k or "(none)", v, ", ".join(genes)))
