@@ -60,8 +60,10 @@ const body = [
 const children = [];
 body.forEach(([k, t, ind]) => children.push(k === "H1" ? H1(t) : k === "H2" ? H2(t) : P(t, ind)));
 
+if (require.main !== module) { module.exports = children; } else {
 const doc = new Document({
   styles: {default: {document: {run: {font: FONT, size: 24}}}},
   sections: [{properties: {page: {size: {width: 12240, height: 15840}, margin: {top: 1440, right: 1440, bottom: 1440, left: 1440}}}, children}]
 });
 Packer.toBuffer(doc).then(b => {fs.writeFileSync("Methods_plasmid_localisation.docx", b); console.log("written", b.length);});
+}

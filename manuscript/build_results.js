@@ -38,7 +38,7 @@ const add = (x) => children.push(x);
 
 add(H2("Proximity rules are capped before assembly is considered"));
 add(P("The rules were first applied to the closed panel itself, where no assembly error of any kind exists, to establish what they could reach in principle. Distances were measured around the circular replicon, so a gene near the coordinate origin is scored against markers near the end. Across all 53 plasmid-borne occurrences of {i}bla{/i}CTX-M-15 or a carbapenemase in the panel, the nearest replicon marker lay a median of 18,263 bp away, with a first quartile of 6,686 bp and a minimum of 1,603 bp (Fig. 1). R2, which requires a marker within 1 kb, reached none of the 53. R3, at 10 kb, reached 14, or 26 per cent. Widening the window to 20 kb would reach 27 and to 50 kb would reach 40. Replicon markers and resistance cassettes occupy different regions of a plasmid, and the registered 1 kb window does not span the gap on any plasmid in a panel of 30 diverse genomes. This is a ceiling rather than a performance estimate: on draft assemblies the rules can only do worse, because a gene and a marker separated by 10 kb must additionally land on one contig.", false));
-add(new Paragraph({children:[new ImageRun({type:"png", data: fs.readFileSync("proximity_ceiling.png"),
+add(new Paragraph({children:[new ImageRun({type:"png", data: fs.readFileSync(require("path").join(__dirname, "proximity_ceiling.png")),
   transformation:{width: 420, height: 324}})], spacing:{before:180, after:0},
   alignment: AlignmentType.CENTER}));
 add(CAP("Fig. 1. Distance from each plasmid-borne target gene to the nearest replicon marker on its own closed replicon, across the 30-genome panel. Dashed lines mark the R2 and R3 windows. The curve stops at 96 per cent because two plasmids carry no replicon marker at all."));
@@ -91,8 +91,10 @@ add(P("Against the comparison cohorts the Nigerian collection sits at the low en
 add(H2("What the assignments rest on"));
 add(P("The 22 assignments were then characterised rather than accepted. Every assigned contig aligns to deposited plasmids at 99.94 to 100 per cent identity with 81 to 100 per cent query coverage, so these are not novel sequences lacking database representation. Their sequence does not, however, select the cluster they were assigned to: each matches between 150 and 4,864 deposited plasmids, a median of 2,275, spanning 17 to 580 primary clusters, and a median of only 0.6 per cent of matched plasmids lie in the assigned cluster, with the best local alignment falling inside it for 5 of the 22. None of the 22 gene-bearing contigs carries a replicon or relaxase of its own, which confirms the Arm A result independently through a second marker database. The Mash nearest neighbour and distance are identical for every contig within a reconstructed bin, in all 49 cases where a bin holds two or more contigs, so the reference evidence belongs to the bin and the gene-bearing contig inherits it. Graded on whether the bin carries independent marker evidence, whether its length falls within twofold of its cluster's reference median, whether the Mash distance is clear of the 0.05 threshold and whether the bin exceeds the gene contig alone, 16 of the 22 assignments are stronger and 6 weaker, with all six weaker being {i}bla{/i}CTX-M-15 and two of them resting on a bin consisting of the gene-bearing contig by itself.", true));
 
+if (require.main !== module) { module.exports = children; } else {
 const doc = new Document({
   styles: {default: {document: {run: {font: FONT, size: 24}}}},
   sections: [{properties:{page:{size:{width:12240,height:15840}, margin:{top:1440,right:1440,bottom:1440,left:1440}}}, children}]
 });
-Packer.toBuffer(doc).then(b => {fs.writeFileSync("Results_plasmid_localisation.docx", b); console.log("written", b.length);});
+Packer.toBuffer(doc).then(b => {fs.writeFileSync(require("path").join(__dirname, "Results_plasmid_localisation.docx"), b); console.log("written", b.length);});
+}

@@ -72,15 +72,17 @@ const refs = [
 "19. Diancourt L, Passet V, Verhoef J, Grimont PAD, Brisse S. Multilocus sequence typing of Klebsiella pneumoniae nosocomial isolates. J Clin Microbiol 2005;43:4178-4182. doi:10.1128/JCM.43.8.4178-4182.2005"
 ];
 
+const introChildren = [H("INTRODUCTION")];
+paras.forEach((p, i) => introChildren.push(i === 0 ? B0(p) : B(p)));
+const refChildren = [H("REFERENCES")];
+refs.forEach(r => refChildren.push(REF(r)));
 const children = [
   TITLE("Proximity-based plasmid localisation is uninformative in short-read draft assemblies of {i}Klebsiella pneumoniae{/i}"),
   B0("Working title. The introduction below follows a downward funnel and a problem, gap and solution structure."),
-  H("INTRODUCTION")
+  ...introChildren, ...refChildren
 ];
-paras.forEach((p, i) => children.push(i === 0 ? B0(p) : B(p)));
-children.push(H("References cited in the introduction"));
-refs.forEach(r => children.push(REF(r)));
 
+if (require.main !== module) { module.exports = {intro: introChildren, refs: refChildren}; } else {
 const doc = new Document({
   styles: {default: {document: {run: {font: FONT, size: 24}}}},
   sections: [{
@@ -89,3 +91,4 @@ const doc = new Document({
   }]
 });
 Packer.toBuffer(doc).then(b => {fs.writeFileSync("Introduction_plasmid_localisation.docx", b); console.log("written", b.length, "bytes");});
+}
