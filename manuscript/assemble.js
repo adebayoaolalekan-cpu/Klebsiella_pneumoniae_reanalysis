@@ -10,6 +10,7 @@ const intro = require('./build_intro.js');          // {intro, refs}
 const methods = require('./build_methods.js');
 const results = require('./build_results.js');
 const discussion = require('./build_discussion.js');
+const declarations = require('./build_declarations.js');
 
 const FONT = "Times New Roman";
 const children = [
@@ -18,6 +19,7 @@ const children = [
   ...methods,
   ...results,
   ...discussion,
+  ...declarations,
   ...intro.refs
 ];
 

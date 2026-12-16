@@ -15,7 +15,7 @@ const NOTE = (t) => new Paragraph({children:runs(t,{size:20,italics:true}),spaci
 const c = [];
 const add = x => c.push(x);
 
-add(TITLE("Proximity-based plasmid localisation is uninformative in short-read draft assemblies of {i}Klebsiella pneumoniae{/i}"));
+add(TITLE("Gene-to-replicon co-location as a limit on marker-based plasmid localisation in short-read {i}Klebsiella pneumoniae{/i} assemblies"));
 add(PL("Abass Adebayo Olalekan{s}1,*{/s}, Rebecca O. Ogundeji{s}1{/s}, M. A. Akinsanya{s}1{/s}, C. E. Chukwu{s}1{/s} and O. A. Alagbe{s}2{/s}"));
 add(PL(""));
 add(PL("{s}1{/s} Department of Natural Science Education, Lagos State University of Education, Lagos, Nigeria", 22));

@@ -72,13 +72,13 @@ const refs = [
 "19. Teixeira M, Souque C, Worby CJ, Shea T, Commins N, et al. Circling in on plasmids: benchmarking plasmid detection and reconstruction tools for short-read data from diverse species. Brief Bioinform 2025;26:bbaf589. doi:10.1093/bib/bbaf589",
 "20. Souvorov A, Agarwala R, Lipman DJ. SKESA: strategic k-mer extension for scrupulous assemblies. Genome Biol 2018;19:153. doi:10.1186/s13059-018-1540-z",
 "21. Huang W, Li L, Myers JR, Marth GT. ART: a next-generation sequencing read simulator. Bioinformatics 2012;28:593-594. doi:10.1093/bioinformatics/btr708",
-"22. Le Meur A, Rodriguez de la Vega RC, Zein-Eddine R, Refregier G. Maketube: improving the benchmark of variant calling in clonal bacteria using realistic in silico genomes, the case of {i}Mycobacterium tuberculosis{/i}. Microb Genom 2026;12:001829. doi:10.1099/mgen.0.001829",
+"22. Le Meur A, Rodriguez de la Vega RC, Zein-Eddine R, Refregier G. Maketube: improving the benchmark of variant calling in clonal bacteria using realistic in silico genomes, the case of {i}Mycobacterium tuberculosis{/i}. Microb Genom 2026;12:e001829. doi:10.1099/mgen.0.001829",
 "23. Medugu N, Tickler IA, Duru C, Egah R, James AO, et al. Phenotypic and molecular characterization of beta-lactam resistant multidrug-resistant {i}Enterobacterales{/i} isolated from patients attending six hospitals in Northern Nigeria. Sci Rep 2023;13:10306. doi:10.1038/s41598-023-37621-z",
 "24. Afolayan AO, Oaikhena AO, Aboderin AO, Olabisi OF, Amupitan AA, et al. Clones and clusters of antimicrobial-resistant {i}Klebsiella{/i} from southwestern Nigeria. Clin Infect Dis 2021;73:S308-S315. doi:10.1093/cid/ciab769",
-"25. Ondov BD, Treangen TJ, Melsted P, Mallonee AB, Bergman NH, et al. Mash: fast genome and metagenome distance estimation using MinHash. Genome Biol 2016;17:132. doi:10.1186/s13059-016-0997-x",
-"26. Diancourt L, Passet V, Verhoef J, Grimont PAD, Brisse S. Multilocus sequence typing of {i}Klebsiella pneumoniae{/i} nosocomial isolates. J Clin Microbiol 2005;43:4178-4182. doi:10.1128/JCM.43.8.4178-4182.2005",
-"27. Ramirez MS, Iriarte A, Reyes-Lamothe R, Sherratt DJ, Tolmasky ME. Small {i}Klebsiella pneumoniae{/i} plasmids: neglected contributors to antibiotic resistance. Front Microbiol 2019;10:2182. doi:10.3389/fmicb.2019.02182",
-"28. Johnson J, Soehnlen M, Blankenship HM. Long read genome assemblers struggle with small plasmids. Microb Genom 2023;9:e001024. doi:10.1099/mgen.0.001024"
+"25. Diancourt L, Passet V, Verhoef J, Grimont PAD, Brisse S. Multilocus sequence typing of {i}Klebsiella pneumoniae{/i} nosocomial isolates. J Clin Microbiol 2005;43:4178-4182. doi:10.1128/JCM.43.8.4178-4182.2005",
+"26. Ondov BD, Treangen TJ, Melsted P, Mallonee AB, Bergman NH, et al. Mash: fast genome and metagenome distance estimation using MinHash. Genome Biol 2016;17:132. doi:10.1186/s13059-016-0997-x",
+"27. Johnson J, Soehnlen M, Blankenship HM. Long read genome assemblers struggle with small plasmids. Microb Genom 2023;9:e001024. doi:10.1099/mgen.0.001024",
+"28. Ramirez MS, Iriarte A, Reyes-Lamothe R, Sherratt DJ, Tolmasky ME. Small {i}Klebsiella pneumoniae{/i} plasmids: neglected contributors to antibiotic resistance. Front Microbiol 2019;10:2182. doi:10.3389/fmicb.2019.02182"
 ];
 
 const introChildren = [H("INTRODUCTION")];
@@ -87,7 +87,7 @@ const refChildren = [H("REFERENCES")];
 refs.forEach(r => refChildren.push(REF(r)));
 const children = [
   TITLE("Proximity-based plasmid localisation is uninformative in short-read draft assemblies of {i}Klebsiella pneumoniae{/i}"),
-  B0("Working title. The introduction below follows a downward funnel and a problem, gap and solution structure."),
+  B0("The introduction below follows a downward funnel and a problem, gap and solution structure."),
   ...introChildren, ...refChildren
 ];
 
