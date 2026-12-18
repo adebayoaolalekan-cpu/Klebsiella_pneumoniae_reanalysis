@@ -243,3 +243,34 @@ pass at the time of writing.
 Groups A and B were settled before any Nigerian outcome existed. Group C was
 settled afterwards, and every entry in it either corrects an error in our own
 work or narrows a claim; none widens one.
+
+## Post-review addition: a second classifier (geNomad)
+
+**Category: unregistered analysis, added after external review, outcome not known when
+the design was fixed.**
+
+Referee point 5 asked for a second reference-based classifier on both the degraded panel
+and the Nigerian collection, to test whether the limitation attributed to reference-based
+methods generalises beyond MOB-recon and whether the 22-of-23 assignment propensity is
+tool-specific. geNomad 1.13.0 was added with database v1.9.
+
+Two design choices were made after the data were in hand and are declared here.
+
+1. **Scope on the panel.** geNomad was run on one target profile, Clo_Nhi, rather than
+   all four, for all genomes reaching it (27 of 30 cells). Clo_Nhi is the profile whose
+   contiguity most closely matches the Nigerian deposits on both axes: median 175 contigs
+   against the deposits' median of 208, and median N50 278,971 bp against 269,393 bp. The
+   four-profile grid exists to probe the registered arms' sensitivity to contiguity; for a
+   post-hoc fourth method, evaluating at the contiguity of the application material is the
+   most informative single choice. Running all 114 cells was not done. Any reader
+   preferring the full grid should treat the geNomad figures as conditional on this profile.
+
+2. **Endpoint.** geNomad classifies each contig as plasmid, chromosome or virus. It does
+   not produce plasmid cluster assignments, so its output is **not** comparable with the
+   corrected Arm B endpoint (plasmid_cluster_assignment). It is comparable with a
+   per-contig plasmid call, which is what the proximity rules make and what MOB-recon's
+   molecule_type field reports. Comparisons are drawn on that basis only, and this is
+   stated wherever geNomad figures appear.
+
+Neither choice was registered. Both were made to answer a reviewer, and the result was
+unknown when they were made.
