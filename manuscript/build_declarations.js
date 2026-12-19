@@ -13,15 +13,21 @@ const NOTE = (t) => new Paragraph({children: runs(t,{italics:true,color:"808080"
 const c = [];
 const add = (x) => c.push(x);
 
-add(H1("AUTHOR CONTRIBUTIONS"));
-add(P("A.A.O. conceived the study, designed the preregistered analysis plan, wrote the analysis code, assembled the benchmark panel, performed the genomic analyses and statistical inference, and drafted the manuscript. R.O.O. contributed to the study design and to interpretation of the resistance-gene findings, and reviewed the analysis plan before the sealed phase was opened. M.A.A. contributed to the design of the fragmentation model and its validation, and verified the assembly and gene-calling procedures. C.E.C. contributed to the comparative cohort design, curated the sequence-type and metadata assignments, and checked the reference-support analysis. O.A.A. contributed to interpretation of the One Health and surveillance implications and to the framing of the discussion. All authors reviewed the manuscript, contributed to revision, and approved the submitted version."));
-add(NOTE("Draft statement. Replace with the true division of work before submission; Microbial Genomics requires a contribution statement covering every listed author."));
-
 add(H1("CONFLICTS OF INTEREST"));
 add(P("The authors declare that there are no conflicts of interest."));
 
 add(H1("FUNDING INFORMATION"));
-add(P("This research received no specific grant from any funding agency in the public, commercial or not-for-profit sectors."));
+add(P("This work received no specific grant from any funding agency."));
+
+add(H1("ETHICAL APPROVAL AND CONSENT TO PARTICIPATE"));
+add(P("This study analysed genome assemblies already deposited in public sequence archives and generated no new material from humans or animals, so no ethical approval or participant consent was sought. The Nigerian assemblies were deposited by their originators under BioProject PRJNA952997, and the reference panel and comparison cohorts were drawn from RefSeq and from public BioProjects."));
+
+add(H1("CONSENT FOR PUBLICATION"));
+add(P("Not applicable. No identifying personal details appear in this work."));
+
+add(H1("AUTHOR CONTRIBUTIONS"));
+add(P("A.A.O.: conceptualization, methodology, software, formal analysis, investigation, data curation, visualization, writing \u2013 original draft. R.O.O.: conceptualization, validation, writing \u2013 review and editing. M.A.A.: methodology, validation, writing \u2013 review and editing. C.E.C.: data curation, formal analysis, writing \u2013 review and editing. O.A.A.: supervision, writing \u2013 review and editing. All authors read and approved the submitted version."));
+add(NOTE("Draft statement in CRediT terms. Replace with the true division of work before submission."));
 
 if (require.main !== module) { module.exports = c; } else {
 const doc = new Document({styles:{default:{document:{run:{font:FONT,size:24}}}},
