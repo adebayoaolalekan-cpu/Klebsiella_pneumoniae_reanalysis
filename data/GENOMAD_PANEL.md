@@ -1,8 +1,10 @@
 # A second classifier against closed-genome truth (referee point 5, part 2)
 
 geNomad 1.13.0 on the degraded panel at the Clo_Nhi profile, the profile whose contiguity
-most closely matches the Nigerian deposits. 26 of 27 cells completed; one cell failed at
-the neural-network classification step and is being retried.
+most closely matches the Nigerian deposits. 26 of 27 cells completed. GCF_990135775.1__Clo_Nhi failed twice, at the same mmseqs
+prefilter step in annotation, and is excluded; the cell is unremarkable in size (175
+contigs, 5.7 Mb), so the cause is not evident and no workaround was attempted, because
+running that one cell with a different setting would make it non-comparable with the rest.
 
 Scored over the 43 occurrences resolved in those cells, 37 plasmid-borne and 6 chromosomal.
 
