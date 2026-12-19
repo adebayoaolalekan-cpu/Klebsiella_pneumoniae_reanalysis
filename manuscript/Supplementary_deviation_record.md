@@ -34,6 +34,11 @@ seeing Nigerian outcomes, and what it changed in the reported results.
 | C7 | Three bugs in the reference-support analysis | yes, all within unreported intermediates |
 | C8 | Significance bounded by lineage | yes, p 0.0235 to 0.0432 |
 | D1-D4 | Four unregistered analyses | new material, nothing superseded |
+| E1 | Reference-support stratification of the panel | no, qualifies how 0.948 is read |
+| E2 | Co-location in real-pipeline assemblies | no, underpowered and reported as such |
+| E3 | Genome-clustered intervals for Table 1 | intervals widen 1.4-1.8x, no estimate changed |
+| E4 | Holm adjustment and risk differences | yes, no p-value survives adjustment |
+| E5 | geNomad added as a second classifier | new material, one Discussion claim withdrawn |
 
 ## A. Pinned requirement honoured after an access problem
 
@@ -242,4 +247,77 @@ pass at the time of writing.
 
 Groups A and B were settled before any Nigerian outcome existed. Group C was
 settled afterwards, and every entry in it either corrects an error in our own
-work or narrows a claim; none widens one.
+work or narrows a claim; none widens one. Group E was added during revision, after
+external review; E4 weakened a claim we had made and E5 forced the withdrawal of a
+Discussion generalisation.
+
+## E. Post-review additions (referee revision, December 2026)
+
+Every entry in this group is an unregistered analysis run to answer an external referee. In each case the outcome was unknown when the analysis was chosen. None supersedes a registered result; E1 to E4 test or qualify results already reported, and E5 adds a method.
+
+### E1. Reference-support stratification of the panel
+
+Asked whether Arm B's calibration is circular, because the panel's own plasmids may sit in MOB-suite's reference database. Each of the 127 panel plasmid replicons was aligned against that database and Arm B sensitivity stratified by the support found. 7 are present under their own accession, 68 more under another accession at 95 per cent coverage and 99 per cent identity, and none is novel. Sensitivity does not track that support: MOB-recon's lowest stratum sensitivity, 0.906, falls in the best-represented group, and its advantage over R1 is largest where support is weakest. Reported in Results and Table S5. Changed no previously reported number; it qualifies how the 0.948 should be read.
+
+### E2. Co-location in real-pipeline assemblies of four panel genomes
+
+Asked whether the gap between the panel's 14.84 per cent co-location and the real cohorts' 2.85 and 3.95 per cent reflects the fragmentation model or the panel's selection. Co-location was recomputed in the existing ART and SKESA assemblies of the four model-validation genomes and in the degraded versions of the same four, both sides recalled against one database so the contrast is internal: 2.17 per cent against 8.87 per cent, a 4.08-fold ratio, Fisher p = 0.1840. The direction supports the model account and the test is underpowered; it is not reported as settling the question. Because both sides use a 2026 database snapshot, neither figure is comparable with the manuscript's 14.84 per cent.
+
+### E3. Genome-clustered intervals for Table 1
+
+Each true occurrence is scored under up to four target profiles, so the occurrence-level Wilson intervals originally shown treated repeated scorings as independent. Clustered intervals from 10,000 genome resamples are now reported in the text and the table's own intervals are labelled descriptive. The intervals widen 1.4 to 1.8 times; no point estimate changed.
+
+### E4. Multiplicity adjustment and effect sizes
+
+The three co-location comparisons were reported as unadjusted marginal p-values. A Holm adjustment across them gives 0.0705, 0.0864 and 0.0864, so none survives at 0.05; this is now stated. Risk differences with Newcombe intervals were added. **This weakened a reported claim.**
+
+### E5. A second classifier (geNomad)
+
+**Category: unregistered analysis, added after external review, outcome not known when
+the design was fixed.**
+
+Referee point 5 asked for a second reference-based classifier on both the degraded panel
+and the Nigerian collection, to test whether the limitation attributed to reference-based
+methods generalises beyond MOB-recon and whether the 22-of-23 assignment propensity is
+tool-specific. geNomad 1.13.0 was added with database v1.9.
+
+Two design choices were made after the data were in hand and are declared here.
+
+1. **Scope on the panel.** geNomad was run on one target profile, Clo_Nhi, rather than
+   all four, for all genomes reaching it (27 of 30 cells). Clo_Nhi is the profile whose
+   contiguity most closely matches the Nigerian deposits on both axes: median 175 contigs
+   against the deposits' median of 208, and median N50 278,971 bp against 269,393 bp. The
+   four-profile grid exists to probe the registered arms' sensitivity to contiguity; for a
+   post-hoc fourth method, evaluating at the contiguity of the application material is the
+   most informative single choice. Running all 114 cells was not done. Any reader
+   preferring the full grid should treat the geNomad figures as conditional on this profile.
+
+2. **Endpoint.** geNomad classifies each contig as plasmid, chromosome or virus. It does
+   not produce plasmid cluster assignments, so its output is **not** comparable with the
+   corrected Arm B endpoint (plasmid_cluster_assignment). It is comparable with a
+   per-contig plasmid call, which is what the proximity rules make and what MOB-recon's
+   molecule_type field reports. Comparisons are drawn on that basis only, and this is
+   stated wherever geNomad figures appear.
+
+Neither choice was registered. Both were made to answer a reviewer, and the result was
+unknown when they were made.
+
+**Outcome.** 26 of the 27 Clo_Nhi cells completed. GCF_990135775.1__Clo_Nhi failed twice
+at the same mmseqs prefilter step in annotation and is excluded; it is unremarkable in
+size at 175 contigs and 5.7 Mb, so the cause is not evident. No workaround was attempted,
+because running one cell under different settings would make it non-comparable with the
+other 26. Six further cells reported a non-zero exit from an early prefilter error but
+completed with full marker annotation, and were retained after their gene counts, marker
+enrichment, hallmark counts and plasmid scores were checked against the other twenty and
+found indistinguishable, with no missing marker values in either group.
+
+**A conclusion withdrawn during the revision.** An interim reading of the geNomad panel
+result, taken on 20 of 27 cells, concluded that geNomad was the weaker classifier on both
+axes and that its lower assignment propensity was lower sensitivity rather than caution.
+That compared independent confidence intervals rather than testing the paired data. Exact
+McNemar on the occurrences all methods scored gives p = 0.125 between the two classifiers,
+so the difference is not established, and the claim was withdrawn before it reached the
+manuscript. A separate scoring error in the first pass, which treated a correct withholding
+on a chromosomal occurrence as a false positive, had inverted specificity for the rules and
+MOB-recon and pointed to the opposite conclusion again; it was caught because R2 and R3
+showed 0.000 specificity against 1.000 in the main panel table.

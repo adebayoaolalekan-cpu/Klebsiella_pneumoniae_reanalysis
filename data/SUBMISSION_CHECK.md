@@ -31,6 +31,48 @@ types page, both read on 19 December 2026.
   it marginally over; that is the right trade, because the Methods requirement is explicit
   and the word count is not.
 
+## Supplementary materials, assembled
+
+Two files accompany the manuscript.
+
+**Supplementary_tables_S1_S5.xlsx**
+
+| sheet | contents |
+|---|---|
+| S1 | the 30 closed reference genomes of the calibration panel, with accession, strain, sequence type, country and collection year |
+| S2 | all 52 assemblies of BioProject PRJNA952997, the 16 strict *K. pneumoniae* marked |
+| S3 | the 40 unrelated deposits, with deposit, assembler, sequencing platform and N50 |
+| S4 | the 26 machine-checked invariants, captured from a live run that passes all 26 |
+| S5 | all 127 panel plasmid replicons with their representation in the MOB-suite reference database |
+
+**Supplementary_deviation_record.md**, now carrying a new group E for the five analyses
+added during revision, with the summary table extended to match.
+
+S4 and S5 are new. S1's caption was corrected: it claimed 18 countries, one of which is a
+literal missing value, so it now reads 17 named countries with one genome's country
+unrecorded. Every supplementary reference in the manuscript now names a specific table
+rather than pointing at "the supplementary material" in general.
+
+## A gap found during this pass
+
+The reference-database circularity analysis, which answers the referee's most consequential
+point, existed only in a data file and had never been written into the manuscript. It is now
+in Methods and Results, with the per-plasmid figures in Table S5. Had this been submitted as
+it stood, the revision would not have addressed point 1 at all.
+
+## Length, and a decision for you
+
+The main text is about 7,285 words against the 3,000 to 7,000 range the Article types page
+calls "indicative, but not restrictive". The overage is entirely referee-driven: a new method
+arm with its table, the circularity analysis, clustered intervals, the multiplicity treatment,
+and the software versions and parameters the journal's own replication requirement obliges us
+to state in Methods. I have cut roughly 550 words of restatement across three passes to absorb it.
+
+Getting under 7,000 from here means removing substance, not repetition. The two candidates
+are the assignment-grading detail and the reference-support stratification, and moving either
+wholesale to supplementary would weaken the answer to a referee point. My recommendation is
+to submit at this length and say so in the response letter. Tell me if you would rather I cut.
+
 ## Still needed from you
 
 1. **Corresponding author's email.** Required on the title page; currently absent.
