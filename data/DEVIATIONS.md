@@ -274,3 +274,23 @@ Two design choices were made after the data were in hand and are declared here.
 
 Neither choice was registered. Both were made to answer a reviewer, and the result was
 unknown when they were made.
+
+**Outcome.** 26 of the 27 Clo_Nhi cells completed. GCF_990135775.1__Clo_Nhi failed twice
+at the same mmseqs prefilter step in annotation and is excluded; it is unremarkable in
+size at 175 contigs and 5.7 Mb, so the cause is not evident. No workaround was attempted,
+because running one cell under different settings would make it non-comparable with the
+other 26. Six further cells reported a non-zero exit from an early prefilter error but
+completed with full marker annotation, and were retained after their gene counts, marker
+enrichment, hallmark counts and plasmid scores were checked against the other twenty and
+found indistinguishable, with no missing marker values in either group.
+
+**A conclusion withdrawn during the revision.** An interim reading of the geNomad panel
+result, taken on 20 of 27 cells, concluded that geNomad was the weaker classifier on both
+axes and that its lower assignment propensity was lower sensitivity rather than caution.
+That compared independent confidence intervals rather than testing the paired data. Exact
+McNemar on the occurrences all methods scored gives p = 0.125 between the two classifiers,
+so the difference is not established, and the claim was withdrawn before it reached the
+manuscript. A separate scoring error in the first pass, which treated a correct withholding
+on a chromosomal occurrence as a false positive, had inverted specificity for the rules and
+MOB-recon and pointed to the opposite conclusion again; it was caught because R2 and R3
+showed 0.000 specificity against 1.000 in the main panel table.
