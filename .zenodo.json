@@ -1,8 +1,7 @@
 {
-  "title": "Reproducibility and method dependence of beta-lactamase genomic-context inference in Nigerian Klebsiella pneumoniae",
-  "description": "<p>Preregistered analysis plan, data manifests and analysis scripts for a paired, benchmarked reanalysis of public whole-genome datasets. Deposited before any outcome analysis was run.</p><p><strong>Design.</strong> A paired method comparison on the deposited Medugu et al. (2023) assemblies. Arm A applies a pre-specified family of publication-compatible gene-to-plasmid assignment rules: R1 strict same-contig, R2 within 1 kb, R3 within 10 kb. Arm B applies a harmonised plasmid-contig classifier, reported at tool defaults and at benchmark-selected settings. The primary endpoint is the proportion of isolates on which the two arms disagree, with an exact Clopper-Pearson interval. Directional bias is tested secondarily by exact McNemar. Both arms are benchmarked against closed reference genomes degraded to discrete target profiles taken at the observed quartiles of contig count and contig N50.</p><p><strong>Pre-analysis findings documented here.</strong> First, Medugu et al. report no gene-to-plasmid assignment rule, so the published zero-mapping result cannot be exactly replicated from the methods as written. Second, PRJNA952997 contains no raw reads: it holds 52 Nucleotide WGS master records, 53 BioSamples and 52 assemblies with no SRA component, contrary to the data availability statement. Third, isolate 16920 is deposited as Pseudomonas aeruginosa (SAMN34101117, GCA_030235825.1) and not Klebsiella pneumoniae, so the strict K. pneumoniae count is 16 and not 17.</p><p><strong>Established denominators.</strong> 16 strict K. pneumoniae, 15 blaCTX-M-15 positive, 5 carbapenemase positive, 4 surplus BioSamples excluded.</p><p><strong>Amendments.</strong> Changes to the registered plan are recorded in section 13 of the protocol and in the release notes of the version that carries them, each made before any outcome analysis. Licensed CC BY 4.0.</p>",
-  "upload_type": "publication",
-  "publication_type": "preprint",
+  "title": "Gene-to-replicon co-location as a limit on marker-based plasmid localisation in short-read Klebsiella pneumoniae assemblies: analysis code and decision record",
+  "description": "<p>Analysis code, intermediate data and decision records for a preregistered, benchmarked reanalysis of public whole-genome assemblies of Nigerian <em>Klebsiella pneumoniae</em>, testing how far the choice of method decides whether a beta-lactamase gene is called plasmid-borne.</p><p><strong>Contents.</strong> Scripts that regenerate every reported figure and table from files in this repository, the frozen calibration benchmark, a self-check script that verifies 26 invariants over the analysis outputs, manifests of every accession used, and a deviation record listing each departure from the registered plan with the reason for it.</p><p><strong>Design.</strong> Three arms are compared on the same assemblies. Arm A applies publication-compatible proximity rules: R1 same sequence record, R2 within 1 kb, R3 within 10 kb. Arm B applies MOB-recon plasmid-cluster assignment. Arm C applies geNomad, a second reference-based classifier, added during peer review. All three are calibrated against closed reference genomes degraded to discrete target profiles taken at the observed quartiles of contig count and contig N50.</p><p><strong>Phases and provenance.</strong> The study ran sealed in two phases. The registered analysis plan is archived separately as version 1.0.0 (DOI 10.5281/zenodo.24982649), amended at version 1.1.0 (DOI 10.5281/zenodo.25002915), and the calibration phase is preserved under the tag benchmark-frozen so that the sealed state can be inspected independently of later work. Licensed CC BY 4.0.</p>",
+  "upload_type": "software",
   "access_right": "open",
   "license": "cc-by-4.0",
   "language": "eng",
@@ -14,7 +13,10 @@
     "reproducibility",
     "genomic epidemiology",
     "Nigeria",
-    "preregistration"
+    "preregistration",
+    "MOB-suite",
+    "geNomad",
+    "plasmid classification"
   ],
   "creators": [
     {
