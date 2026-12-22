@@ -1,4 +1,4 @@
-The complete analysis at the point of submission to *Microbial Genomics*, covering both sealed phases and the revision requested at peer review.
+The complete analysis covering both sealed phases and the revision requested at external review.
 
 ### Added since `benchmark-frozen`
 
