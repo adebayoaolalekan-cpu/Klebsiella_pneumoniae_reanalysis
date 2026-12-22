@@ -7,3 +7,4 @@ page-*.jpg
 manuscript/*.docx
 manuscript/assemble.js
 manuscript/build_*.js
+data/SUBMISSION_CHECK.md
